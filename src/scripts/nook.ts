@@ -57,9 +57,11 @@ let queue: Promise<unknown> = new Promise<void>((done) => {
 /** Người xem bật chế độ tiết kiệm dữ liệu. */
 const saving = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
-/** Một chuyển động của máy quay, dừng giữa chừng được. */
-interface Move { done: Promise<unknown>; cancel: () => void }
-const still: Move = { done: Promise.resolve(), cancel: () => {} };
+/** Một chuyển động của máy quay, dừng giữa chừng được. near: đã đi được phần lớn đường, đang chậm dần. */
+interface Move { near: Promise<unknown>; done: Promise<unknown>; cancel: () => void }
+const still: Move = { near: Promise.resolve(), done: Promise.resolve(), cancel: () => {} };
+/** Máy quay đi tới phần này của thời gian thì góc bắt đầu hiện ra, để hai chuyển động nối liền nhau. */
+const NEAR = 0.7;
 
 interface Nook {
   /** Tên trên địa chỉ, cũng là giá trị data-open-nook của các nút mở. */
@@ -108,17 +110,20 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
       scene.style.scale = String(1 + (size - 1) * near);
     };
     let stopped = false;
+    let arrive = () => {};
+    const near = new Promise<void>((finish) => { arrive = finish; });
     const done = new Promise<void>((finish) => {
       let spent = 0;
       let previous = 0;
       const tick = (now: number) => {
-        if (stopped) return finish();
+        if (stopped) { arrive(); return finish(); }
         // Khung hình nào bị chậm thì phim chậm lại một nhịp, không nhảy cóc
         spent += previous ? Math.min(now - previous, 34) : 0;
         previous = now;
         const part = Math.min(1, spent / time);
         const eased = part * part * part * (part * (part * 6 - 15) + 10);
         paint(closer ? eased : 1 - eased);
+        if (part >= NEAR) arrive();
         if (part < 1) requestAnimationFrame(tick);
         else finish();
       };
@@ -130,7 +135,7 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
       fades.forEach((fade) => fade.cancel());
       scene.style.translate = scene.style.scale = '';
     };
-    return { done, cancel };
+    return { near, done, cancel };
   };
 
   /** Những nhóm chưa từng được vẽ. Nhóm rỗng ở đầu là phần khung: nền, tiêu đề, nút. */
@@ -183,6 +188,18 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
   if (later.length) addEventListener('load', () => { queue = queue.then(drawLater); }, { once: true });
   document.querySelectorAll(`[data-open-nook="${name}"]`).forEach((door) => door.addEventListener('pointerenter', prepare, { once: true }));
 
+  /** Khoá phần trang phía sau. showModal() bắt trình duyệt tính lại cả trang, máy yếu mất tới nửa giây, nên trong lúc
+   * chuyển động chỉ mở thường bằng show(), hình đứng yên rồi mới khoá. */
+  const lock = () => {
+    dialog.removeAttribute('open');
+    dialog.showModal();
+  };
+  /** Đã mở nhưng gần như trong suốt, để vẽ xong trước khi hiện ra. */
+  const unseen = (on: boolean) => {
+    dialog.style.opacity = on ? '0.01' : '';
+    dialog.style.pointerEvents = on ? 'none' : '';
+  };
+
   const show = async (smooth: boolean) => {
     if (dialog.open || root.dataset.nook) return;
     const ticket = ++turn;
@@ -192,22 +209,32 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
     if (!smooth) undrawn = [];
     hush(parts.flat(), false);
     hush(undrawn.flat(), true);
-    running = smooth ? lean(true, 900) : still;
     const prepared = ready?.();
-    // Máy quay dừng hẳn rồi mới vẽ, để chuyển động không bị khựng giữa chừng
-    if (running !== still) await Promise.all([running.done, Promise.race([prepared, wait(1500)])]);
-    if (ticket !== turn) return;
-    dialog.showModal();
-    opened?.();
-    if (smooth && !calm.matches) {
-      // Vẽ xong khi còn gần như trong suốt rồi mới hiện dần
-      dialog.style.opacity = '0.01';
-      await steady();
-      dialog.style.opacity = '';
+    const fading = smooth && !calm.matches;
+    if (fading && !undrawn.length) {
+      // Đã vẽ sẵn: mở ngầm trước khi máy quay chạy, rồi hiện dần ngay trong lúc máy quay đang dừng lại
+      unseen(true);
+      dialog.show();
+      await frames();
       if (ticket !== turn) return;
-      await settled([dialog.animate({ opacity: [0.01, 1] }, { duration: 380, easing: 'ease-out' })]);
+      running = lean(true, 900);
+      await running.near;
+    } else {
+      // Chưa vẽ sẵn: máy quay dừng hẳn rồi mới vẽ, để chuyển động không bị khựng giữa chừng
+      running = smooth ? lean(true, 900) : still;
+      if (running !== still) await Promise.all([running.done, Promise.race([prepared, wait(1500)])]);
+      if (ticket !== turn) return;
+      unseen(fading);
+      dialog.show();
+      if (fading) await steady();
     }
     if (ticket !== turn) return;
+    unseen(false);
+    if (fading) await settled([dialog.animate({ opacity: [0.01, 1] }, { duration: 380, easing: 'ease-out' })]);
+    await running.done;
+    if (ticket !== turn) return;
+    lock();
+    opened?.();
     root.classList.add('reading');
     running.cancel();
     running = still;
@@ -217,6 +244,8 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
   const hide = async () => {
     if (root.dataset.nook !== name) return;
     const ticket = ++turn;
+    // Bấm Back lúc góc còn chưa hiện hẳn thì mờ đi từ mức đang thấy, không chớp sáng lên
+    const seen = Number(getComputedStyle(dialog).opacity);
     root.classList.remove('reading');
     running.cancel();
     // Thanh cuộn vừa hiện lại, chờ căn phòng đo xong rồi mới lùi máy quay
@@ -224,10 +253,12 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
     if (ticket !== turn) return;
     running = lean(false, 850);
     if (dialog.open) {
-      const fade = dialog.animate({ opacity: [1, 0] }, { duration: calm.matches ? 0 : 300, easing: 'ease-in', fill: 'forwards' });
-      await settled([fade]);
+      const fade = dialog.animate({ opacity: [seen, 0] }, { duration: calm.matches ? 0 : 300, easing: 'ease-in', fill: 'forwards' });
+      // Đóng hẳn cũng nặng như khoá, nên chờ máy quay dừng
+      await Promise.all([settled([fade]), running.done]);
       dialog.close();
       fade.cancel();
+      unseen(false);
       closed?.();
     }
     await running.done;
@@ -253,7 +284,7 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
     }),
   );
   dialog.querySelector('[data-leave]')?.addEventListener('click', leave);
-  dialog.addEventListener('cancel', (event) => { event.preventDefault(); if (!escape?.()) leave(); });
+  dialog.addEventListener('cancel', (event) => { event.preventDefault(); if (!dialog.style.opacity && !escape?.()) leave(); });
   addEventListener('popstate', () => (location.hash === hash ? show(true) : hide()));
   return { leave, openIfLinked: () => { if (location.hash === hash) show(false); } };
 };

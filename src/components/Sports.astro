@@ -88,7 +88,8 @@ const seams = five.map((a) => `M${spin(8, a)}L${spin(20.5, a)}M${spin(20.5, a + 
 </dialog>
 
 <style>
-  .sports { --sky: 1.2rem; --shelf: 6.8rem; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: hidden; background: #a9def5; color: #1b1626; }
+  /* 100vw tính cả thanh cuộn của trang, nên khi thanh cuộn ẩn đi thì sân không bị nhích sang */
+  .sports { --sky: 1.2rem; --shelf: 6.8rem; position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100%; max-width: none; max-height: none; overflow: hidden; background: #a9def5; color: #1b1626; }
   .sports::backdrop { background: none; }
   .defs { position: absolute; width: 0; height: 0; }
   .courts { position: absolute; inset: 0; overflow: hidden; }

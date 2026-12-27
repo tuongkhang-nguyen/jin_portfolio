@@ -194,6 +194,8 @@ html.reading { overflow: hidden; }
 html[data-nook] .room { pointer-events: none; }
 /* Vẽ sẵn tủ sách và góc thể thao lúc rảnh, xem nook.ts */
 dialog[data-warm]:not([open]) { display: block; opacity: 0.001; pointer-events: none; will-change: opacity; }
+/* Đang hiện dần, chưa khoá phần trang phía sau: vẫn phải nằm trên thanh menu */
+dialog[open]:not(:modal) { z-index: 60; }
 html[data-nook] dialog[data-warm]:not([open]) { display: none !important; }
 
 /* Lời mời vào máy tính */

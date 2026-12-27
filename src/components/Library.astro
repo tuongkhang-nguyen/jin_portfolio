@@ -110,7 +110,8 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
 </script>
 
 <style>
-  .library { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: hidden auto; overscroll-behavior: contain; background: radial-gradient(90vw 60vh at 50% -10%, #5b3416, transparent) #150d09; color: #f0d9ae; scrollbar-color: #6b4426 #150d09; }
+  /* 100vw tính cả thanh cuộn của trang, nên khi thanh cuộn ẩn đi thì sách không bị nhích sang */
+  .library { position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100%; max-width: none; max-height: none; overflow: hidden auto; overscroll-behavior: contain; background: radial-gradient(90vw 60vh at 50% -10%, #5b3416, transparent) #150d09; color: #f0d9ae; scrollbar-color: #6b4426 #150d09; }
   .library::backdrop { background: none; }
   .library :focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
   .library [hidden] { display: none; }

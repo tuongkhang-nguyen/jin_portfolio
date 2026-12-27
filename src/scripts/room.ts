@@ -73,6 +73,10 @@ setTimeout(blink, 2500);
 const ZOOM_TIME = 1600;
 /** Thời gian lướt tiếp tới mục ở xa hơn, ví dụ Dự án. */
 const GLIDE_TIME = 1300;
+/** Bấm nút về căn phòng khi đang đọc ở dưới: lướt về đầu trang lâu nhất chừng này rồi máy quay lùi ra. */
+const LEAVE_TIME = 300;
+/** Từ tiến độ này trở lên nội dung che kín màn hình, máy quay có chạy cũng không ai thấy. */
+const COVERED = 0.84;
 /** Độ trễ của máy quay khi lăn chuột, để từng nấc lăn hoà vào nhau. */
 const FOLLOW_TIME = 110;
 /** Ngừng cuộn chừng này mili giây ở giữa chừng thì máy quay tự đi nốt. */
@@ -261,7 +265,8 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
 
   /** Chạy cảnh phóng tới 0 (căn phòng) hoặc 1 (trong màn hình). */
   const zoom = async (to: number) => {
-    const from = shown;
+    // Lùi ra thì bỏ qua đoạn đầu bị nội dung che, để bấm là thấy chuyển động ngay
+    const from = to < shown ? Math.min(shown, COVERED) : shown;
     const distance = Math.abs(to - from);
     if (distance < 0.001) return true;
     heading = zooming = to > from ? 1 : -1;
@@ -269,7 +274,7 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
     // khi bay xong. Cuộn ở từng khung hình bắt trình duyệt tính lại cả trang.
     jump(track);
     // Đi từ đầu này sang đầu kia thì cảnh phóng đã tự êm ở hai đầu, đi từ giữa chừng thì cần làm êm thêm
-    const pace = distance > 0.96 ? (part: number) => part : soft;
+    const pace = distance > 0.96 || from === COVERED ? (part: number) => part : soft;
     const finished = await play(ZOOM_TIME * Math.max(0.35, distance), (part) => {
       draw(from + (to - from) * pace(part));
     });
@@ -290,12 +295,13 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
   /** Máy quay bay tới một mục, đi qua cảnh phóng nếu cần. */
   const fly = async (target: HTMLElement) => {
     const ticket = (flight = ++flights);
-    const glide = async (to: number) => {
+    const glide = async (to: number, time = GLIDE_TIME) => {
       const from = scrollY;
-      return Math.abs(to - from) < 2 || play(GLIDE_TIME, (part) => jump(from + (to - from) * soft(part)));
+      return Math.abs(to - from) < 2 || play(time, (part) => jump(from + (to - from) * soft(part)));
     };
     if (target === room) {
-      if (!(await glide(isIn() ? 0 : Math.min(scrollY, track))) || flight !== ticket) return;
+      const top = isIn() ? 0 : Math.min(scrollY, track);
+      if (!(await glide(top, Math.min(LEAVE_TIME, (scrollY - top) / 4))) || flight !== ticket) return;
       open();
       if (!(await zoom(0)) || flight !== ticket) return;
       history.pushState({ place: 'room' }, '', location.pathname + location.search);
