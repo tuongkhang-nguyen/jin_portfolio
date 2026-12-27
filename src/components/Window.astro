@@ -1,0 +1,14 @@
+---
+interface Props { title: string; tint: string; collapse: string; level?: 'h2' | 'h3'; id?: string; class?: string; order?: number }
+const { title, tint, collapse, level: Heading = 'h2', id, class: className, order } = Astro.props;
+---
+
+<section id={id} data-win class:list={['win', order !== undefined && 'pops', className]} style={`--tint:var(--color-${tint});--i:${order ?? 0}`}>
+  <div class="win-bar">
+    <Heading>{title}</Heading>
+    <button type="button" aria-expanded="true" aria-label={`${collapse}: ${title}`}>
+      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path class="down" d="M3 8h10" /><path class="up" d="M3 8h10M8 3v10" /></svg>
+    </button>
+  </div>
+  <slot />
+</section>

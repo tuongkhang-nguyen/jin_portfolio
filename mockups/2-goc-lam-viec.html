@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mẫu 2: Góc làm việc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#bfe3d3;--ink:#17322b;--desk:#c9774a;--desk2:#a85c35;--sky:#8fd0f0;--city:#6db4d8;--win:#8fd0f0;--glow:0;--h:min(84svh,62vw)}
+.night{--wall:#26355e;--ink:#f4f1e4;--desk:#7d4a3a;--desk2:#643829;--sky:#101a3c;--city:#1d2a56;--win:#ffd76e;--glow:1}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wall);color:var(--ink);font:400 1.0625rem/1.6 'Be Vietnam Pro',sans-serif;transition:background-color .6s,color .6s;overflow-x:hidden}
+a{color:inherit}
+header{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:.3rem 2rem;align-items:center;padding:1.1rem clamp(1.2rem,4vw,4rem);font-weight:600}
+header nav{display:flex;gap:1.6rem;margin-left:auto}header a{text-decoration:none;padding:.5rem 0}header a:hover{text-decoration:underline;text-underline-offset:.35em}
+main{position:relative;min-height:calc(100svh - 4.7rem);overflow:hidden}
+.t{position:relative;z-index:2;padding:clamp(1rem,7svh,5rem) clamp(1.2rem,4vw,4rem) 0;width:min(46%,40rem)}
+h1{font:800 clamp(3rem,6.6vw,6.2rem)/1.02 'Baloo 2',sans-serif;letter-spacing:-.02em}
+h2{font:700 clamp(1.4rem,2.2vw,2rem)/1.2 'Baloo 2',sans-serif;margin:.4rem 0 1rem}
+.act{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{font:600 1rem/1 'Be Vietnam Pro',sans-serif;border:0;border-radius:1rem;padding:1rem 1.35rem;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.f{background:#ef4f3b;color:#fff;background:#d63d2a}.g{background:var(--ink);color:var(--wall)}
+.desk{position:absolute;inset:auto 0 0;height:calc(var(--h)*.17);background:var(--desk);border-top:calc(var(--h)*.018) solid var(--desk2);transition:background-color .6s,border-color .6s}
+svg.s{position:absolute;right:clamp(-1rem,1vw,3rem);bottom:0;height:var(--h);width:auto;max-width:none}
+svg .fade,svg [fill^="var"]{transition:fill .6s,opacity .6s}
+.lamp{cursor:pointer}.lamp:hover .head{transform:rotate(-4deg)}.head{transform-origin:112px 372px;transition:transform .3s}
+:focus-visible{outline:3px solid #ef4f3b;outline-offset:4px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+.tail{transform-origin:690px 520px;animation:tail 3s ease-in-out infinite alternate}@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.lid{animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.code rect{animation:type 7s steps(12) infinite backwards;animation-delay:calc(var(--n)*.45s);transform-origin:left;transform-box:fill-box}@keyframes type{0%{transform:scaleX(0)}8%,100%{transform:scaleX(1)}}
+.cloud{animation:cl 26s linear infinite alternate}@keyframes cl{to{transform:translateX(90px)}}}
+.lid{transform-box:fill-box;transform-origin:top}
+@media(max-width:800px){:root{--h:min(56svh,96vw)}.t{width:100%;padding-top:1rem;padding-bottom:calc(var(--h) + 1rem)}svg.s{right:50%;transform:translateX(50%)}header nav{margin:0;width:100%}}
+</style></head><body>
+<header><span>Nguyễn Văn A</span><nav><a href="#">Dự án</a><a href="#">Kinh nghiệm</a><a href="#">Liên hệ</a></nav></header>
+<main><div class="t"><h1>Chào, mình là Văn A</h1><h2>Lập trình viên web ở TP. Hồ Chí Minh</h2>
+<p>Hơn 2 năm xây ứng dụng web từ giao diện đến API. Đây là góc làm việc của mình, bạn cứ xem quanh nhé.</p>
+<div class="act"><a class="btn f" href="#">Xem dự án</a><button class="btn g" id="n">Bật đèn bàn</button></div></div>
+<div class="desk"></div>
+<svg class="s" viewBox="0 0 800 640" role="img" aria-label="Bàn làm việc với màn hình, ly cà phê sữa đá, đèn bàn và một con mèo">
+<!-- cửa sổ -->
+<rect x="440" y="24" width="300" height="270" rx="14" fill="#fff8ea"/><g clip-path="url(#w)"><rect x="456" y="40" width="268" height="238" fill="var(--sky)"/>
+<circle cx="660" cy="96" r="27" fill="#ffe08a"/><circle class="fade" cx="648" cy="88" r="24" fill="var(--sky)" style="opacity:var(--glow)"/>
+<g class="cloud fade" fill="#fff" style="opacity:calc(1 - var(--glow)*.9)"><ellipse cx="520" cy="104" rx="34" ry="12"/><ellipse cx="535" cy="94" rx="20" ry="13"/></g>
+<path fill="var(--city)" d="M456 278v-70h30v-26h26v40h20v-76h12v-22h8v22h12v60h22v-32h34v52h18v-68h28v44h22v-24h36v110z"/>
+<g fill="var(--win)"><path d="M494 194h6v8h-6zM540 160h6v8h-6zM552 178h6v8h-6zM540 198h6v8h-6zM596 190h6v8h-6zM608 208h6v8h-6zM652 172h6v8h-6zM664 192h6v8h-6zM652 212h6v8h-6zM700 200h6v8h-6zM464 222h6v8h-6z"/></g></g>
+<clipPath id="w"><rect x="456" y="40" width="268" height="238" rx="4"/></clipPath><path d="M590 40v238M456 160h268" stroke="#fff8ea" stroke-width="9"/><rect x="426" y="288" width="328" height="16" rx="6" fill="#e9dcc2"/>
+<!-- kệ -->
+<g transform="translate(96 -64)"><rect x="60" y="196" width="230" height="13" rx="4" fill="var(--desk2)"/><path fill="#d63d2a" d="M84 110h24v86H84z"/><path fill="#fff8ea" d="M108 124h18v72h-18z"/><path fill="#f3b63f" d="M126 104h28v92h-28z"/><path fill="#2c6e8f" d="m160 118 22-6 22 78-22 6z"/><path fill="#d98a5b" d="M232 164h42l-6 32h-30z"/><path fill="#2f8a5b" d="M252 166c-4-30-30-34-32-52 20 0 32 16 33 34 0-30 12-46 26-50 2 22-14 40-20 54 8-14 20-20 32-18-4 18-24 24-32 32z"/></g>
+<!-- ánh đèn --><path class="fade" d="M150 392 60 536h250L196 372z" fill="#ffe08a" style="opacity:calc(var(--glow)*.42)"/>
+<!-- màn hình -->
+<path fill="#23303a" d="M392 470h56l10 62h-76z"/><rect x="352" y="526" width="136" height="14" rx="7" fill="#23303a"/><rect x="262" y="296" width="316" height="190" rx="14" fill="#23303a"/><rect x="274" y="308" width="292" height="166" rx="6" fill="#14202b"/>
+<g class="code" transform="translate(292 328)"><rect style="--n:0" width="70" height="9" rx="4" fill="#ff8f7d"/><rect style="--n:1" x="80" width="92" height="9" rx="4" fill="#fff8ea"/><rect style="--n:2" x="20" y="20" width="120" height="9" rx="4" fill="#8fd0f0"/><rect style="--n:3" x="20" y="40" width="56" height="9" rx="4" fill="#f3b63f"/><rect style="--n:4" x="84" y="40" width="108" height="9" rx="4" fill="#fff8ea"/><rect style="--n:5" x="40" y="60" width="138" height="9" rx="4" fill="#7fd1a4"/><rect style="--n:6" x="40" y="80" width="82" height="9" rx="4" fill="#fff8ea"/><rect style="--n:7" x="20" y="100" width="46" height="9" rx="4" fill="#f3b63f"/><rect style="--n:8" y="120" width="34" height="9" rx="4" fill="#ff8f7d"/></g>
+<!-- bàn phím --><path d="M318 566h232l16 34H302z" fill="#fff8ea"/><path d="M328 575h212M324 583h220M320 591h228" stroke="#c9bda4" stroke-width="4" stroke-dasharray="13 4"/>
+<!-- đèn --><g class="lamp" id="lamp"><rect x="66" y="528" width="92" height="14" rx="7" fill="#d63d2a"/><path d="M112 530 88 446l24-74" fill="none" stroke="#d63d2a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g class="head"><path d="m104 352 74-14 30 48-76 34z" fill="#d63d2a" transform="rotate(-6 150 380)"/><ellipse class="fade" cx="172" cy="404" rx="24" ry="10" transform="rotate(-24 172 404)" fill="#ffe08a" style="opacity:calc(.35 + var(--glow)*.65)"/></g></g>
+<!-- cà phê sữa đá --><path d="m208 440-10-34" stroke="#ef8f7d" stroke-width="6" stroke-linecap="round"/><path d="M184 440h56l-6 102h-44z" fill="#fff" opacity=".55"/><path d="M187 462h50l-3 50h-44z" fill="#6b3a1f"/><path d="M189 508h46l-2 30h-41z" fill="#f0dcb8"/><g fill="#fff" opacity=".6"><rect x="194" y="456" width="16" height="15" rx="3" transform="rotate(-10 202 464)"/><rect x="214" y="462" width="16" height="15" rx="3" transform="rotate(14 222 470)"/></g>
+<!-- mèo --><g><path class="tail" d="M690 520c50 4 66-34 50-66-6-12-22-6-18 6 8 24-4 34-36 34z" fill="#e8873c"/><path d="M604 542c-10-74 14-118 50-118s62 44 52 118z" fill="#f09a4d"/><path d="M632 542c-4-46 6-68 22-68s28 22 24 68z" fill="#fff3df"/>
+<path d="m602 402 4-54 34 26zM706 402l-4-54-34 26z" fill="#f09a4d"/><path d="m610 384 2-22 16 14zM698 384l-2-22-16 14z" fill="#f7b9a0"/><ellipse cx="654" cy="408" rx="55" ry="46" fill="#f09a4d"/><path d="M654 363v20M640 365l3 15M668 365l-3 15M600 404l16 3M708 404l-16 3" stroke="#c9692a" stroke-width="5" stroke-linecap="round"/>
+<g id="eyes"><g><ellipse cx="634" cy="406" rx="12" ry="13" fill="#fff"/><circle class="p" cx="634" cy="406" r="7" fill="#17322b"/><ellipse class="lid" cx="634" cy="406" rx="13" ry="14" fill="#f09a4d"/></g><g><ellipse cx="674" cy="406" rx="12" ry="13" fill="#fff"/><circle class="p" cx="674" cy="406" r="7" fill="#17322b"/><ellipse class="lid" cx="674" cy="406" rx="13" ry="14" fill="#f09a4d"/></g></g>
+<path d="M648 424h12l-6 6z" fill="#d6604a"/><path d="M654 430c0 8-12 8-13 2M654 430c0 8 12 8 13 2" fill="none" stroke="#7a3d17" stroke-width="3" stroke-linecap="round"/><ellipse cx="632" cy="540" rx="17" ry="9" fill="#fff3df"/><ellipse cx="678" cy="540" rx="17" ry="9" fill="#fff3df"/></g>
+</svg></main>
+<script>
+const root=document.documentElement;const set=on=>{root.classList.toggle('night',on);n.textContent=on?'Tắt đèn bàn':'Bật đèn bàn'};
+const flip=()=>set(!root.classList.contains('night'));n.onclick=flip;lamp.onclick=flip;
+const P=[...document.querySelectorAll('.p')];
+addEventListener('pointermove',e=>{P.forEach(p=>{const r=p.parentNode.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);p.setAttribute('transform',`translate(${Math.cos(a)*5} ${Math.sin(a)*5})`)})});
+</script></body></html>

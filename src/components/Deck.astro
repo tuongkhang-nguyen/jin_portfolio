@@ -1,0 +1,66 @@
+---
+/** Bàn phím điều khiển sáu phím đặt trên bàn, mỗi phím là một cài đặt thật của trang. Phần xử lý ở settings.ts. */
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const other = lang === 'vi' ? { code: 'en', href: '/' } : { code: 'vi', href: '/vi/' };
+
+const icons = {
+  day: 'M22 15a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM22 7v3M22 34v3M7 22h3M34 22h3M11.400 11.400l2.100 2.100M30.500 30.500l2.100 2.100M11.400 32.600l2.100-2.100M30.500 13.500l2.100-2.100',
+  night: 'M33 26A12.500 12.500 0 0 1 18 11a12.500 12.500 0 1 0 15 15z',
+  auto: 'M22 9a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM22 14.500V22l5.500 3.500',
+  motion: 'M27 15a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM7 16h8M5 22h9M7 28h8',
+  full: 'M9 17V9h8M27 9h8v8M35 27v8h-8M17 35H9v-8',
+};
+---
+
+<div class="deck" role="group" aria-label={t.settings}>
+  <svg class="case" viewBox="0 0 166 130" aria-hidden="true">
+    <radialGradient id="deck-glow"><stop stop-color="#c9b6ff" /><stop offset=".55" stop-color="#b9a2f7" stop-opacity=".4" /><stop offset="1" stop-color="#b9a2f7" stop-opacity="0" /></radialGradient>
+    <ellipse class="glow" cx="83" cy="60" rx="138" ry="112" fill="url(#deck-glow)" />
+    <path d="M10 124h152l8 7H2z" fill="#1b1626" opacity=".18" />
+    <path d="M30 108h106l12 18H18z" fill="#131c23" stroke="#131c23" stroke-width="4" stroke-linejoin="round" />
+    <rect y="3" width="166" height="116" rx="15" fill="#131c23" /><rect width="166" height="115" rx="15" fill="#2f3f4b" /><rect x="6" y="6" width="154" height="103" rx="11" fill="#17212a" />
+  </svg>
+  <span class="name" aria-hidden="true">{t.settings}</span>
+  <button type="button" class="key" style="--on:#ffd75e" data-light="day"><svg viewBox="0 0 44 44" aria-hidden="true"><path d={icons.day} /></svg><span>{t.day}</span></button>
+  <button type="button" class="key" style="--on:#b9a2f7" data-light="night"><svg viewBox="0 0 44 44" aria-hidden="true"><path d={icons.night} /></svg><span>{t.night}</span></button>
+  <button type="button" class="key" style="--on:#c8f169" data-light="auto"><svg viewBox="0 0 44 44" aria-hidden="true"><path d={icons.auto} /></svg><span>{t.realTime}</span></button>
+  <a class="key" style="--on:#ffa9c6" href={other.href} hreflang={other.code}>
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <rect x={lang === 'vi' ? 5 : 23} y="13" width="17" height="18" rx="5" fill="var(--on)" stroke="none" />
+      <g class="tongue">{['VI', 'EN'].map((name, i) => <text x={i ? 31.5 : 13.5} y="26" fill={name.toLowerCase() === lang ? '#1b1626' : 'var(--on)'}>{name}</text>)}</g>
+    </svg>
+    <span lang={other.code}>{t.switchTo}</span>
+  </a>
+  <button type="button" class="key" style="--on:#ff7a59" data-motion><svg viewBox="0 0 44 44" aria-hidden="true"><path d={icons.motion} /><path class="slash" d="M9 35 35 9" /></svg><span>{t.motion}</span></button>
+  <button type="button" class="key" style="--on:#8fd0f0" data-full><svg viewBox="0 0 44 44" aria-hidden="true"><path d={icons.full} /></svg><span>{t.fullscreen}</span></button>
+</div>
+
+<style>
+  /* Vị trí theo khung tranh 1100 x 640 của căn phòng */
+  .deck { --u: calc(var(--h) / 640); position: absolute; left: calc(var(--u) * 211); top: calc(var(--u) * 473); width: calc(var(--u) * 166); height: calc(var(--u) * 115); display: grid; grid-template-columns: repeat(3, calc(var(--u) * 44)); gap: calc(var(--u) * 5); place-content: center; }
+  .case { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; pointer-events: none; }
+  .key { display: block; z-index: 1; border-radius: calc(var(--u) * 9); color: var(--on); cursor: pointer; }
+  .key svg { display: block; width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 9); background: #241d33; box-shadow: inset 0 0 0 calc(var(--u) * 1.5) rgb(255 255 255 / 0.1), 0 calc(var(--u) * 2) 0 #0a1015; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .key[aria-pressed='true'] { color: #1b1626; }
+  .key[aria-pressed='true'] svg { background: var(--on); }
+  .key:hover svg { filter: brightness(1.14); }
+  .key:active svg { translate: 0 calc(var(--u) * 1.5); }
+  .key:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .key:disabled { opacity: 0.4; cursor: default; }
+  .key[aria-pressed='true'] .slash { display: none; }
+  .tongue { fill: none; stroke: none; font: 800 12px var(--font-display); text-anchor: middle; }
+  /* Nhãn phía trên: bình thường là tên bàn phím, rê vào phím nào thì là việc phím đó làm */
+  .deck span { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 0.5rem); translate: -50% 0; border-radius: 0.8rem; background: #fff8ea; color: #1b1626; padding: 0.25rem 0.65rem 0.15rem; font: 700 0.92rem / 1.3 var(--font-display); white-space: nowrap; pointer-events: none; }
+  .deck span::after { content: ''; position: absolute; left: 50%; top: calc(100% - 1px); margin-left: -7px; border: 7px solid transparent; border-top-color: #fff8ea; border-bottom: 0; }
+  .deck .name { left: 38%; }
+  .key span { opacity: 0; background: #ffd75e; }
+  .key span::after { border-top-color: #ffd75e; }
+  .key:is(:hover, :focus-visible) span { opacity: 1; }
+  .deck:has(.key:is(:hover, :focus-visible)) .name { opacity: 0; }
+  /* Màn hình dọc không thấy góc bàn này, ở đó dùng nút trên menu */
+  @media (max-aspect-ratio: 1/1), (max-width: 40rem) { .deck { display: none; } }
+</style>

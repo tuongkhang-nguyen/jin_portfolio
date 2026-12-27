@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from './Cat.astro';
+import CompanyProject from './CompanyProject.astro';
+import Header from './Header.astro';
+import Library from './Library.astro';
+import Sports from './Sports.astro';
+import Project from './Project.astro';
+import Room from './Room.astro';
+import Window from './Window.astro';
+import { findCv } from '../data/cv';
+import { portfolio as p } from '../data/portfolio';
+import { canShow, hasLibrary, isSample } from '../data/sample';
+import { formatMonth, ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const cv = findCv(lang);
+const email = canShow(p.email) ? p.email : '';
+const links = p.links.filter((link) => canShow(link.url));
+const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Room lang={lang} />
+
+    <div class="os" data-os>
+      <div class="os-inner">
+        <div class="grid items-start gap-x-8 gap-y-8 lg:grid-cols-12">
+          <Window id="about" title={t.about} tint="lime" collapse={t.collapse} order={0} class="lg:col-span-7">
+            <div class="p-5 sm:p-8">
+              <p class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-extrabold leading-[1.1] tracking-tight">{p.name}</p>
+              {p.about.paragraphs.map((text) => <p class="mt-4 max-w-[58ch] text-lg">{text[lang]}</p>)}
+              <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+                {p.about.facts.map((fact) => (
+                  <div class="flex flex-col-reverse"><dt class="text-soft">{fact.label[lang]}</dt><dd class="font-display text-2xl font-bold leading-tight">{fact.value[lang]}</dd></div>
+                ))}
+              </dl>
+              {(cv || links.length > 0) && <div class="mt-7 flex flex-wrap gap-3">
+                {cv && <a class="btn btn-main" href={`/${cv}`} download>{t.cv}</a>}
+                {!cv && import.meta.env.DEV && <span class="btn btn-main">{t.cv}<span class="sample">mẫu</span></span>}
+                {links.map((link) => <a class="btn" href={link.url}>{link.label}{isSample(link.url) && <span class="sample">mẫu</span>}</a>)}
+              </div>}
+            </div>
+          </Window>
+
+          <Window id="skills" title={t.skills} tint="rose" collapse={t.collapse} order={1} class="lg:col-span-5 lg:mt-20">
+            <div class="rounded-b-[11px] bg-night p-5 font-mono leading-relaxed text-[#e9e3f7] sm:p-7">
+              {p.skills.map((group) => (
+                <div class="mb-5">
+                  <h3 class="font-mono! text-base font-bold text-lime"><span aria-hidden="true">$ </span>{group.group[lang]}</h3>
+                  <ul class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                    {group.items.map((item) => (
+                      <li class:list={[item.main && 'font-bold text-sun']}>{item.name}{item.main && <span class="sr-only"> ({t.regular})</span>}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <p aria-hidden="true"><span class="text-[#a79bc4]"># <span class="font-bold text-sun">■</span> {t.regular}</span><br /><span class="text-lime">$ </span><span class="cursor inline-block h-[1.1em] w-[0.6em] bg-lime align-[-0.2em]"></span></p>
+            </div>
+          </Window>
+
+          <Window id="adapt" title={t.adapt} tint="coral" collapse={t.collapse} order={2} class="lg:col-span-12 lg:mt-10">
+            <div class="p-5 sm:p-8">
+              <dl class="grid gap-x-10 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
+                {p.adapt.items.map((item) => (
+                  <div><dt class="font-display text-2xl font-bold leading-tight">{item.title[lang]}</dt><dd class="mt-2">{item.text[lang]}</dd></div>
+                ))}
+              </dl>
+              <p class="mt-8 max-w-[62ch] border-t-2 border-edge pt-6 font-display text-2xl font-bold leading-snug dark:border-[#4a3f6b]">{p.adapt.open[lang]}</p>
+            </div>
+          </Window>
+
+          <Window id="experience" title={t.experience} tint="sun" collapse={t.collapse} order={3} class="lg:col-span-8 lg:mt-6">
+            <ol class="px-5 sm:px-8">
+              {p.experience.map((job) => (
+                <li class="grid gap-x-8 gap-y-1 border-edge py-7 not-last:border-b-2 dark:border-[#4a3f6b] sm:grid-cols-[10.500rem_1fr]">
+                  <p class="font-mono text-[0.95rem] text-soft sm:pt-1">{formatMonth(job.start, lang)} – {job.end ? formatMonth(job.end, lang) : t.present}</p>
+                  <div>
+                    <h3 class="text-2xl">{job.role[lang]}</h3>
+                    <p class="font-semibold text-soft">{job.company[lang]}</p>
+                    <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-coral">{job.points.map((point) => <li class="max-w-[62ch]">{point[lang]}</li>)}</ul>
+                    <p class="mt-4 font-mono text-[0.95rem]">{job.tech.join(', ')}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Window>
+
+          <Window title={t.education} tint="aqua" collapse={t.collapse} order={4} class="lg:col-span-4 lg:mt-20">
+            <div class="p-5 sm:p-7">
+              {p.education.map((item) => (
+                <div class="not-first:mt-5"><h3 class="text-2xl">{item.school[lang]}</h3><p>{item.degree[lang]}</p><p class="mt-1 font-mono text-[0.95rem] text-soft">{item.period}</p></div>
+              ))}
+              <dl class="mt-6 space-y-3 border-t-2 border-edge pt-5 dark:border-[#4a3f6b]">
+                {p.languages.map((item) => <div><dt class="font-display text-xl font-bold leading-tight">{item.name[lang]}</dt><dd>{item.level[lang]}</dd></div>)}
+              </dl>
+            </div>
+          </Window>
+
+          <Window title={t.approach} tint="lime" collapse={t.collapse} order={5} class="lg:col-span-7 lg:mt-4">
+            <ol class="space-y-5 p-5 sm:p-8">
+              {p.approach.map((step, i) => (
+                <li class="grid grid-cols-[2.25rem_1fr] gap-x-3">
+                  <span aria-hidden="true" class="font-display text-3xl font-extrabold leading-none text-soft">{i + 1}</span>
+                  <div><h3 class="text-xl leading-tight">{step.title[lang]}</h3><p class="mt-1 max-w-[56ch]">{step.text[lang]}</p></div>
+                </li>
+              ))}
+            </ol>
+          </Window>
+
+          <Window title={t.offwork} tint="rose" collapse={t.collapse} order={6} class="lg:col-span-5 lg:mt-20">
+            <dl class="space-y-4 p-5 sm:p-7">
+              {p.offwork.map((item) => <div><dt class="font-display text-xl font-bold leading-tight">{item.title[lang]}</dt><dd>{item.text[lang]}{item.nook && (item.nook !== 'library' || hasLibrary) && <> <a class="underlink" href={`#${item.nook}`} data-open-nook={item.nook}>{item.nook === 'library' ? t.openLibrary : t.openSports}</a></>}</dd></div>)}
+            </dl>
+          </Window>
+        </div>
+
+        <section id="projects" class="pt-24">
+          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div>
+              <h2 class="on-desk text-5xl font-extrabold sm:text-6xl">{t.companyProjects}</h2>
+              <p class="on-desk mt-3 max-w-[58ch] text-lg font-semibold">{t.companyNote}</p>
+            </div>
+            <a class="btn" href="#personal-projects">{t.personalProjects}</a>
+          </div>
+          <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
+            {p.companyProjects.map((project, i) => <CompanyProject project={project} lang={lang} wide={i === 0} tint={tints[(i + 1) % tints.length]} class={i === 0 ? 'lg:col-span-2' : ''} />)}
+          </div>
+        </section>
+
+        <section id="personal-projects" class="pt-24">
+          <h2 class="on-desk text-5xl font-extrabold sm:text-6xl">{t.personalProjects}</h2>
+          <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
+            {p.projects.map((project, i) => {
+              const wide = i === 0 || (i === p.projects.length - 1 && i % 2 === 1);
+              return <Project project={project} lang={lang} wide={wide} tint={tints[i % tints.length]} class={wide ? 'lg:col-span-2' : i % 2 === 0 ? 'lg:mt-16' : ''} />;
+            })}
+          </div>
+        </section>
+
+        <Window id="contact" title={t.contact} tint="coral" collapse={t.collapse} class="mx-auto mt-56 max-w-4xl scroll-mt-40">
+          <div class="sitter"><Cat /></div>
+          <div class="px-5 pt-5 sm:px-9 sm:pt-9">
+            <p class="font-display text-3xl font-bold leading-tight sm:text-4xl">{t.contactTitle}</p>
+            <p class="mt-2 text-lg text-soft">{t.contactBody}</p>
+            {(cv || (!email && links.length > 0)) && (
+              <div class="mt-6 flex flex-wrap gap-3">
+                {cv && <a class="btn btn-main" href={`/${cv}`} download>{t.cv}</a>}
+                {!email && links.map((link) => <a class="btn" href={link.url}>{link.label}{isSample(link.url) && <span class="sample">mẫu</span>}</a>)}
+              </div>
+            )}
+            {import.meta.env.DEV && isSample(email) && <p class="mt-6 rounded-lg bg-sun p-4 font-semibold text-night">Email và các nút có nhãn "mẫu" chỉ hiện khi chạy pnpm dev. Thay bằng thông tin thật trong src/data/portfolio.ts để đưa lên trang.</p>}
+          </div>
+          {email ? <form action={`mailto:${email}`} data-mail={email} class="p-5 sm:p-9">
+            <p>{t.mailTo}: <a class="underlink [overflow-wrap:anywhere]" href={`mailto:${email}`}>{email}</a></p>
+            <label class="mt-5 block font-semibold" for="subject">{t.mailSubject}</label>
+            <input class="field mt-1.5" id="subject" name="subject" value={t.mailSubjectValue} autocomplete="off" />
+            <label class="mt-4 block font-semibold" for="body">{t.mailBody}</label>
+            <textarea class="field mt-1.5 min-h-36" id="body" name="body"></textarea>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="submit" class="btn btn-main">{t.mailSend}</button>
+              <button type="button" class="btn" data-copy={email} data-done={t.copied} data-failed={t.copyFailed}>{t.copy}</button>
+              {links.map((link) => <a class="btn" href={link.url}>{link.label}{isSample(link.url) && <span class="sample">mẫu</span>}</a>)}
+            </div>
+            <p class="sr-only" role="status" data-copy-status></p>
+          </form> : <div class="h-5 sm:h-9"></div>}
+        </Window>
+
+        <footer class="on-desk mt-16 flex flex-wrap items-center justify-between gap-3 font-semibold">
+          <p>© {new Date().getFullYear()} {p.name}</p>
+          <a class="underlink py-2" href="#room">{t.backToRoom}</a>
+        </footer>
+      </div>
+    </div>
+  </main>
+  <Sports lang={lang} />
+  {hasLibrary && <Library lang={lang} />}
+</Base>
+
+<script>
+  import '../scripts/room';
+  import '../scripts/desktop';
+</script>

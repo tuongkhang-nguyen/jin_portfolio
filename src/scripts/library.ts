@@ -1,0 +1,208 @@
+/** Tủ sách: lấy sách ra đọc, lật bìa và lọc sách. Phần mở, đóng nằm ở nook.ts. */
+import { calm, frames, nook, settled } from './nook';
+
+const dialog = document.querySelector<HTMLDialogElement>('[data-library-room]');
+
+if (dialog) {
+  const spines = [...dialog.querySelectorAll<HTMLButtonElement>('[data-spine]')];
+  // Cùng thứ tự với sách trên kệ
+  const pages = spines.map((spine) => dialog.querySelector<HTMLElement>(`[data-book="${spine.dataset.spine}"]`)!);
+  /** Chữ trên bìa là phần vẽ tốn nhất, nên mỗi lần chỉ vẽ vài cuốn. */
+  const inGroups = (list: HTMLElement[]) => Array.from({ length: Math.ceil(list.length / 3) }, (_, i) => list.slice(i * 3, i * 3 + 3));
+  /** Chữ trên bìa có phông riêng, chỉ tải khi có người mở tủ. */
+  const loadFonts = () => Promise.all(['600 1em "Lora Variable"', '600 1em "Oswald Variable"', '800 1em "Playfair Display Variable"'].map((font) => document.fonts.load(font, 'Tủ sách').catch(() => [])));
+  const { openIfLinked } = nook({
+    name: 'library',
+    dialog,
+    ready: loadFonts,
+    parts: inGroups(spines.filter((spine) => !spine.closest('li')!.hidden)),
+    escape: () => { if (reading < 0) return false; putBack(); return true; },
+    closed: () => tidyUp(),
+  });
+
+  /* ---------- Lấy sách ra đọc ---------- */
+  const reader = dialog.querySelector<HTMLElement>('[data-reader]');
+  const shelves = dialog.querySelector<HTMLElement>('[data-case]');
+  let reading = -1;
+  let busy = false;
+  /** Tăng lên mỗi lần đóng tủ, để chuyển động đang dở biết mà dừng. */
+  let visit = 0;
+  const time = (value: number) => (calm.matches ? 0 : value);
+  const smooth = 'cubic-bezier(0.35, 0, 0.2, 1)';
+
+  /** Bìa lật mở hoặc khép lại. Khi khép, cuốn sách trượt về giữa. */
+  const flip = (tome: HTMLElement, opening: boolean, duration: number) => {
+    const cover = tome.querySelector<HTMLElement>('[data-cover]');
+    const shift = getComputedStyle(tome).translate;
+    const turns = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+    const slides = [{ translate: '0 0' }, { translate: shift === 'none' ? '0 0' : shift }];
+    const options = { duration: time(duration), easing: smooth, fill: 'both' } as const;
+    return [cover?.animate(opening ? turns : turns.reverse(), options), tome.animate(opening ? slides : slides.reverse(), options)].filter((item) => !!item);
+  };
+  /** Sách bay từ kệ ra giữa màn hình, hoặc bay về đúng chỗ cũ. */
+  const carry = (tome: HTMLElement, spine: HTMLElement, out: boolean) => {
+    const home = spine.getBoundingClientRect();
+    const spot = tome.parentElement!.getBoundingClientRect();
+    const x = home.left + home.width / 2 - spot.left - spot.width / 2;
+    const y = home.top + home.height / 2 - spot.top - spot.height / 2;
+    const path = [
+      { transform: `translate(${x}px, ${y}px) scale(${home.height / tome.offsetHeight})` },
+      { transform: 'translate(0, 0) scale(1)' },
+    ];
+    return tome.animate(out ? path : path.reverse(), { duration: time(out ? 520 : 420), easing: smooth, fill: 'both' });
+  };
+
+  /** Đóng tủ giữa chừng: trả mọi thứ về kệ ngay. */
+  function tidyUp() {
+    visit++;
+    dialog!.getAnimations({ subtree: true }).forEach((item) => item.cancel());
+    pages.forEach((page) => { page.hidden = true; });
+    spines.forEach((spine) => spine.removeAttribute('data-out'));
+    if (reader) reader.hidden = true;
+    if (shelves) shelves.inert = false;
+    reading = -1;
+    busy = false;
+    // Lần mở sau lại bắt đầu từ vài cuốn nổi bật
+    if (dialog!.querySelector('[data-whole]')) pick('best');
+  }
+
+  const take = async (index: number) => {
+    if (busy || !reader || !shelves || reading === index) return;
+    busy = true;
+    const mine = visit;
+    const tome = pages[index];
+    const spine = spines[index];
+    const first = reading < 0;
+    if (!first) {
+      // Đang đọc cuốn khác: khép lại, đổi sách tại chỗ
+      const old = pages[reading];
+      const closing = flip(old, false, 280);
+      await settled(closing);
+      if (mine !== visit) return;
+      old.hidden = true;
+      closing.forEach((item) => item.cancel());
+      spines[reading].removeAttribute('data-out');
+    }
+    reading = index;
+    reader.hidden = false;
+    tome.hidden = false;
+    shelves.inert = true;
+    const shut = flip(tome, true, 1);
+    shut.forEach((item) => { item.pause(); item.currentTime = 0; });
+    const moves = first ? [carry(tome, spine, true), reader.animate({ backgroundColor: ['rgb(12 6 3 / 0)', 'rgb(12 6 3 / 0.74)'] }, { duration: time(400) })] : [];
+    spine.toggleAttribute('data-out', true);
+    await settled(moves);
+    if (mine !== visit) return;
+    shut.forEach((item) => item.cancel());
+    const opening = flip(tome, true, first ? 560 : 420);
+    moves.forEach((item) => item.cancel());
+    tome.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+    await settled(opening);
+    if (mine !== visit) return;
+    opening.forEach((item) => item.cancel());
+    busy = false;
+  };
+
+  const putBack = async () => {
+    if (busy || reading < 0 || !reader || !shelves) return;
+    busy = true;
+    const mine = visit;
+    const tome = pages[reading];
+    const spine = spines[reading];
+    // Lật qua nhiều cuốn rồi thì kệ có thể đã khuất, đưa cuốn này về tầm mắt trước
+    spine.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    const closing = flip(tome, false, 320);
+    await settled(closing);
+    if (mine !== visit) return;
+    const moves = [carry(tome, spine, false), reader.animate({ backgroundColor: ['rgb(12 6 3 / 0.74)', 'rgb(12 6 3 / 0)'] }, { duration: time(400), fill: 'both' })];
+    await settled(moves);
+    if (mine !== visit) return;
+    spine.removeAttribute('data-out');
+    tome.hidden = true;
+    reader.hidden = true;
+    [...closing, ...moves].forEach((item) => item.cancel());
+    shelves.inert = false;
+    reading = -1;
+    busy = false;
+    spine.focus({ preventScroll: true });
+  };
+  /** Chỉ đi qua những cuốn đang hiện trên kệ. */
+  const shown = () => spines.filter((spine) => !spine.closest('li')?.hidden);
+  const beside = (spine: HTMLButtonElement, step: number) => {
+    const list = shown();
+    return list[(list.indexOf(spine) + step + list.length) % list.length];
+  };
+  const turnTo = (step: number) => take(spines.indexOf(beside(spines[reading], step)));
+
+  spines.forEach((spine, i) => spine.addEventListener('click', () => take(i)));
+  reader?.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const step = target.closest<HTMLElement>('[data-turn]')?.dataset.turn;
+    if (step) turnTo(Number(step));
+    // Bấm nút cất, hoặc bấm ra ngoài cuốn sách
+    else if (target.closest('[data-return]') || !target.closest('.tome, .tools')) putBack();
+  });
+  dialog.addEventListener('keydown', (event) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    if (reading >= 0) {
+      event.preventDefault();
+      turnTo(step);
+    } else {
+      const spine = document.activeElement as HTMLButtonElement;
+      if (!spines.includes(spine)) return;
+      event.preventDefault();
+      beside(spine, step).focus();
+    }
+  });
+
+  /* ---------- Lọc theo thể loại hoặc tác giả ---------- */
+  const found = dialog.querySelector<HTMLElement>('[data-found]');
+  const genres = [...dialog.querySelectorAll<HTMLElement>('[data-genre]')];
+  const writers = [...dialog.querySelectorAll<HTMLElement>('[data-writer]')];
+
+  let picking = 0;
+  /** genre là số thứ tự thể loại, 'best' là các cuốn nổi bật, để trống là cả tủ. */
+  const pick = async (genre: string, writer = '') => {
+    if (busy) return;
+    const ticket = ++picking;
+    const best = genre === 'best';
+    const before = new Set(shown());
+    shelves?.toggleAttribute('data-few', best);
+    dialog.querySelectorAll<HTMLElement>('[data-author]').forEach((item) => {
+      item.hidden = best ? item.dataset.favourite === undefined : (!!genre && item.dataset.shelf !== genre) || (!!writer && item.dataset.author !== writer);
+    });
+    genres.forEach((button) => button.setAttribute('aria-pressed', String(!writer && button.dataset.genre === genre)));
+    writers.forEach((button) => button.setAttribute('aria-pressed', String(!!writer && button.dataset.writer === writer)));
+    // Đang lọc thì ít sách hơn, đủ chỗ cho bìa to hơn
+    shelves?.querySelector('[data-row]')?.classList.toggle('faced', !best && (!!genre || !!writer));
+    const count = shown().length;
+    if (found) found.textContent = writer ? `${writer}: ${count} ${count === 1 ? found.dataset.one : found.dataset.more}` : (best ? found.dataset.best! : found.dataset.hint!);
+    dialog.scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' });
+    shelves?.querySelector('[data-row]')?.animate({ opacity: [0, 1] }, { duration: time(320), easing: 'ease-out' });
+    // Sách mới thêm hiện dần từng nhóm, để cả tủ không phải vẽ trong một khung hình
+    spines.forEach((spine) => { spine.style.visibility = ''; });
+    const added = inGroups(shown().filter((spine) => !before.has(spine)));
+    added.flat().forEach((spine) => { spine.style.visibility = 'hidden'; });
+    for (const group of added) {
+      await frames();
+      if (ticket !== picking) return;
+      group.forEach((spine) => { spine.style.visibility = ''; });
+    }
+  };
+  dialog.querySelector('[data-whole]')?.addEventListener('click', () => {
+    pick('');
+    // Nút vừa bấm biến mất, đưa con trỏ bàn phím sang bộ lọc
+    genres.find((button) => !button.dataset.genre)?.focus({ preventScroll: true });
+  });
+  genres.forEach((button) => button.addEventListener('click', () => {
+    pick(button.dataset.genre!);
+    button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }));
+  // Bấm lại tác giả đang chọn thì hiện lại tất cả
+  writers.forEach((button) => button.addEventListener('click', () => pick('', button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.writer)));
+
+  openIfLinked();
+}
+
+export {};

@@ -1,0 +1,25 @@
+---
+import Window from './Window.astro';
+import { formatMonth, ui } from '../data/ui';
+import type { Lang, Portfolio } from '../data/types';
+
+interface Props { project: Portfolio['companyProjects'][number]; lang: Lang; tint: string; wide?: boolean; class?: string }
+const { project, lang, tint, wide, class: className } = Astro.props;
+const t = ui[lang];
+const start = formatMonth(project.start, lang);
+const time = project.start === project.end ? start : `${start} – ${project.end ? formatMonth(project.end, lang) : t.present}`;
+---
+
+<Window title={project.name[lang]} tint={tint} collapse={t.collapse} level="h3" class={className}>
+  <div class:list={['p-5 sm:p-7', wide && 'lg:grid lg:grid-cols-2 lg:gap-10']}>
+    <div>
+      <p class="font-mono text-[0.95rem] text-soft">{time}</p>
+      <p class:list={['mt-2 max-w-[58ch]', wide && 'text-lg']}>{project.description[lang]}</p>
+      <p class="mt-2 text-soft">{t.team.replace('{n}', String(project.team))}</p>
+    </div>
+    <div>
+      <ul class:list={['mt-4 max-w-[58ch] list-disc space-y-1.5 pl-5 marker:text-coral', wide && 'lg:mt-0']}>{project.points.map((point) => <li>{point[lang]}</li>)}</ul>
+      <p class="mt-4 font-mono text-[0.95rem]">{project.tech.join(', ')}</p>
+    </div>
+  </div>
+</Window>

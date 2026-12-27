@@ -1,0 +1,35 @@
+---
+import type { ui } from '../../data/ui';
+import Court from './Court.astro';
+import Kitty from './Kitty.astro';
+const { t } = Astro.props as { t: (typeof ui)['vi'] };
+const bulbs = [-290, -50, 190, 430, 670].flatMap((x, i) => [0.12, 0.3, 0.5, 0.7, 0.88].map((p, j) => ({ x: x + p * 240, y: 18 + 4 * 42 * p * (1 - p) + 9, color: ['#ffd75e', '#ff9c7a', '#8fd0ff'][(i + j) % 3] })));
+---
+<Court name="badminton" title={t.badminton} how={t.badmintonHow} label={t.badmintonScore} best={t.best} words={{ smash: t.badmintonSmash, won: t.badmintonWon, miss: t.badmintonMiss }}>
+  <Fragment slot="back">
+    <circle cx="392" cy="-30" r="42" fill="#fff3d0" /><g fill="#fff8ea" opacity=".7"><circle cx="-300" cy="-40" r="2" /><circle cx="-90" cy="-70" r="2.500" /><circle cx="150" cy="-30" r="2" /><circle cx="250" cy="-90" r="2" /><circle cx="520" cy="60" r="2.500" /><circle cx="-480" cy="30" r="2.500" /></g>
+    <path d="M-1400 300C-1100 250-900 270-760 210-700 130-560 120-520 190-460 120-330 130-310 214-200 236 120 238 250 220 270 120 400 90 450 176 520 110 660 130 680 214 900 260 1100 240 1400 300V460H-1400z" fill="#1b3560" />
+    <path d="M-1400 340C-1000 310-820 330-640 300-560 220-430 230-400 300-200 316 160 318 330 306 370 220 500 210 560 296 800 330 1100 310 1400 340V460H-1400z" fill="#17305a" />
+    <g fill="none" stroke="#0f2344" stroke-width="2.500">{[-290, -50, 190, 430, 670].map((x) => <path d={`M${x} 18Q${x + 120} 102 ${x + 240} 18`} />)}</g>
+    <path d="M-290 14V366" stroke="#0f2344" stroke-width="8" stroke-linecap="round" />
+    {bulbs.map(({ x, y, color }) => <g><circle cx={x} cy={y} r="13" fill={color} opacity=".18" /><circle cx={x} cy={y} r="5" fill={color} /></g>)}
+    <path d="M-2000 366Q0 352 2000 366V1200H-2000z" fill="#2c7a8a" /><path d="M-300 392H300L372 460H-372z" fill="#3590a0" stroke="#fff8ea" stroke-width="4" stroke-linejoin="round" /><path d="M-190 392-236 460M190 392l46 68" stroke="#fff8ea" stroke-width="4" />
+    <text data-big y="196" fill="#4f78ad">0</text>
+  </Fragment>
+  <Fragment slot="front">
+    <ellipse data-shade rx="13" ry="3.600" fill="#0c2036" opacity=".5" /><ellipse data-drop rx="24" ry="6" fill="none" stroke="#ffd75e" stroke-width="3" opacity="0" />
+    <g data-foe>
+      <ellipse cy="3" rx="30" ry="5" fill="#0c2036" opacity=".4" />
+      <path data-tail fill="none" stroke="#e8873c" stroke-width="9" stroke-linecap="round" />
+      {[0, 1].map(() => <path data-leg fill="none" stroke="#f09a50" stroke-width="11" stroke-linecap="round" />)}
+      <path d="M-20-58Q0-66 20-58 26-38 22-16 0-9-22-16-26-38-20-58z" fill="#ff7a59" /><path d="M-24-34Q0-27 24-34" fill="none" stroke="#fff8ea" stroke-width="5" />
+      <g data-foe-racket><use href="#racket" x="-30" y="-128" width="60" height="160" /></g>
+      <path data-foe-arm fill="none" stroke="#f09a50" stroke-width="11" stroke-linecap="round" />
+      <g transform="translate(2 -84) scale(.82)"><g data-head><Kitty /></g></g>
+    </g>
+    {/* Lưới võng nhẹ, căng giữa hai cột */}
+    <path d="M-7 268Q0 272 7 268V372H-7z" fill="#0f2344" opacity=".55" /><path d="M0 262V394" stroke="#fff8ea" stroke-width="7" stroke-linecap="round" /><path d="M-9 266H9" stroke="#ffd75e" stroke-width="9" stroke-linecap="round" />
+    <path data-arm fill="#f3c7a2" /><path data-sleeve fill="none" stroke="#ffd75e" stroke-width="19" /><g data-racket><use href="#racket" x="-34" y="-34" width="68" height="181" /><path d="M-10 88Q0 80 11 87L12 108Q1 115-10 108z" fill="#f3c7a2" /><path d="M-8 94H11M-8 101H11" stroke="#d9a177" stroke-width="2" stroke-linecap="round" /></g>
+    <g data-shuttle><use href="#bird" x="-14" y="-32" width="28" height="40" /></g><g data-bits />
+  </Fragment>
+</Court>

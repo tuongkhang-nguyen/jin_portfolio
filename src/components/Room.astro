@@ -1,0 +1,322 @@
+---
+import Cat from './Cat.astro';
+import Deck from './Deck.astro';
+import { genreColor } from './bookLook';
+import { portfolio as p } from '../data/portfolio';
+import { hasLibrary } from '../data/sample';
+import { findCv } from '../data/cv';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const cv = findCv(lang);
+const { photo, idols, books } = p.room;
+
+// Tranh vẽ trên khung 1100 x 640, mặt bàn ở y = 531. Sau bàn là cửa kính toàn cảnh, vẽ tràn ra
+// hai bên để màn hình rộng vẫn kín. Bên trái để thoáng cho thấy thành phố, giữa là máy tính, phải là kệ sách.
+const LOW = 524;
+const WIDE = [-520, 1620];
+const random = (seed: number) => Math.abs(Math.sin(seed * 127.1 + 11.7) * 43758.5453) % 1;
+const lights: [number, number][] = [];
+const skyline = (seed: number, low: number, high: number, lit: boolean) => {
+  let path = '';
+  for (let x = WIDE[0], i = seed; x < WIDE[1]; i++) {
+    const width = Math.round(36 + random(i) * 44);
+    const height = Math.round(low + random(i + 90) * (high - low));
+    path += `M${x} ${LOW}v${-height}h${width}v${height}z`;
+    if (i % 5 === 0) path += `M${x + width / 2 - 2} ${LOW - height}v-22h4v22z`;
+    if (lit) for (let n = 0; n < 6; n++) if (random(i * 7 + n) < 0.4 && n * 17 < height - 30) lights.push([x + 9 + (n % 2) * (width - 25), LOW - height + 14 + n * 17]);
+    x += width;
+  }
+  return path;
+};
+const far = skyline(40, 80, 172, false);
+const near = skyline(3, 34, 104, true);
+const stars = Array.from({ length: 90 }, (_, i) => ({ x: Math.round(WIDE[0] + random(i) * 2140), y: Math.round(random(i + 50) * 350), r: i % 3 ? 1.3 : 2.1 }))
+  .filter((star) => star.y > 180 && star.x > 0 && star.x < 1100);
+/** Ô cửa kính. */
+const PANE = 'M-10 168H1110V524H-10z';
+const plate = Math.max(150, p.name.length * 9.2 + 34);
+
+// Sách trong tủ: màu theo thể loại, giống tủ sách mở ra khi bấm vào. Hai cuốn dày có tên thể loại.
+const [red, blue, violet, yellow, green, cream] = [0, 1, 2, 3, 4, 5].map(genreColor);
+let shelf = 781;
+const row = [
+  { width: 27, height: 97, look: red, title: books[0]?.[lang] },
+  { width: 13, height: 82, look: cream },
+  { width: 16, height: 90, look: red },
+  { width: 27, height: 99, look: blue, title: books[1]?.[lang] },
+  { width: 14, height: 78, look: yellow },
+  { width: 18, height: 93, look: violet },
+  { width: 15, height: 88, look: green, lean: -11 },
+].map((book) => {
+  const x = shelf + (book.lean ? 17 : 0);
+  shelf += book.width + 0.8;
+  return { ...book, x, size: Math.min(15.5, (book.height - 30) / ((book.title?.length ?? 1) * 0.55)) };
+});
+// Bàn phím nhìn hơi chếch: hàng phím phía xa hẹp hơn phía gần. Mỗi số là bề ngang một phím, mỗi hàng cộng lại bằng 15.
+const KEY_ROWS = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
+  [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25],
+  [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75],
+  [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25],
+];
+const keyX = (unit: number, y: number) => { const half = 142 + (y - 560) * 0.36; return 550 - half + (unit / 15) * half * 2; };
+const keys = { side: '', plain: '', soft: '', esc: '', enter: '' };
+KEY_ROWS.forEach((row, n) => {
+  const top = 563 + n * 9.4 + n * n * 0.2;
+  const bottom = top + 6.2 + n * 0.4;
+  let unit = 0;
+  row.forEach((width, i) => {
+    const [a, b] = [unit + 0.13, unit + width - 0.13];
+    const shape = (down: number) => `M${keyX(a, top).toFixed(1)} ${(top + down).toFixed(1)}H${keyX(b, top).toFixed(1)}L${keyX(b, bottom).toFixed(1)} ${(bottom + down).toFixed(1)}H${keyX(a, bottom).toFixed(1)}z`;
+    keys.side += shape(1.8);
+    keys[n === 0 && i === 0 ? 'esc' : n === 2 && i === row.length - 1 ? 'enter' : width > 1 && width < 6 ? 'soft' : 'plain'] += shape(0);
+    unit += width;
+  });
+});
+const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
+---
+
+<section id="room" class="room">
+  <div class="room-view">
+    <div class="scene">
+      <div class="desk"></div>
+      <div class="art">
+      {/* Tranh chỉ để nhìn, riêng bàn phím điều khiển là nút thật nên nằm ngoài phần ẩn với trình đọc màn hình */}
+      <div class="picture" aria-hidden="true">
+      <svg viewBox="0 0 1100 640">
+        {/* Tường là màu nền của .room-view, trời chỉ thấy qua ô cửa kính. Mặt trời và mặt trăng đi theo giờ, xem Base.astro */}
+        <clipPath id="pane"><path d={PANE} /></clipPath>
+        <g clip-path="url(#pane)">
+        <path d={PANE} fill="var(--sky)" />
+        <g class="stars" fill="#fff8ea">{stars.map((star) => <circle cx={star.x} cy={star.y} r={star.r} />)}</g>
+        <circle class="sun" r="30" fill="#ffe08a" />
+        <path class="moon" d="M8-24A25 25 0 1 0 24 8 20 20 0 0 1 8-24z" fill="#ffe9ad" />
+        <path class="far" d={far} />
+        <g fill="var(--city)">
+          {/* Hai tòa nhà dễ nhận ra của TP.HCM: Bitexco và Landmark 81 */}
+          <path d={`M128 ${LOW}c-7-70-3-136 17-192l7-6c17 58 24 122 19 198z`} /><ellipse cx="172" cy={LOW - 128} rx="15" ry="4" />
+          <path d={`M255 ${LOW}v-140h7v-46h7v-36h6v-28h7v-20h2v-24h2v24h2v20h7v28h6v36h7v46h7v140z`} />
+          <path d={near} />
+        </g>
+        <g fill="var(--lit)">
+          {lights.map(([x, y]) => <rect x={x} y={y} width="7" height="9" />)}
+          {[[266, 158], [282, 176], [298, 160], [275, 206], [291, 222], [284, 194], [146, 168], [152, 140], [140, 118]].map(([x, y]) => <rect x={x} y={LOW - y} width="5" height="8" />)}
+        </g>
+        </g>
+      </svg>
+
+      {/* Mây là lớp riêng để card đồ họa tự di chuyển */}
+      {['left:17%;top:33%;width:10%', 'left:70%;top:56%;width:12%'].map((style) => (
+        <div class="cloud" style={style}><svg viewBox="484 78 90 40"><g fill="#fff"><ellipse cx="520" cy="104" rx="34" ry="12" /><ellipse cx="535" cy="94" rx="20" ry="13" /></g></svg></div>
+      ))}
+
+      <svg viewBox="0 0 1100 640">
+        {/* Quầng sáng sau máy tính: đây là lối vào nội dung chính nên phải nổi nhất phòng */}
+        <radialGradient id="halo"><stop offset=".45" stop-color="var(--halo)" /><stop offset=".72" stop-color="var(--halo)" stop-opacity=".42" /><stop offset="1" stop-color="var(--halo)" stop-opacity="0" /></radialGradient>
+        <ellipse cx="550" cy="328" rx="372" ry="248" fill="url(#halo)" />
+
+        {/* Mặt kính: vệt phản chiếu chéo, rồi khung kim loại sẫm và bậu cửa */}
+        <path class="glint" d="M196 518 334 174h46L242 518zM262 518 400 174h13L275 518zM846 518 984 174h64L910 518zM932 518l138-344h16L948 518z" />
+        <path class="frame" d={PANE} /><path class="frame-edge" d="M-3 517V175H1103V517" />
+        <rect class="sill" x="-28" y="514" width="1156" height="18" rx="3" />
+
+        {/* Tủ đứng trên bàn: sách và hai khung thần tượng ở trên, mèo ngồi bên dưới */}
+        <path d="M804 340V541M1088 340V541" stroke="#7c3f22" stroke-width="10" />
+        <g transform="translate(1100 330) scale(.91) translate(-1100 -330)">
+        {/* Tủ gỗ hai ngăn, có đèn hắt từ trên xuống như trong tủ sách */}
+        <linearGradient id="shelf-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcf85" stop-opacity=".5" /><stop offset=".6" stop-color="#e08a3c" stop-opacity=".2" /><stop offset="1" stop-color="#e08a3c" stop-opacity=".1" /></linearGradient>
+        <rect x="766" y="216" width="330" height="118" fill="#8a4a29" /><path d="M776 220h148v112H776zM933 220h153v112H933z" fill="#3f2212" /><path d="M776 220h148v112H776zM933 220h153v112H933z" fill="url(#shelf-light)" />
+        <path d="M784 222h132M941 222h137" stroke="#fff1cf" stroke-width="4" stroke-linecap="round" />
+        <rect x="759" y="207" width="341" height="13" rx="4" fill="#a85c35" /><path d="M764 209.500h331" stroke="#c57445" stroke-width="3" stroke-linecap="round" />
+        <rect x="759" y="330" width="341" height="14" rx="4" fill="#a85c35" />
+
+        {idols.slice(0, 2).map((idol, i) => (
+          <g class="idol" transform={`translate(${972 + i * 75} 330) scale(.53)`}>
+            <rect x="-66" y="-166" width="132" height="166" rx="6" fill="#f3b63f" />
+            {idol.image ? (
+              <image href={idol.image} x="-57" y="-157" width="114" height="148" preserveAspectRatio="xMidYMid slice" />
+            ) : (
+              <>
+                <rect x="-57" y="-157" width="114" height="148" fill={i ? '#f3e3cf' : '#2c4f7c'} />
+                <g transform="translate(0 6) scale(1.1 1)">
+                  <clipPath id={`shirt-${i}`}><path d={SHIRT} /></clipPath>
+                  <path d={SHIRT} fill={idol.colors[0]} />
+                  <g clip-path={`url(#shirt-${i})`} fill={idol.colors[1]}>
+                    {idol.stripes ? [-46, -21, 11, 36].map((x) => <rect x={x} y="-150" width="10" height="125" />) : <path d="M-50-128h16l8 100h-24zM50-128H34l-8 100h24z" />}
+                  </g>
+                  <path d="M-18-138q18 14 36 0" fill="none" stroke={idol.colors[1]} stroke-width="4" />
+                  <g text-anchor="middle" class="spine" fill={idol.stripes ? '#1b1626' : '#fff8ea'}>
+                    <text y="-101" font-size={Math.min(14, 74 / idol.name.length)}>{idol.name}</text>
+                    {idol.number ? <text y="-55" font-size="46">{idol.number}</text> : <path d="M-17-64v-22l9 9 8-15 8 15 9-9v22z" fill="#ffd75e" />}
+                  </g>
+                </g>
+              </>
+            )}
+          </g>
+        ))}
+
+        <g class="stack">{row.map(({ width, height, look, title, x, size, lean }) => (
+          <g transform={`translate(${x} 330) rotate(${lean ?? 0})`}>
+            <g>
+              <rect y={-height} width={width} height={height} rx="2.500" fill={look.cover} /><path d={`M${width - 3.5} ${2 - height}v${height - 2}`} stroke="#000" stroke-opacity=".2" stroke-width="5" /><path d={`M3 ${4 - height}v${height - 6}`} stroke="#fff" stroke-opacity=".22" stroke-width="2" />
+              <path d={`M0 ${10 - height}h${width}M0 ${15 - height}h${width}M0-10h${width}`} stroke={look.ink} stroke-width="2" opacity=".75" />
+              {title ? <text class="spine" transform={`translate(${width / 2} ${2.5 - height / 2}) rotate(-90)`} text-anchor="middle" dominant-baseline="central" dy=".08em" font-size={size} fill={look.ink}>{title}</text>
+                : <path d={`M${width / 2} ${-height / 2 - 6}l4 6-4 6-4-6z`} fill={look.ink} opacity=".85" />}
+            </g>
+          </g>
+        ))}</g>
+        </g>
+
+        {/* Tủ thể thao hai ngăn, cùng bộ với tủ sách: cờ vua và cầu lông ở trên, bóng, vợt và găng ở dưới */}
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="240" width="196" height="300" fill="#8a4a29" />
+          <path d="M16 244h176v116H16zM16 371h176v160H16z" fill="#3f2212" /><path d="M16 244h176v116H16z" fill="url(#shelf-light)" /><path d="M16 371h176v160H16z" fill="url(#shelf-light)" />
+          <path d="M25 247h158M25 374h158" stroke="#fff1cf" stroke-width="4" />
+
+          {/* Vợt dựa vào vách sau */}
+          <g transform="translate(140 527) rotate(145) translate(-150 -354)">
+            <path d="M150 354v46" stroke="#1b1626" stroke-width="9" /><path d="M150 360v34" stroke="#ff7a59" stroke-width="3" stroke-dasharray="1 7" /><path d="M150 400v34" stroke="#fff8ea" stroke-width="4" />
+            <path d="M142 442q8-12 16 0z" fill="#5fb3d4" /><ellipse cx="150" cy="475" rx="26" ry="35" fill="#fff8ea" fill-opacity=".22" stroke="#5fb3d4" stroke-width="6" />
+            <path d="M138 446v58M150 442v66M162 446v58M128 462h44M126 475h48M128 488h44" stroke="#fff8ea" stroke-width="1.800" />
+          </g>
+          <g class="kit-ball"><g transform="translate(12 197) scale(1.01)"><circle cx="50" cy="297" r="33" fill="#fff8ea" /><path d="m50 284 13 9-5 15H42l-5-15zM39 266h22l-11 9zM81 287l-1 20-8-11zM19 287l1 20 8-11zM36 326l4-9 11 11zM64 326l-4-9-9 11z" fill="#1b1626" /><path d="M50 284v-9M63 293l9 3M37 293l-9 3M58 308l5 9M42 308l-5 9" stroke="#1b1626" stroke-width="2.500" /></g></g>
+          {/* Đôi găng dựng trên cổ găng */}
+          <g class="kit-ball kit-late">
+            {[[118, 1], [168, -1]].map(([x, way]) => (
+              <g transform={`translate(${x} 531) scale(${way * 0.9} -0.98)`}>
+                <path d="M-13 0h26l2 20h-30z" fill="#fff8ea" /><path d="M-14 12h28" stroke="#d9cbb0" stroke-width="2.500" />
+                <path d="M-17 20h34c7 9 9 22 6 34-3 13-12 19-24 19s-20-8-22-20c-2-11 0-23 6-33z" fill="#d63d2a" />
+                <path d="M15 24c9 1 13 9 11 19-2 9-9 13-13 8-4-6-5-19 2-27z" fill="#b32c1c" /><path d="M-13 40c-2 8 0 16 5 21" fill="none" stroke="#f0705c" stroke-width="4" />
+              </g>
+            ))}
+          </g>
+
+          {/* Bàn cờ với vua, mã và tốt */}
+          <g transform="translate(-92 -36.300) scale(1.200)">
+            <path d="M98 330h96v-8H98z" fill="#fff8ea" /><path d="M98 322h12v8H98zM122 322h12v8h-12zM146 322h12v8h-12zM170 322h12v8h-12z" fill="#1b1626" />
+            <g transform="translate(118 322)" fill="#1b1626" stroke="#fff8ea" stroke-width="3" paint-order="stroke"><path d="M-14 0h28v-7h-28zM-11-9h22c1-12-1-20-4-28-4-9-10-13-17-14l-3 6c-5 5-9 10-10 17 1 4 5 4 8 1l6-3c-1 8-4 12-2 21z" /><circle cx="-6" cy="-36" r="1.800" fill="#fff8ea" /></g>
+            <g transform="translate(149 322)" fill="#fff8ea" stroke="#17322b" stroke-width="1.500"><path d="M-14 0h28v-7h-28zM-10-7h20L7-32h-14zM-12-32h24v-6h-24zM-9-38c-6-10-1-17 9-17s15 7 9 17z" /><path d="M-2-55v-4h-4v-4h4v-5h4v5h4v4H2v4z" /></g>
+            <g transform="translate(179 322)" fill="#1b1626" stroke="#fff8ea" stroke-width="3" paint-order="stroke"><path d="M-11 0h22v-6h-22zM-8-6H8L4-22h-8z" /><circle cy="-28" r="8.500" /></g>
+          </g>
+          {/* Quả cầu lông */}
+          <g transform="translate(165 360)"><path d="M-7-32-16 0h32L7-32z" fill="#fff" /><path d="M-3-30-8-2M3-30 8-2M-13-12h26" stroke="#b9c7d0" stroke-width="2" /><path d="M-8-31a8 9 0 0 1 16 0z" fill="#e4572e" /></g>
+
+          <rect x="6" y="360" width="196" height="11" fill="#a85c35" /><rect x="0" y="531" width="208" height="12" rx="4" fill="#a85c35" />
+          <rect x="0" y="232" width="208" height="13" rx="4" fill="#a85c35" /><path d="M5 234.500h198" stroke="#c57445" stroke-width="3" />
+        </g>
+
+        {/* Bảng tên đặt trên bàn */}
+        <g transform="translate(100 607)" text-anchor="middle">
+          <path d={`M${-plate / 2 - 12} 0h${plate + 24}l-10-38h${-plate - 4}z`} fill="#5a2d14" /><path d={`M${-plate / 2 - 2}-5h${plate + 4}l-7-28h${10 - plate}z`} fill="#ffd75e" />
+          <text class="spine" y="-13" font-size="17" fill="#1b1626">{p.name}</text>
+        </g>
+
+        {/* Khung ảnh để bàn */}
+        <g transform="translate(1052 545) scale(.95)">
+          <rect x="-39" y="-96" width="78" height="96" rx="5" fill="#f3b63f" />
+          {photo ? (
+            <image href={photo} x="-32" y="-89" width="64" height="82" preserveAspectRatio="xMidYMid slice" />
+          ) : (
+            <><rect x="-32" y="-89" width="64" height="82" fill="#fff8ea" /><g fill="#e8873c"><path d="M0-52c11 0 19 11 17 19-2 7-10 4-17 4s-15 3-17-4c-2-8 6-19 17-19z" /><ellipse cx="-19" cy="-54" rx="5" ry="7" /><ellipse cx="-7" cy="-64" rx="5.500" ry="7.500" /><ellipse cx="7" cy="-64" rx="5.500" ry="7.500" /><ellipse cx="19" cy="-54" rx="5" ry="7" /></g></>
+          )}
+        </g>
+
+        {/* Chuột: thân kem, hai nút và con lăn */}
+        <g class="mouse" transform="translate(746 573)">
+          <ellipse cx="3" cy="17" rx="25" ry="10" fill="#1b1626" opacity=".16" />
+          <path d="M-20 8C-21-12-12-21 0-21S21-12 20 8C19 19 11 24 0 24S-19 19-20 8z" fill="#cbbd9f" />
+          <path d="M-20 2C-20-14-12-22 0-22S20-14 20 2C19 13 11 18 0 18S-19 13-20 2z" fill="#fff8ea" />
+          <path d="M0-22V-3M-19.500-5C-10 0 10 0 19.500-5" fill="none" stroke="#cbbd9f" stroke-width="1.800" /><rect x="-3" y="-17" width="6" height="11" rx="3" fill="#ff7a59" />
+        </g>
+
+        {/* Chân màn hình */}
+        <g transform="translate(550 542) scale(1.34) translate(-420 -540)"><path fill="#23303a" d="M392 470h56l10 62h-76z" /><rect x="352" y="526" width="136" height="14" rx="7" fill="#23303a" /></g>
+
+        {/* Bàn phím cơ: phím chữ màu kem, phím chức năng tím, Esc cam, Enter vàng */}
+        <g stroke-linejoin="round">
+          <path d="M398 612H706L716 622H394z" fill="#1b1626" opacity=".16" />
+          <path d="M405 560H695L714 610V617H386V610z" fill="#131c23" stroke="#131c23" stroke-width="8" /><path d="M405 559H695L714 609H386z" fill="#2f3f4b" stroke="#2f3f4b" stroke-width="8" />
+          <g stroke-width="1.600">
+            <path d={keys.side} fill="#131c23" stroke="#131c23" /><path d={keys.plain} fill="#fff8ea" stroke="#fff8ea" /><path d={keys.soft} fill="#b9a2f7" stroke="#b9a2f7" />
+            <path d={keys.esc} fill="#ff7a59" stroke="#ff7a59" /><path d={keys.enter} fill="#ffd75e" stroke="#ffd75e" />
+          </g>
+        </g>
+
+        {/* Trà tắc */}
+        <g transform="translate(838 553) scale(.92) translate(-212 -542)">
+          <path d="m214 450 12-52" stroke="#2f8a5b" stroke-width="6" stroke-linecap="round" />
+          <path d="M184 434h56l-6 108h-44z" fill="#fff" opacity=".6" />
+          <path d="M187 450h50l-5 88h-40z" fill="#eda02f" /><path d="M187 450h50l-1 16h-48z" fill="#f6bd55" />
+          <g fill="#fff" opacity=".6"><rect x="193" y="455" width="15" height="14" rx="3" transform="rotate(-12 200 462)" /><rect x="215" y="463" width="15" height="14" rx="3" transform="rotate(16 222 470)" /><rect x="196" y="480" width="13" height="12" rx="3" transform="rotate(22 202 486)" /></g>
+          {[[222, 494, 9.5], [204, 514, 9.5], [224, 525, 8]].map(([x, y, r]) => (
+            <g transform={`translate(${x} ${y})`}><circle r={r} fill="#5b9a3c" /><circle r={r - 2} fill="#ffe3a0" /><circle r={r - 3.2} fill="#ff9d2e" /><path d={`M0 ${3.2 - r}V${r - 3.2}M${3.2 - r} 0H${r - 3.2}`} stroke="#ffe3a0" stroke-width="1.300" transform="rotate(20)" /></g>
+          ))}
+          <g transform="translate(186 432)"><circle r="12" fill="#5b9a3c" /><circle r="9.500" fill="#ffe3a0" /><circle r="8" fill="#ff9d2e" /><path d="M0-8V8M-7-4 7 4M-7 4 7-4" stroke="#ffe3a0" stroke-width="1.500" /></g>
+        </g>
+      </svg>
+
+      {/* Màn hình: vẽ sẵn ở kích thước gấp đôi để khi phóng to vẫn nét */}
+      <div class="monitor" data-monitor>
+        <svg viewBox="256 290 328 202">
+          <rect x="262" y="296" width="316" height="190" rx="14" fill="#23303a" />
+          <rect data-screen x="274" y="308" width="292" height="166" rx="5" fill="var(--desktop)" />
+        </svg>
+        <svg class="mini" data-mini viewBox="256 290 328 202">
+          <clipPath id="screen"><rect x="274" y="308" width="292" height="166" rx="5" /></clipPath>
+          <g clip-path="url(#screen)">
+            <rect x="274" y="308" width="292" height="13" fill="var(--paper)" /><path d="M274 321.500h292" stroke="var(--edge)" stroke-width="1.500" />
+            <g fill="var(--soft)"><rect x="281" y="312" width="30" height="5" rx="2.500" /><rect x="321" y="312" width="20" height="5" rx="2.500" /><rect x="348" y="312" width="20" height="5" rx="2.500" /></g>
+            {/* Hai cửa sổ nói thẳng điều quan trọng nhất: sẵn sàng, và sẵn sàng làm gì */}
+            <g stroke="var(--edge)" stroke-width="1.500">
+              <rect x="286" y="335" width="142" height="106" rx="5" fill="var(--edge)" /><rect x="283" y="332" width="142" height="106" rx="5" fill="var(--paper)" /><path d="M283 346v-9a5 5 0 0 1 5-5h132a5 5 0 0 1 5 5v9z" fill="#c8f169" />
+              <rect x="434" y="340" width="126" height="126" rx="5" fill="var(--edge)" /><rect x="431" y="337" width="126" height="126" rx="5" fill="#1b1626" /><path d="M431 349v-7a5 5 0 0 1 5-5h116a5 5 0 0 1 5 5v7z" fill="#ffa9c6" />
+            </g>
+            <g fill="var(--ink)">
+              <text class="spine" x="294" y="380" font-size={t.screenBig.length > 6 ? 27 : 36}>{t.screenBig}</text>
+              <text class="spine" x="294" y="398" font-size="14">{t.screenSmall}</text>
+            </g>
+            <circle class="live" cx="415" cy="357" r="4.500" fill="#2fae6b" />
+            <rect x="294" y="406" width="78" height="22" rx="6" fill="#ff7a59" /><text class="spine" x="333" y="421.500" font-size="12.500" text-anchor="middle" fill="#1b1626">{t.stepIn}</text>
+            <g class="code" font-size="11">
+              {p.facts.slice(0, 4).map(({ label, value }, i) => (
+                <g data-line><text x="438" y={362 + i * 27.5} font-size="9.500" fill="#7fd1a4">{label[lang]}</text><text x="438" y={374 + i * 27.5} fill="#fff8ea">{value[lang]}</text></g>
+              ))}
+            </g>
+          </g>
+        </svg>
+        <div class="shine"></div>
+      </div>
+
+      <Cat />
+      </div>
+      <Deck lang={lang} />
+      </div>
+    </div>
+
+    {hasLibrary && <button type="button" class="room-stack" data-nook="library" data-open-nook="library"><span>{t.library}</span></button>}
+    <button type="button" class="room-sport" data-nook="sports" data-open-nook="sports"><span>{t.sports}</span></button>
+    <p class="room-tag" data-room-tag aria-hidden="true">{t.tap}</p>
+
+    <div class="room-text" data-room-text>
+      <h1 style={`--letters:${p.greeting[lang].length}`}>{p.greeting[lang]}</h1>
+      <div class="room-side">
+        <div>
+          <p class="room-role"><span>{p.role[lang]}, </span><span>{p.location[lang]}</span></p>
+          <p class="room-pitch">{p.pitch[lang]}</p>
+          <p class="sign"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 50 3 88 30" /></svg><span>{p.availability[lang]}</span></p>
+        </div>
+        <div class="room-acts">
+          <a class="room-btn bg-[#cf3a27] text-white" href="#projects">{t.seeProjects}</a>
+          {cv && <a class="room-btn bg-(--room-ink) text-(--wall)" href={`/${cv}`} download>{t.cv}</a>}
+          {!cv && import.meta.env.DEV && <span class="room-btn bg-(--room-ink) text-(--wall)">{t.cv}<span class="sample">mẫu</span></span>}
+          <a class="room-btn room-line" href="#contact">{t.contactMe}</a>
+        </div>
+      </div>
+    </div>
+    <p class="room-hint" data-room-hint>{t.enter}</p>
+  </div>
+</section>

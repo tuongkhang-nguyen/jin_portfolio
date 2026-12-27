@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo căn phòng: chọn đề xuất</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/baloo-2/index.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/jetbrains-mono/index.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="scene" id="scene"></div>
+  <header class="bar">
+    <b>Nguyễn Văn A</b><span>Về tôi</span><span>Kinh nghiệm</span><span>Dự án</span><span>Liên hệ</span>
+    <span class="end">English</span><time id="clock"></time>
+  </header>
+  <div class="text" id="text"></div>
+  <p class="hint" id="hint">Cuộn xuống để bước vào màn hình</p>
+  <div class="tags" id="tags"></div>
+  <div class="inside" id="inside" hidden><div><h2>Bạn đã vào trong máy tính</h2><p>Phần này giữ nguyên như trang hiện tại.</p><button type="button" id="back">Quay lại căn phòng</button></div></div>
+</main>
+<section class="panel" id="panel" aria-label="Bảng chọn đề xuất">
+  <div class="row">
+    <div class="group"><button type="button" data-preset="">Hiện tại</button><button type="button" data-preset="1,2,4,5">Gợi ý của tôi</button></div>
+    <div class="group" id="toggles" role="group" aria-label="Bật tắt từng đề xuất"></div>
+    <div class="group" id="layouts" role="group" aria-label="Bố cục"></div>
+  </div>
+  <div class="row second"><p id="note" aria-live="polite"></p><div id="extra"></div><button type="button" id="hide">Ẩn bảng</button></div>
+</section>
+<button type="button" id="show" hidden>Hiện bảng chọn</button>
+<script src="demo.js"></script>
+</body>
+</html>

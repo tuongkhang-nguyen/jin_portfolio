@@ -1,0 +1,17 @@
+---
+/** Bìa trước của một cuốn sách. Chữ co theo bề ngang bìa, nên dùng chung được cho trên kệ và lúc mở ra đọc. */
+import { titleSize } from './bookLook';
+interface Props { title: string; author: string }
+const { title, author } = Astro.props;
+---
+
+<span class="face">
+  <span class="title" style={`font-size:${titleSize(title)}cqw`}>{title}</span>
+  <span class="by">{author}</span>
+</span>
+
+<style>
+  .face { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg, rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.2) 2.5%, transparent 4%, rgb(0 0 0 / 0.14) 6.5%, transparent 9%) var(--cover); color: var(--ink); text-align: left; }
+  .title { position: absolute; left: 12cqw; right: 5cqw; top: 9cqw; font-family: 'Oswald Variable'; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  .by { position: absolute; left: 12cqw; right: 6cqw; bottom: 9cqw; border-top: 1.2cqw solid; padding-top: 5cqw; font: 600 max(8.4cqw, 0.68rem) / 1.2 'Be Vietnam Pro'; }
+</style>

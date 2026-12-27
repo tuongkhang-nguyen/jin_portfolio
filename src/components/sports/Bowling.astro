@@ -1,0 +1,31 @@
+---
+import type { ui } from '../../data/ui';
+import Court from './Court.astro';
+const { t } = Astro.props as { t: (typeof ui)['vi'] };
+// Cùng phép chiếu với scripts/sports/bowling.ts
+const near = (z: number) => 920 / (z + 286);
+const at = (x: number, z: number) => `${(x * near(z)).toFixed(1)} ${(34 + 108 * near(z)).toFixed(1)}`;
+const strip = (a: number, b: number, from = -150, to = 660) => `M${at(a, from)}L${at(a, to)}L${at(b, to)}L${at(b, from)}z`;
+---
+<Court name="bowling" title={t.bowling} how={t.bowlingHow} label={t.bowlingScore} best={t.best} words={{ again: t.bowlingAgain, gutter: t.bowlingGutter, strike: t.bowlingStrike, spare: t.bowlingSpare }}>
+  <Fragment slot="back">
+    <defs><linearGradient id="lane" x2="0" y2="1"><stop stop-color="#e2a35c" /><stop offset="1" stop-color="#f6cd8d" /></linearGradient><linearGradient id="hush" x2="0" y2="1"><stop stop-color="#47205a" /><stop offset="1" stop-color="#2f1338" /></linearGradient></defs>
+    <path d="M-2000-1000H2000V1400H-2000z" fill="url(#hush)" />
+    {/* Vòm đèn nối nhau tới cuối đường băng */}
+    <g fill="none" stroke-linecap="round">{[[660, '#ff7ab8', 5], [520, '#7fe0d0', 6.5], [380, '#ffd75e', 8], [220, '#ff7ab8', 11], [70, '#7fe0d0', 15]].map(([z, color, w]) => { const k = near(Number(z)) * 1.25; const y = 34 + 108 * near(Number(z)); return <><path d={`M${-96 * k} ${y}V${y - 46 * k}C${-96 * k} ${y - 108 * k} ${96 * k} ${y - 108 * k} ${96 * k} ${y - 46 * k}V${y}`} stroke={String(color)} stroke-width={Number(w) * 2.8} opacity=".16" /><path d={`M${-96 * k} ${y}V${y - 46 * k}C${-96 * k} ${y - 108 * k} ${96 * k} ${y - 108 * k} ${96 * k} ${y - 46 * k}V${y}`} stroke={String(color)} stroke-width={Number(w)} /></>; })}</g>
+    <path d={strip(-72, 72)} fill="#1b0b22" /><path d={strip(-53, 53)} fill="url(#lane)" />
+    <g fill="#c98f48" opacity=".55">{[-40, -27, -13.5, 0, 13.5, 27, 40].map((x) => <path d={strip(x - 0.35, x + 0.35)} />)}</g>
+    <g fill="#a8562f">{[[-32, 150], [-16, 172], [0, 194], [16, 172], [32, 150]].map(([x, z]) => <path d={`M${at(x - 2.5, z - 12)}L${at(x + 2.5, z - 12)}L${at(x, z + 16)}z`} />)}</g>
+    <path d={`M${at(-53, 24)}L${at(53, 24)}`} stroke="#5d2850" stroke-width="5" />
+    <path d="M-88 62H88Q94 62 94 70V112Q0 122-94 112V70Q-94 62-88 62z" fill="#1b0b22" /><text data-big y="106" style="font-size:52px" fill="#ffd75e">0</text>
+  </Fragment>
+  <Fragment slot="front">
+    {Array.from({ length: 10 }, () => (
+      <g data-pin><ellipse cy="1" rx="9" ry="3" fill="#1b1626" opacity=".25" /><path d="M0-46C6-46 8.500-41 8-36 7.500-30 4.500-27 5-22 6-15 10-13 9.500-6 9-1 5 1 0 1S-9-1-9.500-6C-10-13-6-15-5-22-4.500-27-7.500-30-8-36-8.500-41-6-46 0-46z" fill="#fff" stroke="#d9c9d6" stroke-width="1.200" /><path d="M-5.400-27.500h10.800M-5-23h10" stroke="#e8452e" stroke-width="2.600" /></g>
+    ))}
+    <g data-guide><path d="M-9 306 0 288 9 306M-9 288 0 270 9 288M-9 270 0 252 9 270" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <ellipse data-shade rx="33" ry="9" fill="#1b1626" opacity=".3" />
+    <g data-ball><circle r="33" fill="#4a7fd6" /><path d="M-31-11A33 33 0 0 1 6-32.500C-14-28-26-16-31-11z" fill="#8fb8ff" /><path d="M33 4A33 33 0 0 1-22 24.600C6 30 24 18 33 4z" fill="#2f5cad" /><g data-holes fill="#1b2a4a"><circle cx="-8" cy="-3" r="4.300" /><circle cx="7" cy="-5" r="4.300" /><circle cx="1" cy="9" r="5" /></g></g>
+    <g data-bits />
+  </Fragment>
+</Court>

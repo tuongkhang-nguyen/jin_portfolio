@@ -1,0 +1,92 @@
+---
+import type { Portfolio } from '../data/types';
+// Hình vẽ thay cho ảnh chụp khi dự án chưa có ảnh
+const { kind } = Astro.props as { kind: Portfolio['projects'][number]['sketch'] };
+// Hai hình này luôn hiện trọn vẹn, nền tự kéo dài khi khung cao hơn 16:9
+const whole = kind === 'classroom' || kind === 'approval';
+---
+
+<svg viewBox="0 0 640 360" class:list={["h-full w-full", whole && "overflow-visible"]} preserveAspectRatio={whole ? "xMidYMid meet" : "xMidYMid slice"} aria-hidden="true" stroke="#1b1626" stroke-width="3">
+  {kind === 'web' && (
+    <>
+      <rect x="-5" y="-5" width="650" height="370" fill="#8fd0ff" />
+      <rect x="92" y="56" width="456" height="330" rx="12" fill="#fff" />
+      <path d="M92 68a12 12 0 0 1 12-12h100v310H92z" fill="#ece5ff" />
+      <g stroke="none"><rect x="112" y="80" width="56" height="12" rx="6" fill="#1b1626" />{[118, 142, 166, 190].map((y, i) => <rect x="112" y={y} width="72" height="10" rx="5" fill={i ? '#b9a4f4' : '#ff7a59'} />)}</g>
+      <rect x="226" y="80" width="90" height="56" rx="9" fill="#ffd75e" /><rect x="330" y="80" width="90" height="56" rx="9" fill="#fff" /><rect x="434" y="80" width="90" height="56" rx="9" fill="#fff" />
+      {[58, 92, 72, 122, 100, 148, 130].map((h, i) => <rect x={230 + i * 43} y={328 - h} width="26" height={h} rx="5" fill={i === 5 ? '#ff7a59' : '#c8f169'} />)}
+    </>
+  )}
+  {kind === 'mobile' && (
+    <>
+      <rect x="-5" y="-5" width="650" height="370" fill="#ffd75e" />
+      <rect x="224" y="42" width="192" height="390" rx="30" fill="#1b1626" /><rect x="236" y="54" width="168" height="370" rx="20" fill="#fff" />
+      <g stroke-width="16" fill="none"><circle cx="320" cy="134" r="40" stroke="#ece5ff" /><circle cx="320" cy="134" r="40" stroke="#ff7a59" stroke-dasharray="160 252" transform="rotate(-90 320 134)" /></g>
+      {[208, 248, 288, 328].map((y, i) => (
+        <><rect x="254" y={y} width="26" height="26" rx="8" fill={['#c8f169', '#8fd0ff', '#ffa9c6', '#c8f169'][i]} /><rect x="292" y={y + 8} width={[62, 48, 70, 54][i]} height="10" rx="5" fill="#b9a4f4" stroke="none" /></>
+      ))}
+    </>
+  )}
+  {kind === 'chat' && (
+    <>
+      <rect x="-5" y="-5" width="650" height="370" fill="#8fd0ff" />
+      <rect x="150" y="34" width="340" height="390" rx="26" fill="#fff" />
+      <path d="M150 60a26 26 0 0 1 26-26h288a26 26 0 0 1 26 26v28H150z" fill="#2c6e8f" /><circle cx="186" cy="61" r="15" fill="#ffd75e" />
+      <g class="spine" stroke="none" font-size="19"><text x="212" y="67" fill="#fff">Jin</text></g>
+      <path d="M322 108h136a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H322a14 14 0 0 1-14-14v-18a14 14 0 0 1 14-14z" fill="#c8f169" />
+      <rect x="168" y="172" width="230" height="104" rx="14" fill="#ece5ff" />
+      <rect x="168" y="288" width="110" height="38" rx="10" fill="#fff" /><rect x="288" y="288" width="110" height="38" rx="10" fill="#fff" />
+      <g class="spine" stroke="none" fill="#1b1626"><text x="390" y="137" font-size="19" text-anchor="middle">45k ăn trưa</text><text x="186" y="203" font-size="18">Đã ghi khoản chi</text><text x="186" y="237" font-size="28">45.000 ₫</text><text x="186" y="262" font-size="16" fill="#5b5468">Ăn trưa</text><text x="223" y="313" font-size="17" text-anchor="middle">Sửa</text><text x="343" y="313" font-size="17" text-anchor="middle">Hoàn tác</text></g>
+    </>
+  )}
+  {kind === 'board' && (
+    <>
+      <rect x="-5" y="-5" width="650" height="370" fill="#ffd75e" />
+      {[['To do', '#8fd0ff', 3], ['In progress', '#ff9f85', 2], ['In review', '#ffa9c6', 1], ['Done', '#c8f169', 3]].map(([title, color, count], i) => (
+        <g transform={`translate(${40 + i * 142} 48)`}>
+          <rect width="130" height="340" rx="12" fill="#fff" /><path d={`M0 12A12 12 0 0 1 12 0h106a12 12 0 0 1 12 12v26H0z`} fill={String(color)} />
+          <text class="spine" x="65" y="26" font-size="17" text-anchor="middle" stroke="none" fill="#1b1626">{title}</text>
+          {Array.from({ length: Number(count) }, (_, n) => (
+            <g transform={`translate(12 ${54 + n * 76})`}><rect width="106" height="64" rx="8" fill="#fbf8ff" /><g stroke="none"><rect x="12" y="14" width={[74, 60, 82][(n + i) % 3]} height="9" rx="4.500" fill="#1b1626" /><rect x="12" y="31" width={[50, 66, 44][(n + i) % 3]} height="8" rx="4" fill="#b9a4f4" /><circle cx="90" cy="48" r="7" fill={['#ff7a59', '#2c6e8f', '#f3b63f'][(n + i) % 3]} /></g></g>
+          ))}
+        </g>
+      ))}
+    </>
+  )}
+  {kind === 'classroom' && (
+    <>
+      <rect x="-600" y="-600" width="1840" height="1560" fill="#8fd0ff" />
+      <path d="M-5 300q160-60 330-22t320-20v700H-5z" fill="#c8f169" />
+      <rect x="130" y="36" width="380" height="288" rx="16" fill="#fff" />
+      <rect x="154" y="58" width="272" height="18" rx="9" fill="#ece5ff" /><path d="M163 58h146v18H163a9 9 0 0 1 0-18z" fill="#ff7a59" />
+      <circle cx="466" cy="67" r="17" fill="#ffd75e" /><path d="M466 57v10l7 5" fill="none" stroke-linecap="round" />
+      <rect x="238" y="94" width="164" height="142" rx="14" fill="#ffd75e" />
+      <path d="M320 136c-14-13-46-8-46 26 0 30 22 54 36 54 5 0 6-3 10-3s5 3 10 3c14 0 36-24 36-54 0-34-32-39-46-26z" fill="#d6604a" /><path d="M320 136c0-12 3-20 10-26" fill="none" stroke-width="5" stroke-linecap="round" /><path d="M331 120c6-13 19-15 29-12-3 12-16 18-29 12z" fill="#7fae3a" />
+      {[['ball', '#fff'], ['apple', '#c8f169'], ['cat', '#fff']].map(([word, color], i) => (
+        <><rect x={154 + i * 114} y="256" width="104" height="46" rx="12" fill={color} /><text class="spine" x={206 + i * 114} y="286" font-size="22" text-anchor="middle" stroke="none" fill="#1b1626">{word}</text></>
+      ))}
+    </>
+  )}
+  {kind === 'approval' && (
+    <>
+      <rect x="-600" y="-600" width="1840" height="1560" fill="#ffa9c6" />
+      <rect x="96" y="44" width="206" height="272" rx="14" fill="#fff" /><path d="M96 58a14 14 0 0 1 14-14h178a14 14 0 0 1 14 14v28H96z" fill="#ffd75e" />
+      <text class="spine" x="114" y="73" font-size="19" stroke="none" fill="#1b1626">Leave request</text>
+      <g stroke="none">{[108, 156, 204].map((y, i) => <><rect x="116" y={y} width={[52, 66, 44][i]} height="8" rx="4" fill="#b9a4f4" /><rect x="116" y={y + 15} width={[142, 112, 156][i]} height="11" rx="5.500" fill="#1b1626" /></>)}</g>
+      <rect x="116" y="256" width="80" height="36" rx="10" fill="#c8f169" /><rect x="206" y="256" width="76" height="36" rx="10" fill="#fff" />
+      <path d="M302 180h52M400 104v154" fill="none" stroke-width="5" />
+      {[['Manager', '#c8f169'], ['HR', '#c8f169'], ['Director', '#fff']].map(([who, color], i) => (
+        <g transform={`translate(354 ${62 + i * 84})`}><rect width="196" height="68" rx="14" fill="#fff" /><circle cx="36" cy="34" r="18" fill={color} />{i < 2 ? <path d="m28 34 6 6 11-12" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /> : <path d="M36 24v10l6 4" fill="none" stroke-linecap="round" />}<text class="spine" x="68" y="41" font-size="20" stroke="none" fill="#1b1626">{who}</text></g>
+      ))}
+    </>
+  )}
+  {kind === 'api' && (
+    <>
+      <rect x="-5" y="-5" width="650" height="370" fill="#ffa9c6" />
+      <path d="M180 180H270M370 180C420 180 410 100 460 100M370 180C420 180 410 260 460 260" fill="none" stroke-width="5" />
+      <circle cx="144" cy="180" r="38" fill="#fff" /><rect x="270" y="130" width="100" height="100" rx="18" fill="#c8f169" />
+      <path d="m306 162-16 18 16 18M334 162l16 18-16 18" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="460" y="66" width="108" height="68" rx="12" fill="#ffd75e" /><rect x="460" y="226" width="108" height="68" rx="12" fill="#8fd0ff" />
+    </>
+  )}
+</svg>

@@ -1,0 +1,10 @@
+---
+/** Ảnh và tên một tác giả trên kệ. Chưa có ảnh thì hiện chữ cái đầu của tên. */
+const { name, photo } = Astro.props as { name: string; photo?: string };
+const initials = name.split(/[\s-]+/).map((word) => word[0]).join('').slice(0, 3);
+---
+
+{photo
+  ? <img src={photo} alt="" width="360" height="450" loading="lazy" decoding="async" />
+  : <span class="initials" aria-hidden="true">{initials}</span>}
+<span class="who">{name}</span>

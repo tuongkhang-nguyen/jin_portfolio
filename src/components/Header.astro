@@ -1,0 +1,39 @@
+---
+import { portfolio as p } from '../data/portfolio';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const other = lang === 'vi' ? { code: 'en', href: '/', label: 'English' } : { code: 'vi', href: '/vi/', label: 'Tiếng Việt' };
+const items = [
+  ['#about', t.about],
+  ['#experience', t.experience],
+  ['#projects', t.projects],
+  ['#contact', t.contact],
+];
+---
+
+<header data-bar class="bar font-semibold">
+  <div class="flex flex-wrap items-center gap-x-2 px-2.5 py-1.5 lg:px-5">
+    <a href="#room" class="to-room" title={t.backToRoom} aria-label={t.backToRoom}>
+      <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h6v16h-6M4 12h10M8 8l-4 4 4 4" /></svg>
+      <span class="hidden md:inline">{t.room}</span>
+    </a>
+    <a href="#room" class="font-display text-xl font-extrabold leading-tight">{p.name}</a>
+    <nav aria-label={t.nav} class="order-last w-full md:order-none md:w-auto">
+      <ul class="flex flex-wrap">{items.map(([href, label]) => <li><a class="block" href={href}>{label}</a></li>)}</ul>
+    </nav>
+    <div class="ml-auto flex items-center">
+      <button type="button" data-tidy hidden>{t.tidy}</button>
+      <a href={other.href} hreflang={other.code} lang={other.code}>{other.label}</a>
+      <button type="button" data-light="toggle" class="grid size-11 place-items-center p-0!" title={`${t.toDay} / ${t.toNight}`}>
+        <span class="sr-only dark:hidden">{t.toNight}</span><span class="sr-only hidden dark:inline">{t.toDay}</span>
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="dark:hidden" d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z" /><path class="hidden dark:block" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5" />
+        </svg>
+      </button>
+      <time data-clock={p.timeZone} class="hidden px-2 tabular-nums lg:block" title={`${p.location[lang]}, ${t.localTime}`}></time>
+    </div>
+  </div>
+</header>

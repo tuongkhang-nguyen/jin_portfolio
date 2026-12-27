@@ -1,0 +1,57 @@
+---
+import type { ui } from '../../data/ui';
+import Court from './Court.astro';
+import Kitty from './Kitty.astro';
+const { t } = Astro.props as { t: (typeof ui)['vi'] };
+---
+<Court name="boxing" title={t.boxing} how={t.boxingHow} label={t.boxingScore} best={t.best} words={{ fire: t.boxingFire }}>
+  <Fragment slot="back">
+    <defs>
+      <linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#ffcf8a" stop-opacity=".55" /><stop offset="1" stop-color="#ffcf8a" stop-opacity="0" /></linearGradient>
+      <linearGradient id="bag-skin"><stop stop-color="#0c0a10" /><stop offset=".26" stop-color="#4b4554" /><stop offset=".42" stop-color="#2a2630" /><stop offset="1" stop-color="#08070b" /></linearGradient>
+      <linearGradient id="bag-band"><stop stop-color="#8f1c10" /><stop offset=".26" stop-color="#f0553c" /><stop offset=".45" stop-color="#c9301d" /><stop offset="1" stop-color="#6d130a" /></linearGradient>
+      <radialGradient id="glove-skin" cx=".36" cy=".24" r=".85"><stop stop-color="#ff7a62" /><stop offset=".3" stop-color="#e23a24" /><stop offset=".72" stop-color="#b5200f" /><stop offset="1" stop-color="#6f0f06" /></radialGradient>
+      <linearGradient id="glove-thumb" x1="0" x2="1" y2="1"><stop stop-color="#f4583f" /><stop offset=".55" stop-color="#c22713" /><stop offset="1" stop-color="#7d1408" /></linearGradient>
+      <linearGradient id="glove-cuff"><stop stop-color="#7d1408" /><stop offset=".3" stop-color="#d8341f" /><stop offset="1" stop-color="#6f0f06" /></linearGradient>
+      <linearGradient id="glove-wrap"><stop stop-color="#b9ab92" /><stop offset=".35" stop-color="#fff8ea" /><stop offset="1" stop-color="#a39479" /></linearGradient>
+    </defs>
+    <path d="M-2000 330Q0 296 2000 330V1200H-2000z" fill="#54110b" /><path d="M-330 420Q0 330 330 420 200 470 0 472-200 470-330 420z" fill="#6b1810" />
+    <path d="M-110-700H110L330 420Q0 500-330 420z" fill="url(#lamp)" />
+    {/* Dây đài võng xuống, buộc vào hai cột góc */}
+    <g fill="none" stroke-linecap="round"><path d="M-1400 150Q-800 190-310 150M310 150Q800 190 1400 150" stroke="#fff8ea" stroke-width="9" opacity=".85" /><path d="M-310 150Q0 196 310 150" stroke="#fff8ea" stroke-width="9" opacity=".85" /><path d="M-1400 214Q-800 256-310 214M310 214Q800 256 1400 214M-310 214Q0 260 310 214" stroke="#ff7a59" stroke-width="9" opacity=".8" /><path d="M-1400 280Q-800 322-310 280M310 280Q800 322 1400 280M-310 280Q0 326 310 280" stroke="#4a7fd6" stroke-width="9" opacity=".7" /></g>
+    {[-310, 310].map((x) => <g><path d={`M${x} 118V356`} stroke="#2b0906" stroke-width="22" stroke-linecap="round" /><path d={`M${x} 136V296`} stroke="#ffd75e" stroke-width="30" stroke-linecap="round" /></g>)}
+    <text data-big x="-158" y="128" fill="#ffd75e">0</text>
+    <path d="M-206 146h96" stroke="#2b0906" stroke-width="8" stroke-linecap="round" />
+  </Fragment>
+  <Fragment slot="front">
+    <svg x="-210" y="142" width="104" height="8" viewBox="0 0 104 8" overflow="hidden"><rect data-clock x="4" width="0" height="8" rx="4" fill="#ffd75e" /></svg>
+    <g data-shade><ellipse rx="100" ry="11" fill="#2b0906" opacity=".7" /></g>
+    <g data-friend><g data-head><g transform="scale(1.15)"><Kitty /></g></g></g>
+    <g data-bag><g transform="scale(1.2) translate(-220 -6)">
+      <path d="M220-600V24" stroke="#c9ccd2" stroke-width="6" stroke-dasharray="7 3" />
+      <path d="M220 24 174 66M220 24l46 42M220 24l-16 44M220 24l16 44" stroke="#aeb2ba" stroke-width="4" stroke-dasharray="6 3" /><circle cx="220" cy="24" r="6" fill="none" stroke="#e4e6ea" stroke-width="4" />
+      <path d="M166 72V282c0 9 24 16 54 16s54-7 54-16V72z" fill="url(#bag-skin)" /><ellipse cx="220" cy="72" rx="54" ry="13" fill="#38333f" /><ellipse cx="220" cy="72" rx="43" ry="9" fill="#17141b" />
+      <path d="M166 116c0 9 24 15 54 15s54-6 54-15v38c0 9-24 15-54 15s-54-6-54-15z" fill="url(#bag-band)" />
+      <path d="M166 210c0 9 24 15 54 15s54-6 54-15M166 262c0 9 24 15 54 15s54-6 54-15" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.600" stroke-dasharray="5 4" />
+      <path d="M260 86v196" stroke="#fff" stroke-opacity=".16" stroke-width="1.600" stroke-dasharray="5 4" />
+    </g></g>
+    {[0, 1].map(() => <g data-paw><ellipse rx="14" ry="11" fill="#f09a50" /><path d="M-5-7v7M1-8v7M7-6v6" stroke="#c9682a" stroke-width="2" stroke-linecap="round" /></g>)}
+    <circle data-ring r="34" fill="none" stroke="#fff8ea" stroke-width="6" opacity="0" />
+    <path data-star d="M0-62 12-24 46-46 30-10 66 2 28 14 42 50 8 28-10 66-16 26-52 40-28 8-64-6-26-18-40-52-10-28z" fill="#ffd75e" opacity="0" />
+    {/* Găng nhìn từ sau tay, như chính người xem đang đấm */}
+    {[0, 1].map(() => (
+      <g data-glove>
+        <path d="M-31 54h62l17 230h-96z" fill="url(#glove-wrap)" /><path d="M-33 74 34 64M-35 92l70-11M-36 110l73-12M-37 128l75-12M-39 147l79-13M-40 166l82-13M-42 185l85-14M-43 204l88-14" stroke="#8f8068" stroke-opacity=".55" stroke-width="2" />
+        <path d="M-41 14h80l5 45c-24 9-64 9-90 0z" fill="url(#glove-cuff)" />
+        <path d="M-44 29c26 8 60 8 85 0l2 19c-25 8-62 8-89 0z" fill="#17141b" /><path d="M-10 35h36v15c-12 2-24 2-36 1z" fill="#f4ecdc" /><path d="M-6 39h28M-6 46h28" stroke="#b9ab92" stroke-width="1.500" />
+        <path d="M-43 20C-60-4-63-48-45-73c17-23 67-25 84-2 15 21 13 68 1 95-26 9-58 9-83 0z" fill="url(#glove-skin)" />
+        <path d="M-55-38C-32-52 20-54 48-39" fill="none" stroke="#6f0f06" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" /><path d="M-54-33C-31-47 20-49 48-34" fill="none" stroke="#ff8d78" stroke-opacity=".5" stroke-width="1.800" stroke-linecap="round" />
+        <path d="M-20-87c-3 10-3 24-1 36M4-91c-1 12-1 26 0 38M26-85c2 10 3 21 2 33" fill="none" stroke="#7d1408" stroke-opacity=".38" stroke-width="2.500" stroke-linecap="round" />
+        <path d="M-38 12c24 8 52 8 76 0" fill="none" stroke="#ffb4a4" stroke-opacity=".7" stroke-width="1.600" stroke-dasharray="5 4" />
+        <path d="M34 13C28-4 31-19 40-33c5-9 8-21 18-22 13-1 18 16 15 33C70-1 56 13 34 13z" fill="url(#glove-thumb)" stroke="#6f0f06" stroke-opacity=".55" stroke-width="2" /><path d="M41 6c13-3 23-13 25-29" fill="none" stroke="#ffb4a4" stroke-opacity=".65" stroke-width="1.500" stroke-dasharray="4 4" />
+        <path d="M-41-58c4-13 14-21 28-23" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" /><path d="M-48-12c1 9 4 16 8 22" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" />
+      </g>
+    ))}
+    <g data-bits />
+  </Fragment>
+</Court>

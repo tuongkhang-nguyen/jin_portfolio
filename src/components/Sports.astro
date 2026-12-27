@@ -1,0 +1,135 @@
+---
+/**
+ * Góc thể thao: mỗi lúc một môn, tràn cả màn hình; dụng cụ bày trên kệ gỗ phía dưới, lấy món nào thì vào sân môn đó.
+ * Hình của từng sân ở components/sports, luật chơi ở scripts/sports.
+ */
+import { portfolio } from '../data/portfolio';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+import Archery from './sports/Archery.astro';
+import Badminton from './sports/Badminton.astro';
+import Basketball from './sports/Basketball.astro';
+import Bowling from './sports/Bowling.astro';
+import Boxing from './sports/Boxing.astro';
+import Chess from './sports/Chess.astro';
+import Esports from './sports/Esports.astro';
+import Football from './sports/Football.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+/** Bảng quảng cáo quanh sân bóng là tên các dự án cá nhân. */
+const boards = portfolio.projects.map((project) => project.name[lang]);
+const shelf = [
+  { note: t.sportsIntro, items: ['football', 'boxing', 'badminton', 'chess'] },
+  { note: t.moreSports, items: ['basketball', 'bowling', 'archery', 'esports'] },
+] as const;
+
+/* Quả bóng đá: một miếng giữa, năm miếng ở rìa, nối bằng đường chỉ */
+const spin = (radius: number, degrees: number) => `${(radius * Math.sin((degrees * Math.PI) / 180)).toFixed(1)} ${(-radius * Math.cos((degrees * Math.PI) / 180)).toFixed(1)}`;
+const five = [0, 72, 144, 216, 288];
+const patches = `M${five.map((a) => spin(8, a)).join('L')}z${five.map((a) => `M${spin(20.5, a - 9)}L${spin(20.5, a + 9)}L${spin(25, a + 17)}A26 26 0 0 0 ${spin(25, a - 17)}z`).join('')}`;
+const seams = five.map((a) => `M${spin(8, a)}L${spin(20.5, a)}M${spin(20.5, a + 9)}L${spin(17, a + 36)}L${spin(20.5, a + 63)}M${spin(17, a + 36)}L${spin(25, a + 36)}`).join('');
+---
+
+<dialog id="sports" class="sports" data-sports aria-labelledby="sports-title">
+  <svg class="defs" aria-hidden="true">
+    <symbol id="ball-foot" viewBox="-27 -27 54 54" overflow="visible"><circle r="26" fill="#fff8ea" /><path d={seams} fill="none" stroke="#1b1626" stroke-width="1.600" /><path d={patches} fill="#1b1626" stroke="#1b1626" stroke-width="1" stroke-linejoin="round" /><circle r="25.500" fill="none" stroke="#1b1626" stroke-width="1.800" /></symbol>
+    <symbol id="ball-basket" viewBox="-23 -23 46 46" overflow="visible"><circle r="21" fill="#ee7430" /><path d="M-19-9A21 21 0 0 1 7-19.800C-6-17-15-12-19-9z" fill="#ffa25e" /><path d="M-21 0Q0 5 21 0M0-21Q5 0 0 21M-15-15Q-2 0-14 16M15-15Q3 0 14 16" fill="none" stroke="#5a2110" stroke-width="2.400" /><circle r="21" fill="none" stroke="#5a2110" stroke-width="2.400" /></symbol>
+    <symbol id="racket" viewBox="-30 -110 60 160" overflow="visible"><path d="M0-4V46" stroke="#1b1626" stroke-width="8" stroke-linecap="round" /><path d="M0 6V44" stroke="#ff7a59" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 6" /><path d="M0-50V-4" stroke="#fff8ea" stroke-width="4" /><ellipse cy="-78" rx="23" ry="29" fill="#fff8ea" fill-opacity=".25" /><path d="M-11-101v46M0-105v54M11-101v46M-20-88h40M-22-78h44M-20-67h40" stroke="#fff8ea" stroke-width="1.300" /><ellipse cy="-78" rx="23" ry="29" fill="none" stroke="#ffd75e" stroke-width="5" /></symbol>
+    <symbol id="bird" viewBox="-14 -32 28 40" overflow="visible"><path d="M-6-3-14-29Q-7-34 0-30 7-34 14-29L6-3z" fill="#fff" /><path d="M-3-4-7-30M0-4V-30M3-4 7-30M-10-17Q0-13 10-17" fill="none" stroke="#a9bccb" stroke-width="1.500" /><path d="M-7-4H7A7 8 0 0 1-7-4z" fill="#ff7a59" /></symbol>
+    <symbol id="arrow" viewBox="-10 -70 20 150" overflow="visible"><path d="M0-58V66" stroke="#2b2636" stroke-width="4.500" stroke-linecap="round" /><path d="M0-72 7-54H-7z" fill="#dfe5ea" stroke="#2b2636" stroke-width="1.500" stroke-linejoin="round" /><path d="M0 40-11 50V68L0 60 11 68V50z" fill="#ff7a59" stroke="#2b2636" stroke-width="1.500" stroke-linejoin="round" /></symbol>
+    {/* Quân cờ, khung 45 x 45 */}
+    <symbol id="pc-p" viewBox="0 0 45 45"><path d="M22.500 9a6 6 0 0 1 4 10.500c4 2 6 6 6 10.500h-5l3 5h4v4h-24v-4h4l3-5h-5c0-4.500 2-8.500 6-10.500a6 6 0 0 1 4-10.500z" /></symbol>
+    <symbol id="pc-r" viewBox="0 0 45 45"><path d="M10 8h6v4h4V8h5v4h4V8h6v10l-4 3 1 11 4 3v4H9v-4l4-3 1-11-4-3z" /></symbol>
+    <symbol id="pc-n" viewBox="0 0 45 45"><path d="M12 39v-4l4-3c0-6 6-8 7-14l-7 5c-2 3-6 3-7 0-1-2 0-4 2-6l5-8 2-5 4 3c8 1 13 9 13 18 0 5-1 7-2 7l4 3v4z" /></symbol>
+    <symbol id="pc-b" viewBox="0 0 45 45"><path d="M22.500 4a3 3 0 0 1 2 5c6 5 9 10 7 16l-4 4 2 4 7 2v4h-28v-4l7-2 2-4-4-4c-2-6 1-11 7-16a3 3 0 0 1 2-5z" /></symbol>
+    <symbol id="pc-q" viewBox="0 0 45 45"><path d="M6 12l7 9 2-13 5 12 2.500-14 2.500 14 5-12 2 13 7-9-5 20 3 3v4h-29v-4l3-3z" /></symbol>
+    <symbol id="pc-k" viewBox="0 0 45 45"><path d="M20.500 3h4v4h4v4h-4v5c9-5 17 0 14 8-1 4-4 6-5 8l3 3v4h-28v-4l3-3c-1-2-4-4-5-8-3-8 5-13 14-8v-5h-4V7h4z" /></symbol>
+  </svg>
+
+  <div class="courts">
+    <Football t={t} boards={boards} />
+    <Boxing t={t} />
+    <Badminton t={t} />
+    <Chess t={t} />
+    <Basketball t={t} />
+    <Bowling t={t} />
+    <Archery t={t} />
+    <Esports t={t} />
+  </div>
+
+  <button type="button" class="leave" data-leave><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg><span>{t.closeSports}</span></button>
+
+  <nav class="shelf" data-shelf aria-labelledby="sports-title">
+    <h2 id="sports-title">{t.sports}</h2>
+    {shelf.map(({ note, items }, group) => (
+      <div class="group" role="group" aria-label={note}>
+        <div class="items">
+          {items.map((name, i) => (
+            <button type="button" data-pick={name} aria-pressed={!group && !i ? 'true' : 'false'} aria-label={t[name]}>
+              <svg class={`thing ${name}`} viewBox="-34 -68 68 72" aria-hidden="true">
+                {name === 'football' && <use href="#ball-foot" x="-27" y="-54" width="54" height="54" />}
+                {name === 'boxing' && <g transform="translate(2 -26) scale(.42) rotate(-8)"><path d="M-41 14h80l5 45c-24 9-64 9-90 0z" fill="#fff8ea" /><path d="M-43 20C-60-4-63-48-45-73c17-23 67-25 84-2 15 21 13 68 1 95-26 9-58 9-83 0z" fill="#e23a24" /><path d="M34 13C28-4 31-19 40-33c5-9 8-21 18-22 13-1 18 16 15 33C70-1 56 13 34 13z" fill="#b5200f" /><path d="M-41-58c4-13 14-21 28-23" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round" /></g>}
+                {name === 'badminton' && <><g transform="translate(-4 0) rotate(14)"><use href="#racket" x="-13" y="-66" width="26" height="69" /></g><g transform="translate(18 -9) rotate(180) scale(.72)"><use href="#bird" x="-14" y="-10" width="28" height="40" /></g></>}
+                {name === 'chess' && <g fill="#fff" stroke="#1b1626" stroke-width="1.800" stroke-linejoin="round"><use href="#pc-n" x="-31" y="-58" width="66" height="66" /></g>}
+                {name === 'basketball' && <use href="#ball-basket" x="-27" y="-54" width="54" height="54" />}
+                {name === 'bowling' && <><path transform="translate(14 0) scale(1.32)" d="M0-46C6-46 8.500-41 8-36 7.500-30 4.500-27 5-22 6-15 10-13 9.500-6 9-1 5 0 0 0S-9-1-9.500-6C-10-13-6-15-5-22-4.500-27-7.500-30-8-36-8.500-41-6-46 0-46z" fill="#fff" /><path d="M7-35.500h14M7.500-30h13" stroke="#e8452e" stroke-width="3" /><circle cx="-10" cy="-20" r="20" fill="#4a7fd6" /><path d="M-28-28A20 20 0 0 1-6-39.500C-17-37-25-31-28-28z" fill="#8fb8ff" /><g fill="#1b2a4a"><circle cx="-13" cy="-25" r="2.600" /><circle cx="-5" cy="-26" r="2.600" /><circle cx="-8" cy="-18" r="3" /></g></>}
+                {name === 'archery' && <><path d="M-14-20-22 0M14-20 22 0" stroke="#5c3317" stroke-width="5" stroke-linecap="round" />{[['#fff8ea', 26], ['#4f9bd1', 19.500], ['#e0442f', 13], ['#ffd75e', 6.500]].map(([color, r]) => <circle cy="-34" r={Number(r)} fill={String(color)} />)}<path d="M1-35 20-58" stroke="#1b1626" stroke-width="3" stroke-linecap="round" /><path d="M15-52 15-61 24-67 23-57z" fill="#ff7a59" /></>}
+                {name === 'esports' && <><path d="M-20-44H20C32-44 36-8 27-3 19 0 15-14 10-14H-10C-15-14-19 0-27-3-36-8-32-44-20-44z" fill="#2b3a5c" /><path d="M-22-31h12M-16-37v12" stroke="#fff8ea" stroke-width="4" stroke-linecap="round" /><circle cx="13" cy="-28" r="3.600" fill="#ff7ab8" /><circle cx="22" cy="-34" r="3.600" fill="#7fe0d0" /></>}
+              </svg>
+              <span>{t[name]}</span>
+            </button>
+          ))}
+        </div>
+        <p>{note}</p>
+      </div>
+    ))}
+  </nav>
+</dialog>
+
+<style>
+  .sports { --sky: 1.2rem; --shelf: 6.8rem; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: hidden; background: #a9def5; color: #1b1626; }
+  .sports::backdrop { background: none; }
+  .defs { position: absolute; width: 0; height: 0; }
+  .courts { position: absolute; inset: 0; overflow: hidden; }
+  .leave { position: absolute; right: clamp(0.9rem, 2.4vw, 2.2rem); top: clamp(0.9rem, 2.6svh, 1.8rem); z-index: 3; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; border-radius: 999px; background: #1b1626; color: #fff8ea; padding: 0.5rem 1.3rem; font-weight: 600; }
+  .leave svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+
+  /* Kệ gỗ: đồ đứng trên mặt kệ, tên môn khắc ở cạnh kệ */
+  .shelf { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: center; gap: clamp(1rem, 4vw, 4.5rem); height: 7.6rem; color: #fff3dc; }
+  .shelf::before { content: ''; position: absolute; inset: auto 0 0; height: 4.3rem; border-top: 0.55rem solid #c57445; background: #7d4326; }
+  h2 { position: absolute; left: clamp(1.1rem, 3.4vw, 3.4rem); bottom: 1.1rem; font: 800 1.35rem / 1.2 var(--font-display); }
+  .group { position: relative; display: flex; flex-direction: column; }
+  .group p { margin-top: 0.15rem; font-size: 0.85rem; line-height: 1.3; text-align: center; color: #f6d9b4; }
+  .items { display: flex; }
+  .items button { position: relative; display: flex; flex-direction: column; align-items: center; width: clamp(5.4rem, 6.6vw, 6.4rem); cursor: pointer; }
+  .items span { margin-top: 0.42rem; border-radius: 999px; padding: 0.05rem 0.7rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+  .thing { height: 3.75rem; transform-origin: 50% 94%; transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+  .items button:hover .thing { transform: translateY(-0.5rem) rotate(-7deg); }
+  .items button:active .thing { transform: scale(1.1, 0.86); }
+  .items button[aria-pressed='true'] .thing { transform: translateY(-1rem) scale(1.28); }
+  .items button[aria-pressed='true'] span { background: #ffd75e; color: #1b1626; }
+  .sports :is(.leave, .items button):focus-visible { outline: 3px solid #fff8ea; outline-offset: 2px; border-radius: 1rem; box-shadow: 0 0 0 7px #1b1626; }
+
+  @media (max-width: 82rem) { h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 68rem), (max-aspect-ratio: 5/4) { .sports { --sky: 10rem; } .leave { width: 3rem; justify-content: center; padding: 0; } .leave span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 48rem) {
+    .sports { --shelf: 5.6rem; }
+    .shelf { gap: 0.5rem; height: 6.1rem; padding: 0 0.4rem; }
+    .shelf::before { height: 3.1rem; }
+    .group { flex: 1 1 0; }
+    .group p { font-size: 0.75rem; line-height: 1.25; margin-top: 0.3rem; text-wrap: balance; }
+    .items { justify-content: space-between; }
+    .items button { width: 25%; min-width: 0; min-height: 3.3rem; }
+    .items span { display: none; }
+    .thing { width: 100%; height: 3rem; }
+    .items button[aria-pressed='true'] .thing { transform: translateY(-0.7rem) scale(1.22); }
+    .items button[aria-pressed='true']::after { content: ''; position: absolute; bottom: 0.05rem; width: 1.6rem; height: 0.3rem; border-radius: 1rem; background: #ffd75e; }
+  }
+  @media (max-height: 32rem) { .sports { --sky: 0.4rem; --shelf: 4.4rem; } .shelf { height: 5rem; } .shelf::before { height: 2.1rem; } .group p { display: none; } .thing { height: 2.6rem; } .items span { margin-top: 0.35rem; font-size: 0.85rem; } }
+  @media (prefers-reduced-motion: reduce) { .thing { transition: none; } }
+</style>
+
+<script>
+  import '../scripts/sports';
+</script>

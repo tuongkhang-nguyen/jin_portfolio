@@ -1,0 +1,29 @@
+---
+import type { ui } from '../../data/ui';
+import Court from './Court.astro';
+const { t } = Astro.props as { t: (typeof ui)['vi'] };
+const rings: [string, number][] = [['#fff8ea', 104], ['#2b2636', 83.2], ['#4f9bd1', 62.4], ['#e0442f', 41.6], ['#ffd75e', 20.8]];
+---
+<Court name="archery" title={t.archery} how={t.archeryHow} label={t.archeryScore} best={t.best} words={{ go: t.archeryGo, short: t.archeryShort, points: t.archeryPoints, won: t.archeryWon, missed: t.archeryMissed, total: t.archeryTotal }}>
+  <Fragment slot="back">
+    <g fill="#fff" opacity=".9"><path d="M-306 54a22 22 0 0 1 31-26 32 32 0 0 1 58 4 20 20 0 0 1 10 38h-84a16 16 0 0 1-15-16z" /><path d="M260-40a26 26 0 0 1 36-30 36 36 0 0 1 66 5 23 23 0 0 1 12 44h-98a19 19 0 0 1-16-19z" /><path d="M-120-110a16 16 0 0 1 22-18 24 24 0 0 1 42 4 14 14 0 0 1 7 26h-60a12 12 0 0 1-11-12z" /></g>
+    <path d="M-1400 270C-1000 120-760 150-560 220-380 90-240 110-90 210 90 130 240 90 420 200 640 110 940 130 1400 260V500H-1400z" fill="#a5d3c0" />
+    <path d="M-1400 300C-1000 210-700 250-420 270-200 200 80 210 260 270 520 210 900 220 1400 300V600H-1400z" fill="#86c08c" /><path d="M-2000 330C-900 250-300 292 0 296 400 300 900 260 2000 330V1200H-2000z" fill="#6fae5a" />
+    <path d="M-2000 400C-900 340-300 372 0 372 400 372 900 340 2000 400V1200H-2000z" fill="#5f9e4c" />
+    {[[-430, 262, 1.1], [-352, 276, 0.8], [452, 258, 1.2], [372, 280, 0.7]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 0V44" stroke="#7a4a26" stroke-width="10" stroke-linecap="round" /><path d="M0-84C34-70 44-20 30 4 14 18-14 18-30 4-44-20-34-70 0-84z" fill="#3f8a55" /></g>)}
+    <path d="M-192 352V120" stroke="#7a4a26" stroke-width="7" stroke-linecap="round" />
+    <g transform="translate(184 300) rotate(3)"><path d="M0 0V78" stroke="#7a4a26" stroke-width="9" stroke-linecap="round" /><path d="M-44-54Q0-60 44-54L42 4Q0 9-42 4z" fill="#a86a3c" /><text data-big y="-8" style="font-size:46px" fill="#fff8ea">0</text></g>
+  </Fragment>
+  <Fragment slot="front">
+    <g transform="translate(-192 124)"><path data-flag fill="#ff7a59" /></g><g transform="translate(-192 206)"><rect x="-26" y="-15" width="52" height="30" rx="15" fill="#fff8ea" /><text data-wind y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1626">0</text></g>
+    <g data-butt>
+      <path d="M-52 230-92 338M52 230 92 338M0 250V330" stroke="#7a4a26" stroke-width="13" stroke-linecap="round" /><circle cx="5" cy="173" r="112" fill="#c9a05a" /><circle cy="168" r="112" fill="#e9c988" />
+      {rings.map(([color, r]) => <circle cy="168" r={r} fill={color} />)}<circle cy="168" r="10.400" fill="none" stroke="#c9962a" stroke-width="1.500" />
+      {[0, 1, 2].map(() => <g data-stuck opacity="0"><path d="M0 0 20 40" stroke="#1b1626" stroke-width="5" stroke-linecap="round" /><path d="M14 28 28 33 35 52 23 45zM14 28 12 42 20 57 23 45z" fill="#ff7a59" stroke="#1b1626" stroke-width="1.500" stroke-linejoin="round" /></g>)}
+    </g>
+    <g data-sight fill="none" stroke-linecap="round"><g stroke="#fff" stroke-width="8"><circle r="22" /><path d="M0-32V-22M0 22V32M-32 0H-22M22 0H32" /></g><g stroke="#1b1626" stroke-width="3.500"><circle r="22" /><path d="M0-32V-22M0 22V32M-32 0H-22M22 0H32" /></g><circle r="3" fill="#e0442f" /></g>
+    <g data-flying opacity="0"><use href="#arrow" x="-10" y="-70" width="20" height="150" /></g>
+    <g data-bow><g data-nocked><use href="#arrow" x="-10" y="-138" width="20" height="150" /></g><path data-string fill="none" stroke="#fff8ea" stroke-width="2.600" /><path data-limbs fill="none" stroke="#7a3f20" stroke-width="12" stroke-linecap="round" /><path d="M-22-19Q0-24 22-19" fill="none" stroke="#2b2636" stroke-width="17" stroke-linecap="round" /></g>
+    <g data-bits />
+  </Fragment>
+</Court>

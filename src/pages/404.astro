@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../components/Cat.astro';
+import { ui } from '../data/ui';
+---
+
+<Base lang="en" title="404" noindex>
+  <main id="main" class="grid min-h-dvh place-items-center px-4 pb-10 pt-44">
+    <div class="win w-full max-w-2xl" style="--tint:var(--color-coral)">
+      <div class="sitter"><Cat /></div>
+      <div class="win-bar"><p class="font-display font-bold">404</p></div>
+      <div class="p-6 sm:p-9">
+        <h1 class="text-4xl sm:text-5xl">{ui.en.notFound}</h1>
+        <p class="mt-2 text-lg text-soft" lang="vi">{ui.vi.notFound}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-main" href="/">{ui.en.home}</a>
+          <a class="btn" href="/vi/" lang="vi">{ui.vi.home}</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

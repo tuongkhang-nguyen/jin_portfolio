@@ -1,0 +1,66 @@
+---
+/** Khung chung của một sân: nền đứng yên ở lớp sau, vật chuyển động ở lớp trước, chữ nằm trên cùng. */
+interface Props {
+  name: string;
+  title: string;
+  how: string;
+  label: string;
+  best?: string;
+  words: Record<string, string>;
+  first?: boolean;
+  /** Bàn cờ có nút riêng cho từng ô, nên khung chơi không thể là một nút. */
+  open?: boolean;
+}
+const { name, title, how, label, best, words, first = false, open = false } = Astro.props;
+const Play = open ? 'div' : 'button';
+const view = { viewBox: '-240 0 480 440', preserveAspectRatio: 'xMidYMax meet' };
+---
+<section class={`court ${name}`} data-court={name} data-words={JSON.stringify({ how, ...words })} aria-label={title} hidden={!first}>
+  <Play class="play" data-play {...(open ? {} : { type: 'button', 'aria-label': `${title}. ${how}` })}>
+    <span class="layer"><svg {...view} aria-hidden="true"><slot name="back" /></svg></span>
+    <span class="layer"><svg class="front" {...view} aria-hidden={open ? undefined : 'true'}><slot name="front" /></svg></span>
+  </Play>
+  <div class="says">
+    <h3>{title}</h3>
+    <p class="note" data-note aria-live="polite">{how}</p>
+    <p class="score">{label} <b data-score></b>{best && <span class="best">{best} <b data-best>{name === 'esports' ? '–' : 0}</b></span>}</p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .court { position: absolute; inset: 0; overflow: hidden; }
+  .court[hidden] { display: none; }
+  .play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .play:focus-visible { outline: 4px solid #ffd75e; outline-offset: -10px; border-radius: 1.4rem; }
+  /* Mỗi lớp cắt gọn đúng bằng màn hình. Để hình tràn ra ngoài thì card đồ họa phải vẽ cả phần không ai thấy, và bị đứng hình */
+  .layer { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+  .layer > svg { position: absolute; left: 0; top: var(--sky); width: 100%; height: calc(100% - var(--sky) - var(--shelf)); overflow: visible; }
+  .play :global([data-big]) { transform-box: fill-box; transform-origin: center; font: 800 116px / 1 var(--font-display); text-anchor: middle; }
+  .says { position: absolute; left: 0; top: 0; z-index: 1; width: min(23rem, 27vw); padding: clamp(1.2rem, 4svh, 2.6rem) 0 0 clamp(1.1rem, 3.4vw, 3.4rem); pointer-events: none; }
+  .says :global(button) { pointer-events: auto; }
+  h3 { font: 800 clamp(2.4rem, min(9svh, 5vw), 4.6rem) / 1 var(--font-display); letter-spacing: -0.01em; }
+  .note { margin-top: 0.7rem; max-width: 30ch; min-height: 4.6em; font-size: 1.1rem; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+  .score { margin-top: 0.5rem; font-weight: 600; }
+  .score b { font: 800 1.5rem / 1 var(--font-display); }
+  .best { display: inline-block; margin-left: 1rem; white-space: nowrap; }
+
+  .football { background: #a9def5; }
+  .boxing { background: #7a1c13; color: #fff8ea; }
+  .badminton { background: #23406e; color: #fff8ea; }
+  .chess { background: #b9a2f7; }
+  .basketball { background: #ffb27a; }
+  .bowling { background: #2f1338; color: #fff8ea; }
+  .archery { background: #bfe3f2; }
+  .esports { background: #14223d; color: #fff8ea; }
+  .esports .play { cursor: none; }
+
+  /* Màn hình dọc hoặc vuông: chữ nằm trên, sân nằm dưới */
+  @media (max-width: 68rem), (max-aspect-ratio: 5/4) {
+    .says { width: 100%; padding: 1rem 5.2rem 0 1.1rem; }
+    h3 { font-size: clamp(2.1rem, 8vw, 3.4rem); }
+    .note { margin-top: 0.35rem; max-width: 40ch; min-height: 3em; font-size: 1rem; }
+    .court.chess { --sky: 12.6rem; }
+  }
+  @media (max-height: 32rem) { .court.chess { --sky: 0.4rem; } .says { width: min(17rem, 30vw); padding: 0.8rem 0 0 1rem; } h3 { font-size: 1.9rem; } .note { margin: 0.3rem 0 0; font-size: 0.9rem; min-height: 4.5em; } }
+</style>

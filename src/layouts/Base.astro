@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/baloo-2';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/global.css';
+import { portfolio } from '../data/portfolio';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  noindex?: boolean;
+}
+const { lang, title, noindex } = Astro.props;
+const pageTitle = title ?? `${portfolio.name} | ${portfolio.role[lang]}`;
+const description = portfolio.summary[lang];
+const url = (path: string) => new URL(path, Astro.site).href;
+const paths = { en: '/', vi: '/vi/' };
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={url(paths[lang])} />
+          <link rel="alternate" hreflang="vi" href={url(paths.vi)} />
+          <link rel="alternate" hreflang="en" href={url(paths.en)} />
+          <link rel="alternate" hreflang="x-default" href={url(paths.en)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={url(paths[lang])} />
+          <meta property="og:title" content={pageTitle} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={url(`/og/${lang}.png`)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <script is:inline>
+      // Chạy trước khi vẽ trang để không bị nháy màu hay giật bố cục
+      (() => {
+        const root = document.documentElement;
+        // Màu căn phòng theo giờ của người xem: [giờ, tường, trời, thành phố, bàn, mép bàn]
+        const hours = [
+          [0, '212e54', '0d1533', '1a264f', '75463a', '5d3428'], [4.8, '26355e', '17224a', '23315f', '7d4a3a', '643829'],
+          // 5:30 và 18:00 là lúc đèn tắt, bật: màu đổi hẳn để chữ luôn đủ tương phản
+          [5.49, '3b4270', '5a4a7a', '35386a', '85503f', '6a3c2c'], [5.5, 'd8c0c9', 'ee9f90', 'b87a90', 'b87150', '985538'],
+          [6, 'ecd6cc', 'f7b79b', 'cf8f98', 'c07650', 'a05a3a'], [7.5, 'f3e6cf', 'a9d8ee', '7fb9d6', 'c9774a', 'a85c35'],
+          [11, 'f8ead0', '8fd0f0', '6db4d8', 'c9774a', 'a85c35'], [15.5, 'f7e5c4', '9bd1e6', '77b0cb', 'cc7a49', 'a85c35'],
+          [17.4, 'f3c795', 'ff9d66', 'b9627a', 'c26b44', '9c5030'], [17.99, 'dfa98c', 'f58460', 'a4557a', 'bd6a48', '96503a'], [18, '66527f', '8a527f', '513b66', '8f5241', '703e2f'],
+          [18.4, '54477a', '6d4a80', '43345f', '8e5140', '6f3d2e'],
+          [19.6, '26355e', '101a3c', '1d2a56', '7d4a3a', '643829'], [24, '212e54', '0d1533', '1a264f', '75463a', '5d3428'],
+        ];
+        const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+        const luminance = (color) => color.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+        const clearer = (back, one, two) => '#' + (contrast(back, rgb(one)) >= contrast(back, rgb(two)) ? one : two);
+
+        /** Tô căn phòng theo giờ thật, trừ khi người xem đã chọn ban ngày (day) hoặc ban đêm (night). */
+        let light = 'auto';
+        try { light = sessionStorage.getItem('light') || light; } catch {}
+        window.paintRoom = (chosen = light) => {
+          light = chosen;
+          const now = new Date();
+          // Xem thử giờ khác: thêm ?gio=17.5 vào địa chỉ
+          const asked = parseFloat(new URLSearchParams(location.search).get('gio'));
+          let hour = asked >= 0 && asked < 24 ? asked : now.getHours() + now.getMinutes() / 60;
+          const night = hour < 5.5 || hour >= 18;
+          const dark = light === 'auto' ? night : light === 'night';
+          root.dataset.light = light;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          // Chọn trái với giờ thật thì chuyển hẳn sang cảnh đêm hoặc cảnh ngày
+          if (dark !== night) hour = dark ? 21 : 10;
+          const next = Math.max(1, hours.findIndex((row) => row[0] >= hour));
+          const [from, to] = [hours[next - 1], hours[next]];
+          const part = (hour - from[0]) / (to[0] - from[0]);
+          const mix = [1, 2, 3, 4, 5].map((i) => rgb(from[i]).map((v, k) => Math.round(v + (rgb(to[i])[k] - v) * part)));
+          const css = (color) => `rgb(${color})`;
+          const sun = (hour - 5.5) / 12.5;
+          const moon = ((hour + 6) % 24) / 11.5;
+          const vars = {
+            wall: css(mix[0]), sky: css(mix[1]), city: css(mix[2]), desk: css(mix[3]), 'desk-edge': css(mix[4]),
+            'room-ink': clearer(mix[0], '17322b', 'f4f1e4'), hint: clearer(mix[3], '1d0d05', 'fff8ea'),
+            lit: dark ? '#ffd76e' : css(mix[1]), star: hour < 5 || hour > 19 ? 1 : 0,
+            'sun-x': 288 - 46 * sun, 'sun-y': 430 - Math.sin(Math.PI * sun) * 165,
+            'moon-x': 238 + 46 * moon, 'moon-y': 300 - Math.sin(Math.PI * moon) * 55,
+          };
+          for (const name in vars) root.style.setProperty(`--${name}`, vars[name]);
+        };
+        window.paintRoom();
+        // Giảm chuyển động: theo lựa chọn của người xem, chưa chọn thì theo cài đặt của máy
+        let motion = null;
+        try { motion = localStorage.getItem('motion'); } catch {}
+        const calm = motion ? motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.toggleAttribute('data-calm', calm);
+        // Chỉ bật cảnh phóng vào màn hình khi người xem không tắt chuyển động
+        if (!calm) {
+          root.classList.add('zoom');
+          // Đang đọc bên trong mà tải lại trang, đổi ngôn ngữ, hoặc mở link tới một mục: vào thẳng bên trong
+          let place = null;
+          try { place = sessionStorage.getItem('place'); } catch {}
+          const typed = performance.getEntriesByType('navigation')[0]?.type === 'navigate' && !document.referrer.startsWith(location.origin);
+          const section = location.hash.length > 1 && !['#room', '#main', '#library', '#sports'].includes(location.hash);
+          if (section || (place === 'in' && !typed)) root.classList.add('in');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="btn fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">{ui[lang].skip}</a>
+    <slot />
+  </body>
+</html>

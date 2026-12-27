@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mẫu 4: Gạch bông</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Phudu:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d4a42;--g2:#0a3b35;--r:#d8452b;--i:#f1eadb;--m:#eeb043}
+*{box-sizing:border-box;margin:0}
+body{background:var(--g);color:var(--i);font:400 1.0625rem/1.6 'Be Vietnam Pro',sans-serif}
+a{color:inherit}
+main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100svh}
+.t{display:flex;flex-direction:column;padding:1.3rem clamp(1.3rem,4vw,4rem) clamp(1.5rem,5svh,3.5rem)}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;font-weight:600}nav a{text-decoration:none;padding:.5rem 0}nav a:hover{color:var(--m)}
+h1{font:800 clamp(4rem,10.4vw,10.5rem)/.98 Phudu,sans-serif;margin:auto 0 0;padding-top:2rem}
+h2{font:700 clamp(1.7rem,2.9vw,2.8rem)/1.15 Phudu,sans-serif;color:var(--m);margin:.9rem 0 1.1rem}
+.t>p{max-width:48ch;font-size:1.1rem}
+.act{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{font-weight:600;text-decoration:none;padding:.85rem 1.4rem;border-radius:4px;background:var(--r);background:#c93a21;color:#fff;transition:background .2s}.btn:hover{background:#ac2d17}.btn.o{background:none;box-shadow:inset 0 0 0 2px var(--i)}.btn.o:hover{background:var(--i);color:var(--g)}
+.f{position:relative;overflow:hidden;background:var(--i);cursor:pointer;min-height:300px}
+#f{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),var(--s));grid-auto-rows:var(--s);align-content:start}
+#f svg{display:block;width:calc(100% + 1px);height:calc(100% + 1px);transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+:focus-visible{outline:3px solid var(--m);outline-offset:4px}
+.hint{position:absolute;right:1rem;bottom:1rem;background:var(--g2);color:var(--i);font:600 .95rem 'Be Vietnam Pro',sans-serif;border:0;border-radius:4px;padding:.75rem 1.1rem;cursor:pointer}.hint:hover{background:var(--r);background:#c93a21}
+@media(max-width:800px){main{grid-template-columns:1fr}.f{min-height:46svh}h1{font-size:21vw;padding-top:3.5rem}}
+@media(prefers-reduced-motion:reduce){#f svg{transition:none}}
+</style></head><body><main>
+<div class="t"><nav><a href="#">Dự án</a><a href="#">Kinh nghiệm</a><a href="#">Liên hệ</a><a href="#" lang="en" style="margin-left:auto">English</a></nav>
+<h1>Nguyễn Văn A</h1><h2>Lập trình viên web</h2><p>Tôi xây ứng dụng web từ giao diện đến API. Hơn 2 năm đưa tính năng từ bản thiết kế đến tay người dùng, tại TP. Hồ Chí Minh.</p>
+<div class="act"><a class="btn" href="#">Xem dự án</a><a class="btn o" href="#">Liên hệ</a></div></div>
+<div class="f"><div id="f" aria-hidden="true"></div><button class="hint">Lát lại sàn</button></div></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 100 100">
+<path fill="#f1eadb" d="M0 0h100v100H0z"/>
+<path fill="#0d4a42" d="M0 0h62A62 62 0 0 1 0 62z"/><path fill="#f1eadb" d="M0 0h52A52 52 0 0 1 0 52z"/><path fill="#d8452b" d="M0 0h44A44 44 0 0 1 0 44z"/><path fill="#eeb043" d="M0 0c22 2 32 12 34 34C12 32 2 22 0 0z"/><path fill="#0d4a42" d="M0 0h14A14 14 0 0 1 0 14z"/>
+<path fill="#0d4a42" d="M100 100H38a62 62 0 0 1 62-62z"/><path fill="#eeb043" d="M100 100H52a48 48 0 0 1 48-48z"/><path fill="#0d4a42" d="M100 100H62a38 38 0 0 1 38-38z"/><path fill="#f1eadb" d="M100 100c-20-2-28-10-30-30 20 2 28 10 30 30z"/>
+<circle cx="86" cy="14" r="6.5" fill="#d8452b"/><circle cx="14" cy="86" r="6.500" fill="#d8452b"/></symbol></svg>
+<script>
+const F=document.getElementById('f'),box=F.parentNode;let T=[],n=0,mode=0;
+const pat=[(c,r)=>(r%2?(c%2?0:1):(c%2?3:2)),(c,r)=>(c+r)%2,(c,r)=>(r%2?(c%2?2:3):(c%2?1:0)),(c,r)=>(c+r)%4];
+const put=(t,a)=>{t.a=a;t.style.transform=`rotate(${a*90}deg)`};
+function build(){const w=box.clientWidth,h=box.clientHeight;n=Math.max(4,Math.round(w/128));const s=Math.ceil(w/n),rows=Math.ceil(h/s);F.style.setProperty('--n',n);F.style.setProperty('--s',s+'px');F.innerHTML='<svg viewBox="0 0 100 100"><use href="#g"/></svg>'.repeat(n*rows);T=[...F.children];T.forEach((t,i)=>put(t,pat[mode](i%n,i/n|0)));
+T.forEach(t=>t.onpointerenter=()=>put(t,t.a+1))}
+build();let q;addEventListener('resize',()=>{clearTimeout(q);q=setTimeout(build,150)});
+document.querySelector('.hint').onclick=()=>{mode=(mode+1)%pat.length;T.forEach((t,i)=>{const c=i%n,r=i/n|0;setTimeout(()=>{const goal=pat[mode](c,r);put(t,t.a+4+((goal-t.a)%4+4)%4-4*(((goal-t.a)%4+4)%4>0))},(c+r)*45)})};
+</script></body></html>

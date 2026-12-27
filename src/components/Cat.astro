@@ -1,0 +1,28 @@
+---
+// Con mèo gồm hai lớp chồng nhau: đuôi (vẫy liên tục) và thân. Tách ra để đuôi vẫy mà không phải vẽ lại cả tranh.
+const box = '590 345 170 205';
+---
+
+<div class="cat" data-cat aria-hidden="true">
+  {/* Chuyển động đặt trên div: đặt thẳng lên svg thì CPU phải tính lại ở mỗi khung hình */}
+  <div class="tail"><svg viewBox={box}><path d="M690 520c50 4 66-34 50-66-6-12-22-6-18 6 8 24-4 34-36 34z" fill="#e8873c" /></svg></div>
+  <svg viewBox={box}>
+    <path d="M604 542c-10-74 14-118 50-118s62 44 52 118z" fill="#f09a4d" />
+    <path d="M632 542c-4-46 6-68 22-68s28 22 24 68z" fill="#fff3df" />
+    <path d="m602 402 4-54 34 26zM706 402l-4-54-34 26z" fill="#f09a4d" />
+    <path d="m610 384 2-22 16 14zM698 384l-2-22-16 14z" fill="#f7b9a0" />
+    <ellipse cx="654" cy="408" rx="55" ry="46" fill="#f09a4d" />
+    <path d="M654 363v20M640 365l3 15M668 365l-3 15M600 404l16 3M708 404l-16 3" stroke="#c9692a" stroke-width="5" stroke-linecap="round" />
+    {[634, 674].map((x) => (
+      <g>
+        <ellipse cx={x} cy="406" rx="12" ry="13" fill="#fff" />
+        <circle data-pupil cx={x} cy="406" r="7" fill="#17322b" />
+        <ellipse class="lid" cx={x} cy="406" rx="13" ry="14" fill="#f09a4d" />
+      </g>
+    ))}
+    <path d="M648 424h12l-6 6z" fill="#d6604a" />
+    <path d="M654 430c0 8-12 8-13 2M654 430c0 8 12 8 13 2" fill="none" stroke="#7a3d17" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="632" cy="540" rx="17" ry="9" fill="#fff3df" />
+    <ellipse cx="678" cy="540" rx="17" ry="9" fill="#fff3df" />
+  </svg>
+</div>

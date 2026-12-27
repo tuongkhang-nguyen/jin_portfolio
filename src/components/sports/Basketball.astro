@@ -1,0 +1,28 @@
+---
+import type { ui } from '../../data/ui';
+import Court from './Court.astro';
+import Kitty from './Kitty.astro';
+const { t } = Astro.props as { t: (typeof ui)['vi'] };
+---
+<Court name="basketball" title={t.basketball} how={t.basketballHow} label={t.basketballScore} best={t.best} words={{ won: t.basketballWon, swish: t.basketballSwish, missed: t.basketballMissed }}>
+  <Fragment slot="back">
+    <path d="M-2000 150Q0 90 2000 150V500H-2000z" fill="#ffc78c" /><circle cx="-20" cy="196" r="118" fill="#ffe39a" />
+    <g id="skyline"><path d="M-1300 300V210h70v-44h64v70h60v-96h30l8-34 8 34h30v110h74v-58h84v76h60V176h90v90h70v-40h64v-90h22l10-50 10 50h24v120h70v-62h86v74h74v-118h64v98h80v-50h70v-60h70v96h76v-44h84v70h70V150h70v90h100v160H-1300z" fill="#e88a6d" />
+    <path d="M-1300 330v-50h110v-34h90v44h110v-60h84v52h120v-30h96v40h130v-62h90v50h120v-36h110v44h130v-54h96v46h120v-34h100v46h120v-50h94v88H-1300z" fill="#c96461" /></g><use href="#skyline" x="1700" />
+    <path d="M-1300 262H1300" stroke="#8d3f57" stroke-width="4" /><g stroke="#8d3f57" stroke-width="2" opacity=".55"><path d="M-1300 292H1300M-1300 320H1300" /></g>{Array.from({ length: 13 }, (_, i) => <path d={`M${(i - 6) * 130} 252V356`} stroke="#8d3f57" stroke-width="6" stroke-linecap="round" />)}
+    <path d="M-2000 356Q0 340 2000 356V1200H-2000z" fill="#5a4596" /><path d="M-30 560C-40 440 40 378 150 378H420V560z" fill="#6f58b3" stroke="#fff8ea" stroke-width="5" /><path d="M-2000 436Q0 420 2000 436" fill="none" stroke="#fff8ea" stroke-width="5" opacity=".6" />
+    <text data-big x="-128" y="150" fill="#e06a5a">0</text>
+  </Fragment>
+  <Fragment slot="front">
+    <path d="M168 176Q206 178 212 230L216 398" fill="none" stroke="#33285c" stroke-width="13" stroke-linecap="round" />
+    <path d="M150 84Q157 80 164 84V196Q157 200 150 196z" fill="#fff8ea" stroke="#33285c" stroke-width="5" stroke-linejoin="round" /><path d="M150 128V164" stroke="#d63d2a" stroke-width="6" />
+    <path d="M84 172Q114 160 146 172" fill="none" stroke="#a82c1c" stroke-width="6" stroke-linecap="round" />
+    <ellipse data-shade rx="22" ry="5" fill="#1b1626" opacity=".35" />
+    <g data-friend><path data-tail fill="none" stroke="#e8873c" stroke-width="10" stroke-linecap="round" /><path d="M-24 2Q-32-40-12-50H12Q32-40 24 2Q0 8-24 2z" fill="#f09a50" /><path d="M-11-34Q0-28 11-34L9 2H-9z" fill="#ffd9b8" /><g transform="translate(0 -74) scale(.84)"><g data-head><Kitty /></g></g></g>
+    <path data-pull fill="none" stroke="#fff8ea" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" />
+    {Array.from({ length: 12 }, () => <circle data-dot r="5.500" fill="#fff8ea" opacity="0" />)}
+    <g data-ball><use href="#ball-basket" x="-23" y="-23" width="46" height="46" /></g>
+    <path data-net fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" /><g data-rim><path d="M84 172Q114 186 146 172" fill="none" stroke="#e8452e" stroke-width="7" stroke-linecap="round" /></g>
+    <g data-bits />
+  </Fragment>
+</Court>
