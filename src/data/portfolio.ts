@@ -44,11 +44,12 @@ export const portfolio: Portfolio = {
 
   /**
    * Tủ sách, mở bằng cách bấm chồng sách trong phòng.
-   * MẪU: sample: true thì chỉ hiện khi chạy pnpm dev. Thay sách của bạn vào rồi đổi thành false để đưa lên trang.
+   * VẪN LÀ SÁCH MẪU, đang được hiện trên trang online trong lúc chờ thay bằng sách thật.
+   * Muốn tạm ẩn thì đổi sample thành true, khi đó tủ sách chỉ hiện khi chạy pnpm dev.
    * Chỉ bắt buộc title và author. title có thể viết một chuỗi nếu hai ngôn ngữ dùng chung tên.
    */
   library: {
-    sample: true,
+    sample: false,
     // Ảnh từ Wikimedia Commons, thuộc phạm vi công cộng hoặc CC0. Nguồn từng ảnh ghi trong README.
     authors: [
       { name: 'Arthur Conan Doyle', photo: '/authors/doyle.webp' },

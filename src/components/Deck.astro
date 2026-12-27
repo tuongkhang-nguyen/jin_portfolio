@@ -61,6 +61,6 @@ const icons = {
   .key span::after { border-top-color: #ffd75e; }
   .key:is(:hover, :focus-visible) span { opacity: 1; }
   .deck:has(.key:is(:hover, :focus-visible)) .name { opacity: 0; }
-  /* Màn hình dọc không thấy góc bàn này, ở đó dùng nút trên menu */
-  @media (max-aspect-ratio: 1/1), (max-width: 40rem) { .deck { display: none; } }
+  /* Màn hình dọc và điện thoại xoay ngang không thấy góc bàn này, ở đó dùng nút trên menu */
+  @media (max-aspect-ratio: 1/1), (max-width: 40rem), (max-height: 30rem) { .deck { display: none; } }
 </style>
