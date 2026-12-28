@@ -19,6 +19,15 @@ const t = ui[lang];
 const cv = findCv(lang);
 const email = canShow(p.email) ? p.email : '';
 const links = p.links.filter((link) => canShow(link.url));
+/** Thẻ nào rộng cả hàng, thẻ nào đứng bên phải của một cặp. Thẻ không có bạn cùng hàng thì cũng rộng ra, khỏi để trống. */
+let left = -1;
+const places: string[] = p.projects.map((project, i) => (i === 0 || project.wide ? 'wide' : 'left'));
+places.forEach((place, i) => {
+  if (place === 'left' && left >= 0) { places[i] = 'right'; left = -1; return; }
+  if (left >= 0) places[left] = 'wide';
+  left = place === 'left' ? i : -1;
+});
+if (left >= 0) places[left] = 'wide';
 const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
 ---
 
@@ -136,8 +145,8 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
           <h2 class="on-desk text-5xl font-extrabold sm:text-6xl">{t.personalProjects}</h2>
           <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
             {p.projects.map((project, i) => {
-              const wide = i === 0 || (i === p.projects.length - 1 && i % 2 === 1);
-              return <Project project={project} lang={lang} wide={wide} tint={tints[i % tints.length]} class={wide ? 'lg:col-span-2' : i % 2 === 0 ? 'lg:mt-16' : ''} />;
+              const wide = places[i] === 'wide';
+              return <Project project={project} lang={lang} wide={wide} tint={tints[i % tints.length]} class={wide ? 'lg:col-span-2' : places[i] === 'right' ? 'lg:mt-16' : ''} />;
             })}
           </div>
         </section>

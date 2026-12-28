@@ -914,14 +914,31 @@ export const portfolio: Portfolio = {
     {
       name: { en: 'FlowTrack', vi: 'FlowTrack' },
       ongoing: true,
+      wide: true,
       description: {
-        en: 'A project and task tracker with a review step built in. Work moves from To do to In progress, In review and Done.',
-        vi: 'Ứng dụng quản lý dự án và công việc có sẵn bước duyệt. Việc đi từ Cần làm sang Đang làm, Chờ duyệt rồi Hoàn thành.',
+        en: 'A project and task tracker with a review step built in. Work moves from To do to In progress, In review and Done, on a list or a Kanban board.',
+        vi: 'Ứng dụng quản lý dự án và công việc có sẵn bước nghiệm thu. Việc đi từ Cần làm sang Đang làm, Chờ nghiệm thu rồi Hoàn thành, xem dạng danh sách hoặc bảng Kanban.',
       },
       points: [
         {
-          en: 'Project members and roles, blockers, work logs, comments and notifications.',
-          vi: 'Có thành viên và vai trò, việc bị chặn, nhật ký giờ làm, bình luận và thông báo.',
+          en: 'Only the chosen reviewer can accept the work or send it back with a comment. A blocked task has to be unblocked before it can be submitted.',
+          vi: 'Chỉ người được chỉ định nghiệm thu mới chấp nhận kết quả hoặc trả lại kèm góp ý. Việc đang bị chặn phải gỡ chặn rồi mới gửi nghiệm thu được.',
+        },
+        {
+          en: 'Personal and team timesheets, with charts and a calendar.',
+          vi: 'Bảng giờ làm của từng người và của cả nhóm, có biểu đồ và lịch.',
+        },
+        {
+          en: 'Comments with mentions and quotes, live notifications and deadline reminders.',
+          vi: 'Bình luận có nhắc tên và trích dẫn, thông báo tức thời và nhắc việc sắp đến hạn.',
+        },
+        {
+          en: 'If two people edit the same task, the later save is stopped instead of overwriting the first.',
+          vi: 'Hai người cùng sửa một công việc thì lần lưu sau được chặn lại, không ghi đè lên lần trước.',
+        },
+        {
+          en: 'About 200 automated tests for the server and more than 40 for the interface. Vietnamese and English, light and dark.',
+          vi: 'Khoảng 200 bài kiểm thử tự động cho máy chủ và hơn 40 cho giao diện. Có tiếng Việt và tiếng Anh, nền sáng và tối.',
         },
       ],
       learned: {
@@ -929,7 +946,16 @@ export const portfolio: Portfolio = {
         vi: 'Cùng một công việc trông khác nhau thế nào với lập trình viên, tester, trưởng nhóm và quản lý dự án.',
       },
       role: { en: 'Personal project: programming, testing and project management', vi: 'Dự án cá nhân: lập trình, kiểm thử và quản lý dự án' },
-      tech: ['React', 'Spring Boot', 'Spring Security', 'MyBatis', 'MySQL'],
+      tech: ['React', 'Java 21', 'Spring Boot', 'Spring Security', 'MyBatis', 'MySQL', 'Server-Sent Events'],
+      images: [
+        { src: '/projects/flowtrack/board.webp', alt: { en: 'Kanban board: four stages, with a blocked and overdue task marked', vi: 'Bảng Kanban bốn bước, có đánh dấu việc bị chặn và quá hạn' } },
+        { src: '/projects/flowtrack/overview.webp', alt: { en: 'Project overview: progress, hours and what needs attention', vi: 'Tổng quan dự án: tiến độ, giờ làm và việc cần chú ý' } },
+        { src: '/projects/flowtrack/review.webp', alt: { en: 'Review form: the result next to the acceptance criteria', vi: 'Phiếu nghiệm thu: kết quả đặt cạnh tiêu chí hoàn thành' } },
+        { src: '/projects/flowtrack/comments.webp', alt: { en: 'Discussion on a task, with a mention and a quoted reply', vi: 'Trao đổi trong công việc, có nhắc tên và trích dẫn' } },
+        { src: '/projects/flowtrack/timesheet-charts.webp', alt: { en: 'Team timesheet: hours by member and by day', vi: 'Giờ làm của nhóm theo từng người và từng ngày' } },
+        { src: '/projects/flowtrack/timesheet-calendar.webp', alt: { en: 'The same hours on a monthly calendar', vi: 'Cùng số giờ đó xem trên lịch tháng' } },
+        { src: '/projects/flowtrack/notifications.webp', alt: { en: 'Notifications, shown in dark mode', vi: 'Thông báo, chụp ở nền tối' } },
+      ],
       sketch: 'board',
       source: 'https://example.com/flowtrack-source',
     },

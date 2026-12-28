@@ -160,6 +160,8 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
   .book { position: relative; display: block; width: 100%; aspect-ratio: 100 / 146; border-radius: 2px 4px 4px 2px; box-shadow: 5px 3px 9px rgb(40 22 10 / 0.38); scroll-margin: 9rem 0 4rem; transition: transform 0.3s cubic-bezier(0.2, 1.2, 0.4, 1); }
   .book:hover, .book:focus-visible { transform: translateY(-8px); }
   .book[data-out] { visibility: hidden; }
+  /* Bìa còn ở xa khung nhìn thì chưa dàn chữ, nên mở cả tủ không bị khựng */
+  .book :global(.face) { content-visibility: auto; }
 
   /* Mới mở: chỉ vài cuốn nổi bật ở giữa phòng, bìa to, chưa có bộ lọc và tác giả */
   .whole { position: sticky; bottom: 1rem; z-index: 1; align-self: center; margin-block: clamp(1.4rem, 4svh, 2.4rem) auto; border-color: #ffd58a; background: #ffd58a; color: #1f1108; min-height: 3.4rem; padding-inline: 1.8rem; font-size: 1.1rem; }

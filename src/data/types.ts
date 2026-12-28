@@ -93,6 +93,8 @@ export interface Portfolio {
     images?: { src: string; alt: Text; /** Đặt ở ảnh đầu tiên của mỗi nhóm, tạo thành nút nhảy tới nhóm đó. */ group?: Text }[];
     /** Còn đang phát triển tiếp: hiện nhãn trên thanh tiêu đề. Xong thì xóa dòng này. */
     ongoing?: boolean;
+    /** Thẻ rộng cả hàng, cho ảnh chụp cả màn hình máy tính. Dự án đầu tiên và dự án lẻ cặp tự rộng cả hàng. */
+    wide?: boolean;
     sketch: 'web' | 'mobile' | 'api' | 'chat' | 'board' | 'classroom' | 'approval';
     demo?: string;
     source?: string;

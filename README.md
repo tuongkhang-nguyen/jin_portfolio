@@ -22,6 +22,7 @@ pnpm preview   # xem bản build
 - [ ] Dự án chia hai mục trong `portfolio.ts`: `projects` là dự án cá nhân, `companyProjects` là dự án công ty. Dự án công ty không ghi tên khách hàng hay mã nội bộ.
 - [ ] Ảnh dự án: bỏ vào `public/projects/` rồi thêm vào `images` của dự án, mỗi ảnh có `src` và `alt` hai ngôn ngữ. Ảnh tỉ lệ 16:9 là vừa khung nhất. Từ hai ảnh trở lên sẽ có nút chuyển ảnh, `alt` hiện làm chú thích. Thêm `group` vào ảnh đầu mỗi nhóm để có nút nhảy tới nhóm đó.
 - [ ] Dự án còn làm tiếp: để `ongoing: true` thì thanh tiêu đề có nhãn "Đang phát triển". Xong thì xóa dòng đó.
+- [ ] Ảnh dự án chụp cả màn hình máy tính: thêm `wide: true` để thẻ rộng cả hàng, chữ trong ảnh mới đọc được.
 - [ ] Link dự án: điền `demo` và `source` khi dự án đã công khai.
 - [ ] Căn phòng, mục `room` trong `portfolio.ts`:
   - `photo`: bỏ ảnh của bạn vào `public/` rồi điền `'/toi.jpg'`. Ảnh dọc tỉ lệ 4:5 là vừa khung nhất.
@@ -52,3 +53,5 @@ pnpm preview   # xem bản build
 1. Đẩy thư mục này lên một repo GitHub.
 2. Trên vercel.com, chọn Add New > Project và chọn repo. Vercel tự nhận ra Astro.
 3. Dùng tên miền riêng thì thêm biến môi trường `SITE_URL`, ví dụ `https://tenban.dev`.
+
+[vercel.json](vercel.json) cho trình duyệt nhớ ảnh trong `public/projects` và `public/authors` một ngày để lần sau mở nhanh. Thay ảnh mà muốn người xem cũ thấy ngay thì đặt tên file mới.

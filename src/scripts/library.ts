@@ -9,8 +9,9 @@ if (dialog) {
   const pages = spines.map((spine) => dialog.querySelector<HTMLElement>(`[data-book="${spine.dataset.spine}"]`)!);
   /** Chữ trên bìa là phần vẽ tốn nhất, nên mỗi lần chỉ vẽ vài cuốn. */
   const inGroups = (list: HTMLElement[]) => Array.from({ length: Math.ceil(list.length / 3) }, (_, i) => list.slice(i * 3, i * 3 + 3));
-  /** Chữ trên bìa có phông riêng, chỉ tải khi có người mở tủ. */
-  const loadFonts = () => Promise.all(['600 1em "Lora Variable"', '600 1em "Oswald Variable"', '800 1em "Playfair Display Variable"'].map((font) => document.fonts.load(font, 'Tủ sách').catch(() => [])));
+  /** Chữ trên bìa có phông riêng, chỉ tải khi có người mở tủ. Chữ mẫu chỉ gồm chữ có dấu: dấu cách và chữ thường
+   * có trong cả bộ chữ Nga, ký hiệu toán, dùng tới là trình duyệt tải luôn những bộ đó. */
+  const loadFonts = () => Promise.all(['600 1em "Lora Variable"', '600 1em "Oswald Variable"', '800 1em "Playfair Display Variable"'].map((font) => document.fonts.load(font, 'áủđơư').catch(() => [])));
   const { openIfLinked } = nook({
     name: 'library',
     dialog,
@@ -192,6 +193,11 @@ if (dialog) {
   const writers = [...dialog.querySelectorAll<HTMLElement>('[data-writer]')];
 
   let picking = 0;
+  /** Giấu sách, chữ trên bìa cũng chưa phải dàn trang cho tới lượt nó hiện. */
+  const veil = (spine: HTMLElement, on: boolean) => {
+    spine.style.visibility = on ? 'hidden' : '';
+    (spine.firstElementChild as HTMLElement).style.contentVisibility = on ? 'hidden' : '';
+  };
   /** Mới mở tủ thì bày gì: các cuốn nổi bật, hoặc cả tủ nếu không đánh dấu cuốn nào. */
   const start = dialog.querySelector('[data-whole]') ? 'best' : '';
   /** Đang xem gì trước khi gõ tìm, để xóa chữ đi thì quay về. */
@@ -222,13 +228,13 @@ if (dialog) {
     // Đang gõ thì không làm mờ kệ, kẻo mỗi chữ lại chớp một lần
     if (!query) shelves?.querySelector('[data-row]')?.animate({ opacity: [0, 1] }, { duration: time(320), easing: 'ease-out' });
     // Sách mới thêm hiện dần từng nhóm, để cả tủ không phải vẽ trong một khung hình
-    spines.forEach((spine) => { spine.style.visibility = ''; });
+    spines.forEach((spine) => veil(spine, false));
     const added = inGroups(shown().filter((spine) => !before.has(spine)));
-    added.flat().forEach((spine) => { spine.style.visibility = 'hidden'; });
+    added.flat().forEach((spine) => veil(spine, true));
     for (const group of added) {
       await frames();
       if (ticket !== picking) return;
-      group.forEach((spine) => { spine.style.visibility = ''; });
+      group.forEach((spine) => veil(spine, false));
     }
   };
   dialog.querySelector('[data-whole]')?.addEventListener('click', () => {
