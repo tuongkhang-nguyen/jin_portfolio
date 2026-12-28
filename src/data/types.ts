@@ -14,8 +14,8 @@ export interface Portfolio {
   availability: Text;
   /** Một câu nói bạn làm gì, hiện ngay dưới câu chào. */
   tagline: Text;
-  /** Giới thiệu ngắn ở căn phòng, mỗi phần tử là một đoạn. Hai đoạn ngắn là vừa chỗ. */
-  pitch: Text[];
+  /** Một câu ngắn dưới tagline. Dưới 100 ký tự để căn phòng còn thoáng. */
+  pitch: Text;
   /** Bốn dòng trên màn hình máy tính, là điều nhà tuyển dụng cần biết trước. `value` tối đa 17 ký tự. */
   facts: { label: Text; value: Text }[];
   email: string;

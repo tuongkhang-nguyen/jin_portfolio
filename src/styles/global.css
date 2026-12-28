@@ -152,18 +152,12 @@ html:not(.zoom) .bar { position: absolute; }
 .room-text a, .room-text button { pointer-events: auto; }
 .room-text, .room-hint, .room-tag { will-change: opacity, transform; }
 /* 184vw / số chữ: câu chào dài hay ngắn đều vừa một dòng */
-.room-text h1 { font-weight: 800; font-size: min(170vw / var(--letters), 9vw, 11svh); line-height: 1.02; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+.room-text h1 { font-weight: 800; font-size: min(170vw / var(--letters), 9vw, 13.2svh); line-height: 1.02; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
 /* Chữ gom vào giữa để hai bên thoáng, thấy bầu trời */
-.room-side { display: flex; justify-content: center; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); margin-top: 0.4rem; }
-/* Bạn làm gì: câu nổi bật nhất sau tên, các nhãn nằm cùng hàng */
-.room-lead { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 1.5rem; }
-.room-tagline { font: 700 clamp(1.15rem, min(1.8vw, 3svh), 1.8rem) / 1.2 var(--font-display); text-wrap: balance; }
-.room-pitch { max-width: 62em; font: 500 clamp(0.95rem, min(1.15vw, 1.95svh), 1.15rem) / 1.4 var(--font-sans); text-wrap: pretty; }
-/* Màn hình ngang ít chỗ: hai đoạn nối liền nhau */
-.room-pitch p { display: inline; }
-.room-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; font: 600 clamp(0.85rem, min(1vw, 1.7svh), 1rem) / 1.3 var(--font-sans); }
-.room-chips li { border-radius: 99px; background: var(--wall); box-shadow: inset 0 0 0 2px currentColor; padding: 0.2rem 0.75rem; }
-.room-chips .chip-now { background: #bdeecb; color: #14512f; }
+.room-side { display: flex; justify-content: center; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); margin-top: 0.1rem; }
+/* Bạn làm gì: câu nổi bật nhất sau tên */
+.room-tagline { font: 700 clamp(1.15rem, min(1.8vw, 3.1svh), 1.8rem) / 1.25 var(--font-display); text-wrap: balance; }
+.room-pitch { max-width: 36em; font: 500 clamp(1rem, min(1.25vw, 2.2svh), 1.25rem) / 1.4 var(--font-sans); text-wrap: balance; }
 .room-acts { display: flex; flex: none; gap: 0.75rem; }
 @media (max-width: 80rem) { .room-acts { gap: 0.5rem; } .room-acts .room-btn { padding-inline: 1rem; } }
 .room-btn { display: inline-flex; align-items: center; min-height: 3rem; border-radius: 1rem; padding: 0.7rem 1.35rem; font-weight: 600; white-space: nowrap; transition: transform 0.2s; }
@@ -219,7 +213,6 @@ html:not(.zoom) .room-hint { display: none; }
 @media (max-width: 71rem) { .room-hint { display: none; } }
 /* Màn hình ngang mà thấp: thu nhỏ tranh để chừa chỗ cho chữ */
 @media (max-height: 46rem) and (min-aspect-ratio: 1/1) { .room { --h: min(84svh, 100vw * 640 / var(--units)); } }
-@media (max-width: 71rem) and (max-height: 46rem) and (min-aspect-ratio: 1/1) { .room { --h: min(72svh, 100vw * 640 / var(--units)); } .chip-role { display: none; } }
 /* Màn hình dọc: chữ xếp giữa, thu hẹp phần tranh nhìn thấy để đồ vật to hơn */
 @media (max-aspect-ratio: 1/1), (max-width: 40rem) {
   .room { --units: 792; --center: 704; }
@@ -227,23 +220,16 @@ html:not(.zoom) .room-hint { display: none; }
   .room-text { top: clamp(7.3rem, 11svh, 9rem); }
   .room-text h1 { white-space: normal; font-size: min(14.5vw, 8rem); text-wrap: balance; }
   .room-side { flex-direction: column; align-items: center; gap: 1.1rem; margin-top: 0.7rem; text-align: center; }
-  .room-tagline { font-size: clamp(1.25rem, 3vw, 1.9rem); }
-  .room-lead { flex-direction: column; gap: 0.6rem; text-align: center; }
-  .room-pitch { font-size: clamp(0.98rem, 2.1vw, 1.3rem); }
-  .room-pitch p { display: block; }
-  .room-pitch p + p { margin-top: 0.35rem; }
-  .room-chips { justify-content: center; }
-  .chip-now { display: none; }
+  .room-tagline { font-size: clamp(1.3rem, 3.2vw, 2rem); }
+  .room-pitch { margin-top: 0.4rem; font-size: clamp(1.02rem, 2.3vw, 1.4rem); }
   .room-acts { flex-wrap: wrap; justify-content: center; }
   .sign { margin: 2.1rem auto 0; }
   .sign span { max-width: none; }
 }
 @media (max-width: 30rem) { .room-tag { font-size: 1.05rem; padding-inline: 0.75rem; } .room-acts { gap: 0.5rem; } .room-acts .room-btn { min-height: 2.75rem; padding: 0.55rem 0.85rem; font-size: 0.95rem; } }
-/* Điện thoại, hoặc màn hình dọc mà thấp: bỏ biển treo để nhường chỗ, câu giới thiệu và màn hình máy tính đã nói điều đó */
-@media (max-aspect-ratio: 1/1) and (max-height: 46rem), (min-aspect-ratio: 7/10) and (max-aspect-ratio: 1/1), (max-width: 40rem) { .chip-now { display: block; } .sign { display: block; position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); animation: none; } }
-@media (max-width: 40rem) and (max-height: 46rem) { .room-view { min-height: calc(var(--h) + 31rem); } .room-text { top: 6.6rem; } .room-text h1 { font-size: 13vw; } .room-pitch { font-size: 0.98rem; } .room-side { gap: 0.8rem; margin-top: 0.3rem; } }
-/* Điện thoại: câu giới thiệu đã mở đầu bằng vai trò nên bỏ nhãn đó cho gọn một hàng */
-@media (max-width: 40rem) { .chip-role { display: none; } }
+/* Màn hình dọc mà thấp: bỏ biển treo để nhường chỗ, câu giới thiệu và màn hình máy tính đã nói điều đó */
+@media (max-aspect-ratio: 1/1) and (max-height: 46rem), (min-aspect-ratio: 7/10) and (max-aspect-ratio: 1/1) { .sign { display: block; position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); animation: none; } }
+@media (max-width: 40rem) and (max-height: 46rem) { .room-view { min-height: calc(var(--h) + 26.500rem); } .room-text { top: 6.6rem; } .room-text h1 { font-size: 13vw; } .room-side { gap: 0.8rem; margin-top: 0.3rem; } }
 /* Menu luôn nằm gọn một dòng trên điện thoại, kể cả tiếng Anh */
 @media (max-width: 30rem) { .bar a, .bar button { padding-inline: 0.4rem; } }
 @media (max-width: 24rem) { .bar { font-size: clamp(0.8rem, 4.2vw, 1rem); } .bar a, .bar button { padding-inline: 0.3rem; } }

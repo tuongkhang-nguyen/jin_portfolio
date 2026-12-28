@@ -13,20 +13,14 @@ export const portfolio: Portfolio = {
     en: 'Software developer with 2+ years in enterprise Java, building full-stack products with Spring Boot and React. Learns new technology by shipping with it. Open to new roles.',
     vi: 'Lập trình viên hơn 2 năm kinh nghiệm phần mềm doanh nghiệp với Java, tự xây sản phẩm full-stack bằng Spring Boot và React. Học công nghệ mới bằng cách làm ra sản phẩm. Sẵn sàng cho công việc mới.',
   },
-  location: { en: 'Ho Chi Minh City', vi: 'Ho Chi Minh City' },
+  location: { en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' },
   timeZone: 'Asia/Ho_Chi_Minh',
   availability: { en: 'Open to Opportunities', vi: 'Open to Opportunities' },
   tagline: { en: 'Software Developer building practical digital products.', vi: 'Software Developer building practical digital products.' },
-  pitch: [
-    {
-      en: 'I’m a Software Developer with over 2 years of experience building and maintaining enterprise systems. I also keep learning and build my own products with Java Spring Boot and React.',
-      vi: 'Tôi là một Software Developer với hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp, đồng thời chủ động học hỏi và xây dựng các sản phẩm cá nhân với Java Spring Boot và React.',
-    },
-    {
-      en: 'I love turning ideas into real products that can scale and bring value to the people who use them.',
-      vi: 'Tôi yêu thích việc biến ý tưởng thành những sản phẩm thực tế, có khả năng mở rộng và mang lại giá trị cho người dùng.',
-    },
-  ],
+  pitch: {
+    en: 'Over 2 years of experience developing and maintaining enterprise systems for Japanese clients, while continuously self-learning new technologies and leveraging AI tools to build personal projects with Java Spring Boot and React.',
+    vi: 'Hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp cho khách hàng Nhật Bản; chủ động tự học công nghệ mới và ứng dụng các công cụ AI hỗ trợ phát triển sản phẩm cá nhân với Java Spring Boot và React.',
+  },
   facts: [
     { label: { en: 'Backend', vi: 'Backend' }, value: { en: 'Java, Spring Boot', vi: 'Java, Spring Boot' } },
     { label: { en: 'Full-stack', vi: 'Full-stack' }, value: { en: 'React, PostgreSQL', vi: 'React, PostgreSQL' } },
