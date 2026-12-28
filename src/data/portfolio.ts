@@ -18,8 +18,8 @@ export const portfolio: Portfolio = {
   availability: { en: 'Open to Opportunities', vi: 'Open to Opportunities' },
   tagline: { en: 'Software Developer building practical digital products.', vi: 'Software Developer building practical digital products.' },
   pitch: {
-    en: 'Over 2 years of experience developing and maintaining enterprise systems for Japanese clients, while continuously self-learning new technologies and leveraging AI tools to build personal projects with Java Spring Boot and React.',
-    vi: 'Hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp cho khách hàng Nhật Bản; chủ động tự học công nghệ mới và ứng dụng các công cụ AI hỗ trợ phát triển sản phẩm cá nhân với Java Spring Boot và React.',
+    en: 'Over 2 years of experience developing and maintaining enterprise systems for Japanese clients, while continuously self-learning new technologies and leveraging AI tools.',
+    vi: 'Hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp cho khách hàng Nhật Bản; chủ động tự học công nghệ mới và ứng dụng các công cụ AI.',
   },
   facts: [
     { label: { en: 'Backend', vi: 'Backend' }, value: { en: 'Java, Spring Boot', vi: 'Java, Spring Boot' } },
