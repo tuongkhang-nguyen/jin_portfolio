@@ -1,10 +1,10 @@
 ---
-/** Ảnh và tên một tác giả trên kệ. Chưa có ảnh thì hiện chữ cái đầu của tên. */
-const { name, photo } = Astro.props as { name: string; photo?: string };
+/** Ảnh và tên một tác giả trên kệ. Tác giả đã mất thì ảnh đen trắng. Chưa có ảnh thì hiện chữ cái đầu của tên. */
+const { name, photo, late } = Astro.props as { name: string; photo?: string; late?: boolean };
 const initials = name.split(/[\s-]+/).map((word) => word[0]).join('').slice(0, 3);
 ---
 
 {photo
-  ? <img src={photo} alt="" width="360" height="450" loading="lazy" decoding="async" />
-  : <span class="initials" aria-hidden="true">{initials}</span>}
+  ? <img src={photo} data-late={late || undefined} alt="" width="360" height="450" loading="lazy" decoding="async" />
+  : <span class="initials" data-late={late || undefined} aria-hidden="true">{initials}</span>}
 <span class="who">{name}</span>

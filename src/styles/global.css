@@ -299,6 +299,8 @@ html:not(.zoom) .room-hint { display: none; }
   border-radius: 12px 12px 0 0;
 }
 .win-bar > :first-child { font-size: 1.3rem; }
+.win-badge { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; background: #1b1626; padding: 0.2rem 0.7rem; color: #fff8ea; font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+.win-badge::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #c8f169; }
 .win-bar button { margin-left: auto; flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 2px solid #1b1626; border-radius: 9px; background: #fff; }
 .win-bar button:hover { background: #1b1626; color: #fff; }
 .win[data-closed] .win-bar { border-bottom: 0; border-radius: 12px; }

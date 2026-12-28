@@ -30,8 +30,8 @@ export interface Portfolio {
   /** Tủ sách. sample: true thì chỉ hiện khi chạy pnpm dev. */
   library: {
     sample?: boolean;
-    /** Tác giả yêu thích ở kệ dưới. photo là ảnh trong thư mục public, vuông hoặc dọc. Bỏ trống thì hiện chữ cái đầu của tên. */
-    authors: { name: string; photo?: string }[];
+    /** Tác giả yêu thích ở kệ dưới. photo là ảnh trong thư mục public, vuông hoặc dọc. Bỏ trống thì hiện chữ cái đầu của tên. late: true là đã mất, ảnh hiện đen trắng. */
+    authors: { name: string; photo?: string; late?: boolean }[];
     shelves: {
       name: Text;
       books: {
@@ -40,7 +40,7 @@ export interface Portfolio {
         year?: number;
         /** Cuốn thích nhất: đứng đầu thể loại của nó. */
         favourite?: boolean;
-        /** Một câu về cuốn sách, hoặc vì sao bạn thích. */
+        /** Giới thiệu ngắn nội dung sách, 2-3 câu, không lộ kết. Hiện ở trang bên trong khi mở sách. */
         note?: Text;
       }[];
     }[];
@@ -91,6 +91,8 @@ export interface Portfolio {
     tech: string[];
     /** Ảnh trong thư mục public, tỉ lệ 16:9. Bỏ trống thì dùng hình vẽ sẵn. */
     images?: { src: string; alt: Text; /** Đặt ở ảnh đầu tiên của mỗi nhóm, tạo thành nút nhảy tới nhóm đó. */ group?: Text }[];
+    /** Còn đang phát triển tiếp: hiện nhãn trên thanh tiêu đề. Xong thì xóa dòng này. */
+    ongoing?: boolean;
     sketch: 'web' | 'mobile' | 'api' | 'chat' | 'board' | 'classroom' | 'approval';
     demo?: string;
     source?: string;

@@ -18,7 +18,7 @@ const demo = canShow(project.demo) ? project.demo : '';
 const source = canShow(project.source) ? project.source : '';
 ---
 
-<Window title={name} tint={tint} collapse={t.collapse} level="h3" class={className}>
+<Window title={name} tint={tint} collapse={t.collapse} level="h3" badge={project.ongoing ? t.ongoing : undefined} class={className}>
   <div data-shots={shots.length > 1 ? '' : undefined} class:list={[beside && 'lg:grid lg:grid-cols-[1.45fr_1fr]', above && 'shots-wide']}>
     <div class:list={['aspect-video overflow-hidden border-b-2 border-edge', beside ? 'lg:aspect-auto lg:min-h-[25rem] lg:rounded-bl-[11px] lg:border-b-0 lg:border-r-2' : '']}>
       {shots.length ? (

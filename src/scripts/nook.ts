@@ -284,7 +284,23 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
     }),
   );
   dialog.querySelector('[data-leave]')?.addEventListener('click', leave);
-  dialog.addEventListener('cancel', (event) => { event.preventDefault(); if (!dialog.style.opacity && !escape?.()) leave(); });
+  const back = () => { if (!dialog.style.opacity && !escape?.()) leave(); };
+  // Trình duyệt chỉ cho chặn 'cancel' một lần giữa hai thao tác, lần sau nó đóng luôn cả góc. Nên phím Esc được bắt từ lúc nhấn.
+  addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.isComposing || !dialog.matches(':modal')) return;
+    event.preventDefault();
+    if (!event.repeat) back();
+  });
+  // Các cách đóng khác, như nút Back của Android
+  dialog.addEventListener('cancel', (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      back();
+    } else {
+      closed?.();
+      leave();
+    }
+  });
   addEventListener('popstate', () => (location.hash === hash ? show(true) : hide()));
   return { leave, openIfLinked: () => { if (location.hash === hash) show(false); } };
 };

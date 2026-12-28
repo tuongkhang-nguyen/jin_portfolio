@@ -16,7 +16,12 @@ if (dialog) {
     dialog,
     ready: loadFonts,
     parts: inGroups(spines.filter((spine) => !spine.closest('li')!.hidden)),
-    escape: () => { if (reading < 0) return false; putBack(); return true; },
+    escape: () => {
+      if (reading >= 0) putBack();
+      else if (search?.value) clearSearch();
+      else return false;
+      return true;
+    },
     closed: () => tidyUp(),
   });
 
@@ -62,8 +67,9 @@ if (dialog) {
     if (shelves) shelves.inert = false;
     reading = -1;
     busy = false;
+    if (search) search.value = '';
     // Lần mở sau lại bắt đầu từ vài cuốn nổi bật
-    if (dialog!.querySelector('[data-whole]')) pick('best');
+    pick(start);
   }
 
   const take = async (index: number) => {
@@ -89,7 +95,7 @@ if (dialog) {
     shelves.inert = true;
     const shut = flip(tome, true, 1);
     shut.forEach((item) => { item.pause(); item.currentTime = 0; });
-    const moves = first ? [carry(tome, spine, true), reader.animate({ backgroundColor: ['rgb(12 6 3 / 0)', 'rgb(12 6 3 / 0.74)'] }, { duration: time(400) })] : [];
+    const moves = first ? [carry(tome, spine, true), reader.animate({ backgroundColor: ['rgb(45 28 17 / 0)', 'rgb(45 28 17 / 0.72)'] }, { duration: time(400) })] : [];
     spine.toggleAttribute('data-out', true);
     await settled(moves);
     if (mine !== visit) return;
@@ -114,7 +120,7 @@ if (dialog) {
     const closing = flip(tome, false, 320);
     await settled(closing);
     if (mine !== visit) return;
-    const moves = [carry(tome, spine, false), reader.animate({ backgroundColor: ['rgb(12 6 3 / 0.74)', 'rgb(12 6 3 / 0)'] }, { duration: time(400), fill: 'both' })];
+    const moves = [carry(tome, spine, false), reader.animate({ backgroundColor: ['rgb(45 28 17 / 0.72)', 'rgb(45 28 17 / 0)'] }, { duration: time(400), fill: 'both' })];
     await settled(moves);
     if (mine !== visit) return;
     spine.removeAttribute('data-out');
@@ -156,30 +162,65 @@ if (dialog) {
     }
   });
 
+  /* ---------- Tìm theo tên sách (cả hai ngôn ngữ) hoặc tác giả ---------- */
+  const search = dialog.querySelector<HTMLInputElement>('[data-search]');
+  const clear = dialog.querySelector<HTMLElement>('[data-clear]');
+  const none = dialog.querySelector<HTMLElement>('[data-none]');
+  const words = (text: string) => text.normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  /** Bỏ dấu tiếng Việt: "Bố già" thành "bo gia". */
+  const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  const items = [...dialog.querySelectorAll<HTMLElement>('[data-find]')].map((item) => {
+    // Tên Việt và tên Anh tách riêng, để không ghép nhầm chữ của hai tên với nhau
+    const names = item.dataset.find!.split('|').map((name) => ({ exact: words(name), loose: words(plain(name)) }));
+    return { item, names };
+  });
+  /** Mỗi từ gõ vào phải là phần đầu của một từ trong tên. Gõ có dấu thì ưu tiên đúng dấu, không có cuốn nào mới bỏ dấu. */
+  const matches = (query: string) => {
+    const starts = (typed: string[], text: string[]) => typed.every((part) => text.some((word) => word.startsWith(part)));
+    const exact = words(query);
+    const loose = words(plain(query));
+    if (!exact.length) return new Set<HTMLElement>();
+    const joined = loose.join('');
+    let hits = items.filter(({ names }) => names.some((name) => starts(exact, name.exact)));
+    if (!hits.length || exact.join() === loose.join()) hits = items.filter(({ names }) => names.some((name) => starts(loose, name.loose) || (joined.length > 4 && name.loose.join('').includes(joined))));
+    return new Set(hits.map((book) => book.item));
+  };
+
   /* ---------- Lọc theo thể loại hoặc tác giả ---------- */
   const found = dialog.querySelector<HTMLElement>('[data-found]');
   const genres = [...dialog.querySelectorAll<HTMLElement>('[data-genre]')];
   const writers = [...dialog.querySelectorAll<HTMLElement>('[data-writer]')];
 
   let picking = 0;
+  /** Mới mở tủ thì bày gì: các cuốn nổi bật, hoặc cả tủ nếu không đánh dấu cuốn nào. */
+  const start = dialog.querySelector('[data-whole]') ? 'best' : '';
+  /** Đang xem gì trước khi gõ tìm, để xóa chữ đi thì quay về. */
+  let origin: [string, string] = [start, ''];
   /** genre là số thứ tự thể loại, 'best' là các cuốn nổi bật, để trống là cả tủ. */
-  const pick = async (genre: string, writer = '') => {
+  const pick = async (genre: string, writer = '', query = '') => {
     if (busy) return;
     const ticket = ++picking;
     const best = genre === 'best';
+    const hits = query ? matches(query) : undefined;
+    if (!query) {
+      origin = [genre, writer];
+      if (search) search.value = '';
+    }
+    if (clear) clear.hidden = !query;
     const before = new Set(shown());
     shelves?.toggleAttribute('data-few', best);
     dialog.querySelectorAll<HTMLElement>('[data-author]').forEach((item) => {
-      item.hidden = best ? item.dataset.favourite === undefined : (!!genre && item.dataset.shelf !== genre) || (!!writer && item.dataset.author !== writer);
+      item.hidden = hits ? !hits.has(item) : best ? item.dataset.favourite === undefined : (!!genre && item.dataset.shelf !== genre) || (!!writer && item.dataset.author !== writer);
     });
-    genres.forEach((button) => button.setAttribute('aria-pressed', String(!writer && button.dataset.genre === genre)));
+    genres.forEach((button) => button.setAttribute('aria-pressed', String(!query && !writer && button.dataset.genre === genre)));
     writers.forEach((button) => button.setAttribute('aria-pressed', String(!!writer && button.dataset.writer === writer)));
-    // Đang lọc thì ít sách hơn, đủ chỗ cho bìa to hơn
-    shelves?.querySelector('[data-row]')?.classList.toggle('faced', !best && (!!genre || !!writer));
     const count = shown().length;
-    if (found) found.textContent = writer ? `${writer}: ${count} ${count === 1 ? found.dataset.one : found.dataset.more}` : (best ? found.dataset.best! : found.dataset.hint!);
+    if (none) none.hidden = count > 0;
+    shelves?.querySelector<HTMLElement>('[data-row]')?.toggleAttribute('hidden', !count);
+    if (found) found.textContent = query ? `“${query}”: ${count} ${count === 1 ? found.dataset.one : found.dataset.more}` : writer ? `${writer}: ${count} ${count === 1 ? found.dataset.one : found.dataset.more}` : (best ? found.dataset.best! : found.dataset.hint!);
     dialog.scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' });
-    shelves?.querySelector('[data-row]')?.animate({ opacity: [0, 1] }, { duration: time(320), easing: 'ease-out' });
+    // Đang gõ thì không làm mờ kệ, kẻo mỗi chữ lại chớp một lần
+    if (!query) shelves?.querySelector('[data-row]')?.animate({ opacity: [0, 1] }, { duration: time(320), easing: 'ease-out' });
     // Sách mới thêm hiện dần từng nhóm, để cả tủ không phải vẽ trong một khung hình
     spines.forEach((spine) => { spine.style.visibility = ''; });
     const added = inGroups(shown().filter((spine) => !before.has(spine)));
@@ -199,6 +240,22 @@ if (dialog) {
     pick(button.dataset.genre!);
     button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }));
+  const clearSearch = () => {
+    pick(...origin);
+    search?.focus({ preventScroll: true });
+  };
+  search?.addEventListener('input', () => {
+    const query = search.value.trim();
+    if (query) pick('', '', query);
+    else pick(...origin);
+  });
+  // Enter: chuyển tới cuốn đầu tiên, trên điện thoại thì bàn phím cũng cất đi
+  search?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    shown()[0]?.focus({ preventScroll: true });
+  });
+  clear?.addEventListener('click', clearSearch);
   // Bấm lại tác giả đang chọn thì hiện lại tất cả
   writers.forEach((button) => button.addEventListener('click', () => pick('', button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.writer)));
 

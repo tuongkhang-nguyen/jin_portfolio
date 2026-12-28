@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+<radialGradient id="l" cx=".5" cy=".36" r=".72"><stop offset="0" stop-color="#e9dcc6"/><stop offset=".45" stop-color="#b39e84"/><stop offset="1" stop-color="#4b3d32"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f28"/><stop offset=".5" stop-color="#241c18"/><stop offset="1" stop-color="#15100d"/></linearGradient>
+<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.100"/></filter>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<path fill="url(#l)" d="M0 0h100v100H0z"/>
+<path id="p" d="M50 19c-11 0-18 8-18 20 0 9 4 17 10 21 0 5-1 8-5 10-12 4-23 8-27 32h80c-4-24-15-28-27-32-4-2-5-5-5-10 6-4 10-12 10-21 0-12-7-20-18-20z" fill="#f3e6cf" opacity=".45" filter="url(#g)"/>
+<path d="M50 20c-10.500 0-17 7.500-17 19 0 9 4 16.500 10 20.500 0 5.500-1 8.500-5.500 10.500-12 4.500-22 8-26 32h77c-4-24-14-27.500-26-32-4.500-2-5.500-5-5.500-10.500 6-4 10-11.500 10-20.500 0-11.500-6.500-19-17-19z" fill="url(#b)" filter="url(#s)"/>
+</svg>

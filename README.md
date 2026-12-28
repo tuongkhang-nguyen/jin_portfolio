@@ -21,14 +21,16 @@ pnpm preview   # xem bản build
 - [ ] `public/cv-vi.pdf` và `public/cv-en.pdf`: nút "Tải CV" tự hiện khi có file.
 - [ ] Dự án chia hai mục trong `portfolio.ts`: `projects` là dự án cá nhân, `companyProjects` là dự án công ty. Dự án công ty không ghi tên khách hàng hay mã nội bộ.
 - [ ] Ảnh dự án: bỏ vào `public/projects/` rồi thêm vào `images` của dự án, mỗi ảnh có `src` và `alt` hai ngôn ngữ. Ảnh tỉ lệ 16:9 là vừa khung nhất. Từ hai ảnh trở lên sẽ có nút chuyển ảnh, `alt` hiện làm chú thích. Thêm `group` vào ảnh đầu mỗi nhóm để có nút nhảy tới nhóm đó.
+- [ ] Dự án còn làm tiếp: để `ongoing: true` thì thanh tiêu đề có nhãn "Đang phát triển". Xong thì xóa dòng đó.
 - [ ] Link dự án: điền `demo` và `source` khi dự án đã công khai.
 - [ ] Căn phòng, mục `room` trong `portfolio.ts`:
   - `photo`: bỏ ảnh của bạn vào `public/` rồi điền `'/toi.jpg'`. Ảnh dọc tỉ lệ 4:5 là vừa khung nhất.
   - `idols`: hai khung trên kệ sách. Mặc định vẽ áo đấu theo tên, số và màu, thêm `image: '/ten-anh.jpg'` nếu muốn thay bằng ảnh.
   - `books`: hai thể loại trên hai gáy sách dày trong tủ, viết cả hai ngôn ngữ.
-- [ ] Tủ sách, mục `library`: đang là sách mẫu nhưng đã được hiện trên trang online (`sample: false`). Mỗi cuốn chỉ cần `title` và `author`, còn `year`, `note` không bắt buộc. Thêm bao nhiêu cuốn hay thể loại cũng được: mỗi thể loại một màu bìa, sách tự xuống hàng. Thêm `favourite: true` cho vài cuốn bạn thích nhất: mới mở tủ chỉ bày những cuốn này (khoảng 6 cuốn là vừa một hàng), bấm "Xem cả tủ sách" mới hiện đủ. Thay sách của bạn vào là xong; muốn tạm ẩn tủ sách thì đổi `sample` thành `true`.
-  - `authors`: ảnh tác giả ở kệ dưới, cũng đang là mẫu. Tên phải viết giống `author` của sách thì bấm vào ảnh mới lọc được. Bỏ ảnh dọc 4:5 vào `public/authors/` rồi điền `photo`. Trang công khai nên hãy dùng ảnh được phép dùng lại, ví dụ trên Wikimedia Commons; ảnh ghi CC BY thì phải ghi tên người chụp trên trang.
-  - Nguồn ảnh hiện tại (Wikimedia Commons, đã cắt và chuyển đen trắng): Conan Doyle của Walter Benington, Christie của Joop van Bilsen / Anefo (CC0), Puzo của Bernard Gotfryd, Murakami của Ministerio de Cultura y Patrimonio Ecuador, Harper Lee của Truman Capote, Saint-Exupéry và Fitzgerald không rõ người chụp.
+- [x] Tủ sách, mục `library`: sách thật, lấy từ Instagram triple_tea2 và hai video TikTok của sugar_tea02. Mỗi cuốn chỉ cần `title` và `author`, còn `year`, `note` không bắt buộc. `note` là phần giới thiệu ngắn 2-3 câu, hiện khi mở sách. Thêm bao nhiêu cuốn hay thể loại cũng được: mỗi thể loại một màu bìa, sách tự xuống hàng. Thêm `favourite: true` cho vài cuốn bạn thích nhất: mới mở tủ chỉ bày những cuốn này (tới 7 cuốn thì một hàng, nhiều hơn thì tự chia hai hàng), bấm "Xem cả tủ sách" mới hiện đủ. Muốn tạm ẩn tủ sách thì đổi `sample` thành `true`.
+  - `authors`: tác giả ở kệ dưới, chưa có ảnh thì hiện chữ cái đầu của tên. Tác giả đã mất thì thêm `late: true`, ảnh tự thành đen trắng. Tên phải viết giống `author` của sách thì bấm vào ảnh mới lọc được. Bỏ ảnh dọc 4:5 vào `public/authors/` rồi điền `photo`. Trang công khai nên hãy dùng ảnh được phép dùng lại, ví dụ trên Wikimedia Commons; ảnh ghi CC BY thì phải ghi tên người chụp trên trang.
+  - Ảnh dùng lại tự do (Wikimedia Commons, đã cắt): Christie của Joop van Bilsen / Anefo (CC0), Murakami của Ministerio de Cultura y Patrimonio Ecuador. Tác giả không lộ mặt thì dùng `/authors/an-mat.svg`, hình bóng người tự vẽ.
+  - Ảnh còn bản quyền, chỉ dùng cho trang cá nhân, gỡ nếu chủ ảnh yêu cầu: Higashino (The Hollywood Reporter, qua Wikipedia tiếng Anh), Minato Kanae (© Ayako Shumobayashi, trang Hachette), Tử Kim Trần (Bắc Kinh Nhật báo), Chan Ho-Kei (陳嘉元, HK01), Hae Min (© Myeonghak Jang, trang Penguin Random House).
 - [ ] `email`, `links`, `demo`, `source`: đang là mẫu (chứa `example.com`). Mẫu chỉ hiện khi chạy `pnpm dev`, kèm nhãn "mẫu", còn bản build tự ẩn. Thay bằng thông tin thật là hiện.
 
 ## Sửa giao diện

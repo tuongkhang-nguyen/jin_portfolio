@@ -20,19 +20,21 @@ const shelves = p.library.shelves.map((shelf, genre) => {
   return {
     name: shelf.name[lang],
     cover,
-    books: sorted.map((book, place) => ({ ...book, id: count++, genre, place, title: typeof book.title === 'string' ? book.title : book.title[lang], paint: `--cover:${cover};--ink:${ink}`, shelf: shelf.name[lang] })),
+    books: sorted.map((book, place) => ({ ...book, id: count++, genre, place, title: typeof book.title === 'string' ? book.title : book.title[lang], find: (typeof book.title === 'string' ? [book.title] : [book.title.vi, book.title.en]).map((title) => `${title} ${book.author}`).join('|'), paint: `--cover:${cover};--ink:${ink}`, shelf: shelf.name[lang] })),
   };
 });
 const books = shelves.flatMap((shelf) => shelf.books);
 /** Mới mở chỉ bày các cuốn favourite cho thoáng. Không đánh dấu cuốn nào thì bày cả tủ. */
 const best = books.filter((book) => book.favourite);
 const few = best.length > 0 && best.length < books.length;
+/** Tới 7 cuốn thì một hàng, nhiều hơn thì chia hai hàng cân nhau. */
+const rows = best.length > 7 ? 2 : 1;
 // Tác giả có sách trên kệ thì bấm được để lọc
 const authors = p.library.authors.map((author) => ({ ...author, works: books.some((book) => book.author === author.name) }));
 ---
 
 <dialog id="library" class="library" data-library-room aria-labelledby="library-title">
-  <div class="room-in" data-case data-few={few || undefined}>
+  <div class="room-in" data-case data-few={few || undefined} style={`--rows:${rows};--cols:${Math.ceil(best.length / rows)}`}>
     <header>
       <div>
         <h2 id="library-title">{t.library}{p.library.sample && <span class="sample">mẫu</span>}</h2>
@@ -47,12 +49,18 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         <span>{t.closeLibrary}</span>
       </button>
+      {/* Đứng sau nút Đóng trong mã, để mới mở tủ thì điện thoại không tự bật bàn phím. Vị trí trên màn hình do order quyết định */}
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></svg>
+        <input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={t.searchBooks} aria-label={t.searchBooks} data-search />
+        <button type="button" aria-label={t.clearSearch} data-clear hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      </div>
     </header>
 
     {/* Một kệ liền mạch: màu bìa cho biết thể loại, nhãn đồng trên kệ đánh dấu nơi thể loại bắt đầu */}
     <ul class="case" data-row>
       {books.map((book) => (
-        <li data-shelf={book.genre} data-author={book.author} data-favourite={book.favourite || undefined} hidden={few && !book.favourite}>
+        <li data-shelf={book.genre} data-author={book.author} data-find={book.find} data-favourite={book.favourite || undefined} hidden={few && !book.favourite}>
           <button type="button" class="book" style={book.paint} data-spine={book.id} aria-haspopup="true" aria-label={`${book.title}, ${book.author}`}>
             <BookCover title={book.title} author={book.author} />
           </button>
@@ -60,6 +68,8 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
         </li>
       ))}
     </ul>
+
+    <p class="none" data-none hidden>{t.noBooks}</p>
 
     {few && <button type="button" class="knob whole" data-whole>{t.openAllBooks} <span>({books.length} {t.moreBooks})</span></button>}
 
@@ -111,59 +121,68 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
 
 <style>
   /* 100vw tính cả thanh cuộn của trang, nên khi thanh cuộn ẩn đi thì sách không bị nhích sang */
-  .library { position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100%; max-width: none; max-height: none; overflow: hidden auto; overscroll-behavior: contain; background: radial-gradient(90vw 60vh at 50% -10%, #5b3416, transparent) #150d09; color: #f0d9ae; scrollbar-color: #6b4426 #150d09; }
+  .library { position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100%; max-width: none; max-height: none; overflow: hidden auto; overscroll-behavior: contain; background: radial-gradient(90vw 70vh at 50% -10%, #8a5c38, transparent) #4a3122; color: #fbe9c6; scrollbar-color: #a8784f #4a3122; }
   .library::backdrop { background: none; }
   .library :focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
   .library [hidden] { display: none; }
 
   /* ---------- Phòng đọc ban đêm ---------- */
-  .room-in { --edge: clamp(0.75rem, 3vw, 3rem); --board: 1.6rem; --w: clamp(7.6rem, min(8.7vw, 17svh), 11rem); display: flex; flex-direction: column; min-height: 100%; max-width: 116rem; margin-inline: auto; padding-inline: var(--edge); }
-  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-inline: calc(-1 * var(--edge)); padding: clamp(0.7rem, 1.9svh, 1.3rem) var(--edge); background: linear-gradient(rgb(38 21 11 / 0.97) 70%, rgb(38 21 11 / 0)); }
+  .room-in { --edge: clamp(0.75rem, 3vw, 3rem); --board: 1.6rem; --w: clamp(7.6rem, min(8.7vw, 17svh), 9rem); display: flex; flex-direction: column; min-height: 100%; max-width: 116rem; margin-inline: auto; padding-inline: var(--edge); }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-inline: calc(-1 * var(--edge)); padding: clamp(0.7rem, 1.9svh, 1.3rem) var(--edge); background: linear-gradient(rgb(92 61 40 / 0.98) calc(100% - 0.9rem), rgb(92 61 40 / 0)); }
   h2 { font: 800 clamp(1.7rem, min(5.4svh, 7vw), 3.2rem) / 1.1 'Playfair Display Variable'; }
-  header p { font-size: 1rem; color: #d3b688; }
+  header p { font-size: 1rem; color: #ecd3a8; }
   .sample { vertical-align: middle; font-weight: 700; }
-  .picks { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+  /* Hàng trên: tên tủ, ô tìm, nút đóng. Hàng dưới: nút lọc, máy cảm ứng thì vuốt ngang */
+  .search { position: relative; order: 1; flex: 0 1 21rem; margin-left: auto; }
+  .search svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .search > svg { position: absolute; left: 1rem; top: calc(50% - 0.6rem); pointer-events: none; }
+  .search input { width: 100%; min-height: 3rem; border: 1.5px solid #b98a4a; border-radius: 99px; background: #4a2e1c; color: #fff0d2; padding: 0.5rem 3rem 0.5rem 2.8rem; font: inherit; font-size: 1rem; }
+  .search input::placeholder { color: #dcc096; opacity: 1; }
+  .search button { position: absolute; right: 0.15rem; top: calc(50% - 1.35rem); display: grid; place-items: center; width: 2.700rem; height: 2.700rem; border-radius: 50%; }
+  .search button:hover { background: rgb(255 213 138 / 0.18); }
+  header .knob { order: 2; }
+  .none { margin: 3rem auto; max-width: 30rem; text-align: center; font-size: 1.15rem; }
+  .picks { order: 3; display: flex; flex: 1 0 100%; gap: 0.35rem; margin: 0 calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scrollbar-width: none; }
   .picks button { flex: none; min-height: 2.75rem; border-radius: 99px; padding: 0.3rem 1rem; font-weight: 600; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
   .picks button:hover { background: rgb(255 213 138 / 0.14); }
   .picks button[aria-pressed='true'] { background: #ffd58a; color: #1f1108; }
   .picks i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.5rem; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 3px; vertical-align: -0.06rem; }
   .picks span { margin-left: 0.15rem; font-weight: 400; }
-  .knob { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.5rem; min-width: 3rem; min-height: 3rem; border: 1.5px solid #b98a4a; border-radius: 99px; background: #26150b; color: #f8e6c4; padding: 0.5rem 1.15rem; font-weight: 600; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .knob { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.5rem; min-width: 3rem; min-height: 3rem; border: 1.5px solid #b98a4a; border-radius: 99px; background: #5c3d28; color: #fff0d2; padding: 0.5rem 1.15rem; font-weight: 600; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
   .knob:hover { background: #ffd58a; color: #1f1108; }
   .knob svg { flex: none; width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Kệ gỗ liền mạch: nền tự lặp theo từng hàng sách, hàng nào cũng có đèn và tấm ván */
-  .case { --h: calc(var(--w) * 1.46); --gap: calc(var(--board) + 1.7rem); --step: calc(var(--h) + var(--gap)); position: relative; display: grid; grid-template-columns: repeat(auto-fill, var(--w)); justify-content: center; gap: var(--gap) clamp(0.6rem, 1.1vw, 1.1rem); border: 14px solid #4a2a18; border-bottom-width: 0; border-radius: 6px 6px 3px 3px; padding: 1.7rem 1rem var(--board); background: linear-gradient(#2a180e, #1c0f08); box-shadow: 0 26px 50px rgb(0 0 0 / 0.5); }
-  .case::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 calc(1.7rem + var(--h)), #6a4023 0 calc(1.7rem + var(--h) + 3px), #4a2a18 0 var(--step)), radial-gradient(70% 90% at 50% 0, rgb(255 200 115 / 0.62), rgb(200 121 44 / 0.26) 50%, transparent 85%) 0 0 / 100% var(--step) repeat-y; }
+  .case { --h: calc(var(--w) * 1.46); --gap: calc(var(--board) + 1.7rem); --step: calc(var(--h) + var(--gap)); position: relative; display: grid; grid-template-columns: repeat(auto-fill, var(--w)); justify-content: center; gap: var(--gap) clamp(0.6rem, 1.1vw, 1.1rem); border: 14px solid #946340; border-bottom-width: 0; border-radius: 6px 6px 3px 3px; padding: 1.7rem 1rem var(--board); background: linear-gradient(#6b4830, #5c3d28); box-shadow: 0 20px 40px rgb(0 0 0 / 0.28); }
+  .case::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 calc(1.7rem + var(--h)), #b98357 0 calc(1.7rem + var(--h) + 3px), #946340 0 var(--step)), radial-gradient(70% 90% at 50% 0, rgb(255 222 175 / 0.4), rgb(220 165 110 / 0.18) 50%, transparent 85%) 0 0 / 100% var(--step) repeat-y; }
   .case li { position: relative; width: var(--w); }
-  .label { position: absolute; left: 0; top: calc(100% + 0.32rem); white-space: nowrap; font: 600 0.88rem / 1.1 'Lora Variable'; color: #ffdf9e; }
-  .book { position: relative; display: block; width: 100%; aspect-ratio: 100 / 146; border-radius: 2px 4px 4px 2px; box-shadow: 7px 3px 12px rgb(0 0 0 / 0.55); scroll-margin: 9rem 0 4rem; transition: transform 0.3s cubic-bezier(0.2, 1.2, 0.4, 1); }
+  .label { position: absolute; left: 0; top: calc(100% + 0.32rem); white-space: nowrap; font: 600 0.88rem / 1.1 'Lora Variable'; color: #fff6e0; }
+  .book { position: relative; display: block; width: 100%; aspect-ratio: 100 / 146; border-radius: 2px 4px 4px 2px; box-shadow: 5px 3px 9px rgb(40 22 10 / 0.38); scroll-margin: 9rem 0 4rem; transition: transform 0.3s cubic-bezier(0.2, 1.2, 0.4, 1); }
   .book:hover, .book:focus-visible { transform: translateY(-8px); }
   .book[data-out] { visibility: hidden; }
-  .faced { --w: clamp(9rem, min(13vw, 26svh), 14rem); }
 
   /* Mới mở: chỉ vài cuốn nổi bật ở giữa phòng, bìa to, chưa có bộ lọc và tác giả */
-  .whole { position: relative; align-self: center; margin-block: clamp(1.4rem, 4svh, 2.4rem) auto; border-color: #ffd58a; background: #ffd58a; color: #1f1108; min-height: 3.4rem; padding-inline: 1.8rem; font-size: 1.1rem; }
+  .whole { position: sticky; bottom: 1rem; z-index: 1; align-self: center; margin-block: clamp(1.4rem, 4svh, 2.4rem) auto; border-color: #ffd58a; background: #ffd58a; color: #1f1108; min-height: 3.4rem; padding-inline: 1.8rem; font-size: 1.1rem; }
   .whole:hover { background: #ffe6b8; }
   .whole span { font-weight: 400; }
   [data-few] :is(.picks, .people, .label) { display: none; }
-  [data-few] .knob[data-leave] { margin-left: auto; }
-  [data-few] .case { --w: clamp(6rem, min(12.4vw, 34svh), 15rem); display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: auto auto 0; }
+  [data-few] .case { --w: clamp(6rem, min(78vw / var(--cols), 34svh / var(--rows)), 15rem); display: grid; grid-template-columns: repeat(var(--cols), var(--w)); width: fit-content; max-width: 100%; margin: auto auto 0; }
   .room-in:not([data-few]) .whole { display: none; }
 
   /* Ảnh các tác giả trong khung đồng */
   .people { display: flex; flex-direction: column; justify-content: center; flex: 1 0 auto; padding-block: 1.3rem 1.6rem; }
-  .people h3 { font: 600 1.1rem / 1.2 'Lora Variable'; text-align: center; color: #d3b688; margin-bottom: 0.8rem; }
+  .people h3 { font: 600 1.1rem / 1.2 'Lora Variable'; text-align: center; color: #ecd3a8; margin-bottom: 0.8rem; }
   .people ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem clamp(0.8rem, 2.6vw, 2.6rem); }
   .portrait { display: block; width: 6.6rem; text-align: center; }
-  .portrait :global(img), .portrait :global(.initials) { width: clamp(4rem, 9svh, 5.400rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; margin: 0 auto 0.5rem; border: 3px solid #b98a4a; border-radius: 50%; background: #f0d9ae; filter: sepia(0.4); transition: box-shadow 0.25s, filter 0.25s, border-color 0.25s; }
+  .portrait :global(img), .portrait :global(.initials) { width: clamp(4rem, 9svh, 5.400rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; margin: 0 auto 0.5rem; border: 3px solid #b98a4a; border-radius: 50%; background: #f0d9ae; transition: box-shadow 0.25s, border-color 0.25s; }
+  .portrait :global([data-late]) { filter: grayscale(1); }
   .portrait :global(.initials) { display: grid; place-items: center; color: #26150b; font: 800 1.5rem / 1 'Playfair Display Variable'; }
   .portrait :global(.who) { display: block; font: 600 0.92rem / 1.25 'Lora Variable'; text-wrap: balance; }
-  button.portrait:hover :global(img), .portrait[aria-pressed='true'] :global(img) { filter: none; border-color: #ffd58a; box-shadow: 0 0 26px rgb(255 197 107 / 0.65); }
+  button.portrait:hover :global(img), .portrait[aria-pressed='true'] :global(img) { border-color: #ffd58a; box-shadow: 0 0 26px rgb(255 197 107 / 0.65); }
   .portrait[aria-pressed='true'] { color: #ffd58a; }
 
   /* ---------- Cuốn đang đọc ---------- */
-  .desk-lamp { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-rows: 1fr auto; gap: 1rem; padding: 1.25rem 1rem clamp(1rem, 3svh, 2rem); background: rgb(12 6 3 / 0.74); }
+  .desk-lamp { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-rows: 1fr auto; gap: 1rem; padding: 1.25rem 1rem clamp(1rem, 3svh, 2rem); background: rgb(45 28 17 / 0.72); }
   .desk-lamp[hidden] { display: none; }
   .spot { --pw: min(25rem, 42vw, 50svh); display: grid; place-items: center; perspective: 2200px; }
   .tome { position: relative; grid-area: 1 / 1; width: var(--pw); height: calc(var(--pw) * 1.46); transform-style: preserve-3d; translate: 50% 0; }
@@ -184,22 +203,34 @@ const authors = p.library.authors.map((author) => ({ ...author, works: books.som
   .inside .plate i { font-weight: 500; font-size: 0.8em; }
   .tools { display: flex; justify-content: center; gap: 0.75rem; }
 
-  /* Màn hình không đủ rộng: nút lọc thành một hàng riêng, vuốt ngang được */
-  @media (max-width: 88rem) {
-    header { justify-content: space-between; }
-    .picks { order: 1; flex: 1 0 100%; flex-wrap: nowrap; margin: 0 calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scrollbar-width: none; }
+  /* Máy tính dùng chuột không vuốt ngang được: nút lọc xuống dòng cho thấy hết */
+  @media (min-width: 48.01rem) and (pointer: fine) {
+    .picks { flex-wrap: wrap; overflow: visible; }
+    .book { scroll-margin-top: 14rem; }
   }
   /* Điện thoại: gáy đủ to để chạm. Lúc đọc chỉ thấy trang giấy, bìa lật hẳn ra ngoài */
   @media (max-width: 48rem) {
+    header { row-gap: 0.45rem; }
+    header .knob { order: 1; margin-left: auto; }
+    .search { order: 2; flex: 1 0 100%; }
+    .search input { min-height: 2.75rem; }
+    .book { scroll-margin-top: 13rem; }
     .room-in { --edge: 0.6rem; --w: calc((100vw - 1.2rem - 12px - 1.2rem - 1.2rem) / 3); }
-    .faced { --w: calc((100vw - 1.2rem - 12px - 1.2rem - 0.6rem) / 2); }
-    [data-few] .case { --w: calc((100vw - 1.2rem - 12px - 1.2rem - 1.2rem) / 3); }
+    [data-few] .case { --w: calc((100vw - 1.2rem - 12px - 1.2rem - 1.2rem) / 3); grid-template-columns: repeat(3, var(--w)); }
     .case { column-gap: 0.6rem; border-width: 6px; border-bottom-width: 0; padding-inline: 0.5rem; }
     .label { font-size: 0.82rem; }
     .portrait { width: 5.400rem; }
     .portrait :global(.who) { font-size: 0.86rem; }
     .spot { --pw: min(80vw, 52svh); }
     .tome { translate: none; }
+    .page { padding-block: 8% 6%; }
+  }
+  /* Điện thoại xoay ngang: trang giấy rộng ra để đọc trọn phần giới thiệu */
+  @media (max-height: 30rem) and (min-width: 35rem) {
+    .desk-lamp { gap: 0.9rem; padding-block: 0.6rem; }
+    .tome { width: min(44vw, 27rem); height: calc(100svh - 6rem); translate: 50% 0; }
+    .page { padding: 0.8rem 1.4rem 0.8rem 2rem; }
+    .page .note { margin-top: 0.5rem; line-height: 1.4; }
   }
   @media (max-width: 22.500rem) { .room-in { --w: calc((100vw - 1.2rem - 12px - 1.2rem - 0.6rem) / 2); } }
   @media (max-width: 24rem) { .knob[data-leave] { padding: 0.5rem; } .knob[data-leave] span { position: absolute; clip-path: inset(50%); } }
