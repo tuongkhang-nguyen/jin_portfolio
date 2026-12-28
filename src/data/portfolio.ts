@@ -7,19 +7,26 @@ import type { Portfolio } from './types';
  */
 export const portfolio: Portfolio = {
   name: 'Khang Nguyen',
-  greeting: { en: 'Hi, I’m Khang', vi: 'Chào, tôi là Khang' },
-  role: { en: 'Backend / Full-stack Developer', vi: 'Lập trình viên Backend / Full-stack' },
+  greeting: { en: 'Hi, I’m Khang.', vi: 'Hi, I’m Khang.' },
+  role: { en: 'Software Developer', vi: 'Software Developer' },
   summary: {
     en: 'Software developer with 2+ years in enterprise Java, building full-stack products with Spring Boot and React. Learns new technology by shipping with it. Open to new roles.',
     vi: 'Lập trình viên hơn 2 năm kinh nghiệm phần mềm doanh nghiệp với Java, tự xây sản phẩm full-stack bằng Spring Boot và React. Học công nghệ mới bằng cách làm ra sản phẩm. Sẵn sàng cho công việc mới.',
   },
-  location: { en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' },
+  location: { en: 'Ho Chi Minh City', vi: 'Ho Chi Minh City' },
   timeZone: 'Asia/Ho_Chi_Minh',
-  availability: { en: 'Open to new roles', vi: 'Sẵn sàng cho công việc mới' },
-  pitch: {
-    en: 'I build backend systems and web apps with Java, Spring Boot and React. I enjoy working in a team, learn fast and see things through.',
-    vi: 'Tôi xây dựng hệ thống backend và ứng dụng web bằng Java, Spring Boot và React. Tôi thích làm việc cùng đội, học nhanh và làm đến nơi đến chốn.',
-  },
+  availability: { en: 'Open to Opportunities', vi: 'Open to Opportunities' },
+  tagline: { en: 'Software Developer building practical digital products.', vi: 'Software Developer building practical digital products.' },
+  pitch: [
+    {
+      en: 'I’m a Software Developer with over 2 years of experience building and maintaining enterprise systems. I also keep learning and build my own products with Java Spring Boot and React.',
+      vi: 'Tôi là một Software Developer với hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp, đồng thời chủ động học hỏi và xây dựng các sản phẩm cá nhân với Java Spring Boot và React.',
+    },
+    {
+      en: 'I love turning ideas into real products that can scale and bring value to the people who use them.',
+      vi: 'Tôi yêu thích việc biến ý tưởng thành những sản phẩm thực tế, có khả năng mở rộng và mang lại giá trị cho người dùng.',
+    },
+  ],
   facts: [
     { label: { en: 'Backend', vi: 'Backend' }, value: { en: 'Java, Spring Boot', vi: 'Java, Spring Boot' } },
     { label: { en: 'Full-stack', vi: 'Full-stack' }, value: { en: 'React, PostgreSQL', vi: 'React, PostgreSQL' } },
@@ -539,22 +546,35 @@ export const portfolio: Portfolio = {
     ],
   },
 
+  /** Lấy từ CV, dự án công ty và thư viện trong mã nguồn các dự án cá nhân. */
   skills: [
     {
-      group: { en: 'Backend', vi: 'Máy chủ' },
-      items: [{ name: 'Java', main: true }, { name: 'Spring Boot' }, { name: 'Spring Security' }, { name: 'MyBatis' }, { name: 'REST API' }, { name: 'WebSocket' }],
+      group: { en: 'Programming', vi: 'Programming' },
+      items: [{ name: 'Java', main: true }, { name: 'JavaScript', main: true }, { name: 'SQL', main: true }, { name: 'PL/SQL', main: true }, { name: 'VBA', main: true }, { name: 'TypeScript' }],
     },
     {
-      group: { en: 'Frontend', vi: 'Giao diện' },
-      items: [{ name: 'React' }, { name: 'JavaScript' }, { name: 'TypeScript' }, { name: 'HTML & CSS' }],
+      group: { en: 'Backend', vi: 'Backend' },
+      items: [{ name: 'Spring Boot' }, { name: 'Spring Security' }, { name: 'Spring Data JPA' }, { name: 'MyBatis' }, { name: 'WebSocket' }, { name: 'Flowable' }, { name: 'Flyway' }, { name: 'Java Servlet', main: true }],
     },
     {
-      group: { en: 'Data', vi: 'Dữ liệu' },
-      items: [{ name: 'SQL' }, { name: 'PostgreSQL' }, { name: 'MySQL' }],
+      group: { en: 'Frontend', vi: 'Frontend' },
+      items: [{ name: 'React' }, { name: 'Vite' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Tailwind CSS' }, { name: 'React Router' }, { name: 'Svelte' }, { name: 'PWA' }],
     },
     {
-      group: { en: 'Platforms', vi: 'Nền tảng' },
-      items: [{ name: 'Intra-mart', main: true }, { name: 'Git', main: true }, { name: 'Cloudflare Workers' }, { name: 'Supabase' }, { name: 'AWS EC2, S3' }],
+      group: { en: 'Database', vi: 'Database' },
+      items: [{ name: 'Oracle', main: true }, { name: 'MySQL' }, { name: 'PostgreSQL' }, { name: 'Supabase' }, { name: 'Cloudflare D1' }, { name: 'IndexedDB' }],
+    },
+    {
+      group: { en: 'Enterprise', vi: 'Enterprise' },
+      items: [{ name: 'Intra-mart', main: true }, { name: 'BloomMaker', main: true }, { name: 'Logic Designer', main: true }, { name: 'IM-Workflow', main: true }, { name: 'Script Development Model', main: true }, { name: 'eBuilder', main: true }, { name: 'SVF', main: true }, { name: 'JasperReports', main: true }],
+    },
+    {
+      group: { en: 'Tools', vi: 'Tools' },
+      items: [{ name: 'Git', main: true }, { name: 'TortoiseSVN', main: true }, { name: 'Eclipse', main: true }, { name: 'Oracle SQL Developer', main: true }, { name: 'Apache Tomcat', main: true }, { name: 'VS Code' }, { name: 'IntelliJ IDEA' }, { name: 'Postman' }, { name: 'Maven' }, { name: 'Gradle' }, { name: 'Docker' }, { name: 'GitHub Actions' }],
+    },
+    {
+      group: { en: 'Others', vi: 'Others' },
+      items: [{ name: 'REST API' }, { name: 'OpenAPI (Swagger)' }, { name: 'i18n' }, { name: 'Unit & integration testing', main: true }, { name: 'JUnit' }, { name: 'Vitest' }, { name: 'Playwright' }, { name: 'Cloudflare Workers' }, { name: 'AWS EC2, S3' }],
     },
   ],
 

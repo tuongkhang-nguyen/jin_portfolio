@@ -39,7 +39,7 @@ pnpm preview   # xem bản build
 - `src/data/ui.ts`: chữ trên nút và tiêu đề mục.
 - `src/styles/global.css`: màu bên trong màn hình (ngày và đêm), nằm ở đầu file.
 - `src/layouts/Base.astro`: màu căn phòng theo từng giờ. Trời tối từ 18:00 đến 5:30. Xem thử giờ khác bằng cách thêm `?gio=17.5` vào địa chỉ.
-- `src/components/Room.astro` và `Cat.astro`: tranh căn phòng và con mèo. Câu giới thiệu dưới lời chào (`pitch`) và bốn dòng trên màn hình máy tính (`facts`) sửa ở `portfolio.ts`.
+- `src/components/Room.astro` và `Cat.astro`: tranh căn phòng và con mèo. Câu dưới lời chào (`tagline`), hai đoạn giới thiệu (`pitch`) và bốn dòng trên màn hình máy tính (`facts`) sửa ở `portfolio.ts`.
 - `src/scripts/room.ts`: cảnh phóng vào màn hình, mắt mèo. Vào trong rồi thì cuộn lên không ra lại căn phòng, chỉ ra bằng nút trên menu.
 - `src/components/Deck.astro` và `src/scripts/settings.ts`: bàn phím điều khiển trên bàn, sáu phím là sáu cài đặt của trang (ngày, đêm, theo giờ thật, ngôn ngữ, hiệu ứng, toàn màn hình).
 - `src/components/Sports.astro`: góc thể thao. Mỗi lúc một môn tràn màn hình, chọn môn bằng dụng cụ trên kệ gỗ. Hình của từng sân nằm ở `src/components/sports`, luật chơi ở tệp cùng tên trong `src/scripts/sports` (`kit.ts` là đồ dùng chung: lò xo, mảnh vụn, mặt mèo; `index.ts` lo đổi sân và vuốt chạm). Thế cờ nằm ở `PUZZLES` trong `chess.ts`, mỗi thế phải có đúng một nước chiếu hết. Bảng quảng cáo quanh sân bóng tự lấy tên các dự án cá nhân.

@@ -12,8 +12,10 @@ export interface Portfolio {
   location: Text;
   timeZone: string;
   availability: Text;
-  /** Mong muốn của bạn, hiện ngay dưới câu chào. Khoảng hai dòng là đẹp. */
-  pitch: Text;
+  /** Một câu nói bạn làm gì, hiện ngay dưới câu chào. */
+  tagline: Text;
+  /** Giới thiệu ngắn ở căn phòng, mỗi phần tử là một đoạn. Hai đoạn ngắn là vừa chỗ. */
+  pitch: Text[];
   /** Bốn dòng trên màn hình máy tính, là điều nhà tuyển dụng cần biết trước. `value` tối đa 17 ký tự. */
   facts: { label: Text; value: Text }[];
   email: string;

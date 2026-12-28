@@ -303,10 +303,14 @@ const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
 
     <div class="room-text" data-room-text>
       <h1 style={`--letters:${p.greeting[lang].length}`}>{p.greeting[lang]}</h1>
+      <div class="room-lead">
+        <p class="room-tagline">{p.tagline[lang]}</p>
+        {/* Nhãn đầu trùng với biển treo bên dưới: chỉ hiện khi biển bị ẩn, và trình đọc màn hình chỉ đọc biển */}
+        <ul class="room-chips"><li class="chip-now" aria-hidden="true">{p.availability[lang]}</li><li class="chip-role">{p.role[lang]}</li><li>{p.location[lang]}</li></ul>
+      </div>
       <div class="room-side">
         <div>
-          <p class="room-role"><span>{p.role[lang]}, </span><span>{p.location[lang]}</span></p>
-          <p class="room-pitch">{p.pitch[lang]}</p>
+          <div class="room-pitch">{p.pitch.map((text) => <><p>{text[lang]}</p>{' '}</>)}</div>
           <p class="sign"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 50 3 88 30" /></svg><span>{p.availability[lang]}</span></p>
         </div>
         <div class="room-acts">
