@@ -40,7 +40,7 @@ Khi mở phòng, cô chọn trò và chọn luôn bé sẽ học hôm nay.
 
 Bé vào phòng bằng nhân vật của mình và thấy số sao đang có.
 
-![Phòng chờ chào bé An, có nhân vật của bé và các bạn cùng lớp](../public/projects/meyu/waiting-room.webp)
+![Phòng chờ chào bé An, có nhân vật của bé và số sao đang để dành](../public/projects/meyu/waiting-room.webp)
 
 Cô theo dõi từng bé ngay cạnh bảng câu hỏi, tặng thêm sao hoặc tạm dừng để nói.
 
@@ -48,7 +48,7 @@ Cô theo dõi từng bé ngay cạnh bảng câu hỏi, tặng thêm sao hoặc 
 
 Khi cô hiện đáp án, bé thấy từ, hình và nghĩa cùng nhau, kèm một lời khen nhắc lại đúng từ vừa học.
 
-![Bé trả lời đúng từ "dog" và được khen](../public/projects/meyu/child-answer.webp)
+![Bé trả lời đúng từ "lion" và được khen](../public/projects/meyu/child-answer.webp)
 
 ### Mười một trò chơi từ cùng một bộ từ
 
@@ -62,15 +62,15 @@ Khi cô hiện đáp án, bé thấy từ, hình và nghĩa cùng nhau, kèm m�
 
 ![Đường đua Word Race Adventure, bé lái xe bằng nhân vật của mình](../public/projects/meyu/race-adventure.webp)
 
-*Word Race Adventure: bé lái xe, gom sao và dừng ở trạm để trả lời câu hỏi.*
+*Word Race Adventure: bé lái xe, gom xu và dừng ở trạm để trả lời câu hỏi.*
 
 | Tìm đồ vật | Đoán hình bí ẩn |
 | --- | --- |
-| ![Bé tìm người máy trong sáu món đồ chơi](../public/projects/meyu/game-find.webp) | ![Hình được mở dần từng ô](../public/projects/meyu/game-mystery.webp) |
+| ![Bé tìm quả bóng trong sáu món đồ chơi](../public/projects/meyu/game-find.webp) | ![Hình được mở dần từng ô](../public/projects/meyu/game-mystery.webp) |
 | **Vòng quay may mắn** | **Điền chữ còn thiếu** |
-| ![Vòng quay dừng ở từ "egg"](../public/projects/meyu/game-wheel.webp) | ![Bé tìm chữ đầu của từ "kite"](../public/projects/meyu/game-letters.webp) |
+| ![Vòng quay dừng ở từ "milk"](../public/projects/meyu/game-wheel.webp) | ![Bé tìm chữ còn thiếu trong từ "balloon"](../public/projects/meyu/game-letters.webp) |
 | **Nghe và chạm hình** | **Word Race Classic** |
-| ![Bé nghe từ "cat" rồi chọn một trong ba hình](../public/projects/meyu/game-listen.webp) | ![Xe ở vạch xuất phát và câu hỏi chọn từ](../public/projects/meyu/race-classic.webp) |
+| ![Bé nghe từ "duck" rồi chọn một trong ba hình](../public/projects/meyu/game-listen.webp) | ![Xe ở vạch xuất phát và câu hỏi chọn từ](../public/projects/meyu/race-classic.webp) |
 
 Cuối trò, cô biết từ nào bé còn nhầm để ôn lại. Bé thì nhận lời chúc mừng, không có bảng xếp hạng.
 
@@ -80,7 +80,11 @@ Cuối trò, cô biết từ nào bé còn nhầm để ôn lại. Bé thì nh�
 
 ### Không gian của bé
 
-Sao kiếm được trong giờ học được giữ lại qua các buổi. Bé dùng sao để thay trang phục, mở phòng, trồng vườn và làm bạn với thú cưng. Mỗi món đồ đều mang tên tiếng Anh.
+Ở lớp 1–1, sao kiếm được trong giờ học được giữ lại qua các buổi. Bé dùng sao để thay trang phục, mở phòng, trồng vườn và làm bạn với thú cưng. Mỗi món đồ đều mang tên tiếng Anh.
+
+Lúc bé đổi đồ, cô thấy đúng màn hình bé đang xem. Cô chỉ vào món nào, món đó sáng lên trên máy của bé, còn bé vẫn tự bấm.
+
+![Cô xem An chọn đồ trong phòng chơi và chỉ vào quả bóng](../public/projects/meyu/watch-child.webp)
 
 ![Phòng ngủ của bé An với giường, đèn, kệ sách và chú mèo](../public/projects/meyu/kid-bedroom.webp)
 
@@ -101,7 +105,7 @@ Sao kiếm được trong giờ học được giữ lại qua các buổi. Bé 
 - **Không nhận thao tác cũ.** Mỗi lượt chơi có mã riêng. Cú chạm gửi muộn từ câu trước sẽ bị từ chối thay vì tính nhầm.
 - **Lưu dữ liệu không làm chậm trò chơi.** Việc ghi sao xuống cơ sở dữ liệu chạy tách khỏi nhịp đường đua, nên cơ sở dữ liệu có chậm thì xe vẫn chạy.
 - **Nhẹ trên máy yếu.** Khi giả lập bộ xử lý chậm đi bốn lần, phòng chờ, trò chọn từ và không gian của bé vẫn đạt khoảng 60 hình/giây.
-- **Kiểm thử tự động.** Hơn 250 bài cho máy chủ và hơn 100 bài cho giao diện, cùng các bài chạy trọn luồng cô và bé trên trình duyệt thật.
+- **Kiểm thử tự động.** Hơn 260 bài cho máy chủ và 130 bài cho giao diện, cùng các bài chạy trọn luồng cô và bé trên trình duyệt thật.
 
 ### Điều tôi học được
 
@@ -147,7 +151,7 @@ When opening a room, the teacher picks the game and the children who are learnin
 
 Children join as their own character and see how many stars they have.
 
-![The waiting room greets An, showing the child's character and classmates](../public/projects/meyu/waiting-room.webp)
+![The waiting room greets An, showing the child's character and saved stars](../public/projects/meyu/waiting-room.webp)
 
 The teacher follows each child right next to the question, and can give extra stars or pause the game to talk.
 
@@ -155,7 +159,7 @@ The teacher follows each child right next to the question, and can give extra st
 
 When the answer appears, the child sees the word, picture and meaning together, with praise that repeats the word just learned.
 
-![A child gets the word "dog" right and is praised](../public/projects/meyu/child-answer.webp)
+![A child gets the word "lion" right and is praised](../public/projects/meyu/child-answer.webp)
 
 ### Eleven games from one word list
 
@@ -169,15 +173,15 @@ When the answer appears, the child sees the word, picture and meaning together, 
 
 ![Word Race Adventure, with the child's own character driving the kart](../public/projects/meyu/race-adventure.webp)
 
-*Word Race Adventure: the child drives, collects stars and stops at stations to answer questions.*
+*Word Race Adventure: the child drives, collects coins and stops at stations to answer questions.*
 
 | Find the Objects | Guess the Picture |
 | --- | --- |
-| ![A child looks for the robot among six toys](../public/projects/meyu/game-find.webp) | ![A picture is uncovered tile by tile](../public/projects/meyu/game-mystery.webp) |
+| ![A child looks for the ball among six toys](../public/projects/meyu/game-find.webp) | ![A picture is uncovered tile by tile](../public/projects/meyu/game-mystery.webp) |
 | **Lucky Wheel** | **Missing Letters** |
-| ![The wheel stops on the word "egg"](../public/projects/meyu/game-wheel.webp) | ![A child looks for the first letter of "kite"](../public/projects/meyu/game-letters.webp) |
+| ![The wheel stops on the word "milk"](../public/projects/meyu/game-wheel.webp) | ![A child looks for the letter missing from "balloon"](../public/projects/meyu/game-letters.webp) |
 | **Listen and Touch** | **Word Race Classic** |
-| ![A child hears "cat" and picks one of three pictures](../public/projects/meyu/game-listen.webp) | ![A kart at the start line with a word question](../public/projects/meyu/race-classic.webp) |
+| ![A child hears "duck" and picks one of three pictures](../public/projects/meyu/game-listen.webp) | ![A kart at the start line with a word question](../public/projects/meyu/race-classic.webp) |
 
 At the end, the teacher sees which words each child mixed up. The child gets a celebration, and there is no leaderboard.
 
@@ -187,7 +191,11 @@ At the end, the teacher sees which words each child mixed up. The child gets a c
 
 ### The child's own world
 
-Stars earned in class are kept between lessons. Children spend them on clothes, rooms, a garden and pets. Every item is labelled with its English name.
+In one-to-one lessons, stars are kept for next time. Children spend them on clothes, rooms, a garden and pets. Every item is labelled with its English name.
+
+While a child is choosing, the teacher sees the same screen live. When the teacher points at an item, it lights up on the child's device, and the child still does the tapping.
+
+![The teacher watches An choose in the playroom and points at the ball](../public/projects/meyu/watch-child.webp)
 
 ![An's bedroom with a bed, a lamp, a bookshelf and a cat](../public/projects/meyu/kid-bedroom.webp)
 
@@ -208,7 +216,7 @@ Stars earned in class are kept between lessons. Children spend them on clothes, 
 - **Late actions are rejected.** Every attempt has its own ID, so a tap that arrives late from the previous question is refused instead of being scored by mistake.
 - **Saving never slows the game.** Writing stars to the database runs separately from the race loop, so the karts keep moving even when the database is slow.
 - **Light on weak devices.** With the processor slowed down four times, the waiting room, the picture-word game and the child's world still ran at about 60 frames per second.
-- **Automated tests.** More than 250 server tests and 100 interface tests, plus full teacher-and-child lessons played in a real browser.
+- **Automated tests.** More than 260 server tests and 130 interface tests, plus full teacher-and-child lessons played in a real browser.
 
 ### What I learned
 
@@ -224,8 +232,8 @@ Dán vào dự án MeYu trong `src/data/portfolio.ts`, ngay trên dòng `sketch:
       images: [
         { src: '/projects/meyu/realtime.webp', alt: { en: 'The same question on the teacher’s screen and on a child’s phone', vi: 'Cùng một câu hỏi trên màn hình của cô và trên điện thoại của bé' } },
         { src: '/projects/meyu/curriculum.webp', alt: { en: 'A course with four units: Animals, Toys, Food and Weather', vi: 'Giáo trình có bốn chủ đề Animals, Toys, Food và Weather' } },
-        { src: '/projects/meyu/waiting-room.webp', alt: { en: 'The waiting room greets a child, showing the child’s character and classmates', vi: 'Phòng chờ chào bé, có nhân vật của bé và các bạn cùng lớp' } },
-        { src: '/projects/meyu/child-answer.webp', alt: { en: 'A child gets the word “dog” right and is praised', vi: 'Bé trả lời đúng từ “dog” và được khen' } },
+        { src: '/projects/meyu/waiting-room.webp', alt: { en: 'The waiting room greets a child, showing the child’s character and saved stars', vi: 'Phòng chờ chào bé, có nhân vật của bé và số sao đang để dành' } },
+        { src: '/projects/meyu/child-answer.webp', alt: { en: 'A child gets the word “lion” right and is praised', vi: 'Bé trả lời đúng từ “lion” và được khen' } },
         { src: '/projects/meyu/race-adventure.webp', alt: { en: 'A racing game with the child’s own character driving the kart', vi: 'Trò đua xe, bé lái bằng nhân vật của mình' } },
         { src: '/projects/meyu/class-summary.webp', alt: { en: 'The teacher’s summary with correct answers and mixed-up words for each child', vi: 'Tổng kết của cô: số câu đúng và từ nhầm của từng bé' } },
         { src: '/projects/meyu/kid-bedroom.webp', alt: { en: 'A child’s bedroom, decorated with stars earned in class', vi: 'Phòng ngủ của bé, trang trí bằng sao kiếm được trong giờ học' } },
@@ -237,7 +245,7 @@ Có thể thêm điểm nổi bật này vào `points`:
 
 ```ts
         {
-          en: 'Stars earned in class are kept, and children spend them on their own character, rooms, garden and pets.',
-          vi: 'Sao kiếm được trong giờ học được giữ lại, để bé đổi trang phục, mở phòng, trồng vườn và nuôi thú cưng.',
+          en: 'In one-to-one lessons, stars are kept for next time, and children spend them on their own character, rooms, garden and pets.',
+          vi: 'Ở lớp 1–1, sao được giữ lại qua các buổi, để bé đổi trang phục, mở phòng, trồng vườn và nuôi thú cưng.',
         },
 ```

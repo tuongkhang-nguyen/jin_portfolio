@@ -453,12 +453,16 @@ export const portfolio: Portfolio = {
         },
         { en: 'Imports vocabulary from Excel and pictures from PDF.', vi: 'Nhập từ vựng từ Excel và hình từ PDF.' },
         {
-          en: 'Stars earned in class are kept, and children spend them on their own character, rooms, garden and pets.',
-          vi: 'Sao kiếm được trong giờ học được giữ lại, để bé đổi trang phục, mở phòng, trồng vườn và nuôi thú cưng.',
+          en: 'In one-to-one lessons, stars are kept for next time, and children spend them on their own character, rooms, garden and pets.',
+          vi: 'Ở lớp 1–1, sao được giữ lại qua các buổi, để bé đổi trang phục, mở phòng, trồng vườn và nuôi thú cưng.',
         },
         {
-          en: 'More than 250 server tests and 100 interface tests, plus full lessons played in a real browser.',
-          vi: 'Hơn 250 bài kiểm thử máy chủ và 100 bài kiểm thử giao diện, cùng các bài chạy trọn buổi học trên trình duyệt thật.',
+          en: 'While a child is choosing, the teacher sees the same screen live. When the teacher points at an item, it lights up on the child’s device.',
+          vi: 'Lúc bé đổi đồ, cô thấy đúng màn hình bé đang xem. Cô chỉ vào món nào, món đó sáng lên trên máy của bé.',
+        },
+        {
+          en: 'More than 260 server tests and 130 interface tests, plus full lessons played in a real browser.',
+          vi: 'Hơn 260 bài kiểm thử máy chủ và 130 bài kiểm thử giao diện, cùng các bài chạy trọn buổi học trên trình duyệt thật.',
         },
       ],
       learned: {
@@ -472,21 +476,22 @@ export const portfolio: Portfolio = {
         { group: { en: 'Menu and courses', vi: 'Menu và giáo trình' }, src: '/projects/meyu/home.webp', alt: { en: 'Home page, with one button to start a lesson', vi: 'Trang chủ, một nút bấm là bắt đầu buổi học' } },
         { src: '/projects/meyu/curriculum.webp', alt: { en: 'A course with four units: Animals, Toys, Food and Weather', vi: 'Giáo trình có bốn chủ đề: Animals, Toys, Food và Weather' } },
         { src: '/projects/meyu/vocabulary.webp', alt: { en: 'The Animals word list, with a picture and meaning for each word', vi: 'Từ vựng chủ đề Animals, mỗi từ có hình và nghĩa' } },
-        { src: '/projects/meyu/open-room.webp', alt: { en: 'Opening a room: pick the game and the children learning today', vi: 'Mở phòng: chọn trò và chọn bé học hôm nay' } },
+        { src: '/projects/meyu/open-room.webp', alt: { en: 'Opening a room: one-to-one or a group, and who is learning today', vi: 'Mở phòng: chọn lớp 1–1 hoặc nhiều bé, và bé học hôm nay' } },
         { group: { en: 'Teacher’s classroom', vi: 'Phòng học của cô' }, src: '/projects/meyu/teacher-classroom.webp', alt: { en: 'The teacher sees who has answered and decides when to show the answer', vi: 'Cô thấy bé nào đã trả lời và chọn lúc hiện đáp án' } },
         { src: '/projects/meyu/realtime.webp', alt: { en: 'The same question on the teacher’s screen and on a child’s phone', vi: 'Cùng một câu hỏi trên màn hình của cô và điện thoại của bé' } },
         { src: '/projects/meyu/class-summary.webp', alt: { en: 'After the game: correct answers and mixed-up words for each child', vi: 'Cuối trò: số câu đúng và từ còn nhầm của từng bé' } },
-        { group: { en: 'Child’s classroom', vi: 'Phòng học của bé' }, src: '/projects/meyu/waiting-room.webp', alt: { en: 'The waiting room, with the child’s own character and classmates', vi: 'Phòng chờ, có nhân vật của bé và các bạn cùng lớp' } },
-        { src: '/projects/meyu/child-answer.webp', alt: { en: 'The child gets “dog” right and is praised', vi: 'Bé trả lời đúng từ “dog” và được khen' } },
+        { group: { en: 'Child’s classroom', vi: 'Phòng học của bé' }, src: '/projects/meyu/waiting-room.webp', alt: { en: 'The waiting room, with the child’s own character and the stars saved so far', vi: 'Phòng chờ, có nhân vật của bé và số sao đang để dành' } },
+        { src: '/projects/meyu/child-answer.webp', alt: { en: 'The child gets “lion” right and is praised', vi: 'Bé trả lời đúng từ “lion” và được khen' } },
         { src: '/projects/meyu/child-summary.webp', alt: { en: 'The child finishes and collects the stars earned', vi: 'Bé học xong và nhận số sao kiếm được' } },
-        { group: { en: 'Games', vi: 'Trò chơi' }, src: '/projects/meyu/game-listen.webp', alt: { en: 'Listen and Touch: hear “cat”, then pick the picture', vi: 'Nghe và chạm hình: nghe từ “cat” rồi chọn hình' } },
-        { src: '/projects/meyu/game-find.webp', alt: { en: 'Find the Objects: look for the robot among six toys', vi: 'Tìm đồ vật: tìm người máy trong sáu món đồ chơi' } },
-        { src: '/projects/meyu/game-letters.webp', alt: { en: 'Missing Letters: find the first letter of “kite”', vi: 'Điền chữ còn thiếu: tìm chữ đầu của từ “kite”' } },
+        { group: { en: 'Games', vi: 'Trò chơi' }, src: '/projects/meyu/game-listen.webp', alt: { en: 'Listen and Touch: hear “duck”, then pick the picture', vi: 'Nghe và chạm hình: nghe từ “duck” rồi chọn hình' } },
+        { src: '/projects/meyu/game-find.webp', alt: { en: 'Find the Objects: look for the ball among six toys', vi: 'Tìm đồ vật: tìm quả bóng trong sáu món đồ chơi' } },
+        { src: '/projects/meyu/game-letters.webp', alt: { en: 'Missing Letters: find the letter missing from “balloon”', vi: 'Điền chữ còn thiếu: tìm chữ còn trống trong từ “balloon”' } },
         { src: '/projects/meyu/game-mystery.webp', alt: { en: 'Guess the Picture: the picture is uncovered tile by tile', vi: 'Đoán hình bí ẩn: hình được mở dần từng ô' } },
         { src: '/projects/meyu/game-wheel.webp', alt: { en: 'Lucky Wheel: read aloud the word it stops on', vi: 'Vòng quay may mắn: đọc to từ mà vòng quay dừng lại' } },
         { src: '/projects/meyu/race-classic.webp', alt: { en: 'Word Race Classic: right answers move the kart to the finish', vi: 'Word Race Classic: trả lời đúng để đưa xe về đích' } },
-        { src: '/projects/meyu/race-adventure.webp', alt: { en: 'Word Race Adventure: drive, collect stars, answer at stations', vi: 'Word Race Adventure: lái xe, gom sao, trả lời ở trạm' } },
-        { group: { en: 'New: spending stars', vi: 'Mới: đổi sao' }, src: '/projects/meyu/kid-wardrobe.webp', alt: { en: 'The dressing room: stars become clothes and hairstyles', vi: 'Phòng thay đồ: dùng sao đổi trang phục và kiểu tóc' } },
+        { src: '/projects/meyu/race-adventure.webp', alt: { en: 'Word Race Adventure: drive, collect coins, answer at stations', vi: 'Word Race Adventure: lái xe, gom xu, trả lời ở trạm' } },
+        { group: { en: 'New: spending stars', vi: 'Mới: đổi sao' }, src: '/projects/meyu/watch-child.webp', alt: { en: 'The teacher watches the child choose and points at the ball', vi: 'Cô xem bé chọn đồ và chỉ vào quả bóng cho bé' } },
+        { src: '/projects/meyu/kid-wardrobe.webp', alt: { en: 'The dressing room: stars become clothes and hairstyles', vi: 'Phòng thay đồ: dùng sao đổi trang phục và kiểu tóc' } },
         { src: '/projects/meyu/kid-bedroom.webp', alt: { en: 'The bedroom: every item is labelled with its English name', vi: 'Phòng ngủ: món đồ nào cũng có tên tiếng Anh' } },
         { src: '/projects/meyu/kid-garden.webp', alt: { en: 'The garden: a lotus pond with a red bridge and a swan', vi: 'Khu vườn: ao sen có cầu đỏ và thiên nga' } },
         { src: '/projects/meyu/kid-pet.webp', alt: { en: 'Pets: warm clothes on, then a visit to the penguin', vi: 'Thú cưng: mặc áo ấm đi thăm chim cánh cụt' } },
@@ -503,8 +508,16 @@ export const portfolio: Portfolio = {
       },
       points: [
         {
-          en: 'Covers wallets, budgets, savings goals, debts, subscriptions and net worth.',
-          vi: 'Quản lý ví, ngân sách, mục tiêu tiết kiệm, khoản nợ, dịch vụ định kỳ và tài sản ròng.',
+          en: 'Covers wallets, budgets, savings goals, debts, subscriptions and net worth, and adds daily interest to a wallet.',
+          vi: 'Quản lý ví, ngân sách, mục tiêu tiết kiệm, khoản nợ, dịch vụ định kỳ và tài sản ròng, tự cộng lãi hằng ngày cho ví.',
+        },
+        {
+          en: 'A second bot keeps notes: send a line to save it, ask a question to search.',
+          vi: 'Bot thứ hai lo ghi nhớ: gửi một câu là lưu, đặt câu hỏi là tìm lại.',
+        },
+        {
+          en: 'One tap hides balances, including those in messages already sent.',
+          vi: 'Một nút ẩn số dư, kể cả trong những tin nhắn đã gửi trước đó.',
         },
         {
           en: 'Serverless and low-cost, with rule-based logic on structured data.',
@@ -517,8 +530,48 @@ export const portfolio: Portfolio = {
       },
       role: { en: 'Personal product, release candidate', vi: 'Sản phẩm cá nhân, bản thử nghiệm trước phát hành' },
       tech: ['TypeScript', 'Cloudflare Workers', 'D1', 'Telegram Bot API'],
+      // Tin nhắn do bot tạo ra từ dữ liệu giả, dựng lại trong khung chat.
+      images: [
+        { src: '/projects/jin/expense.webp', alt: { en: 'An expense receipt with hidden balance, and what is left to spend today', vi: 'Biên nhận khoản chi đang ẩn số dư, và số tiền hôm nay còn tiêu được' } },
+        { src: '/projects/jin/net-worth.webp', alt: { en: 'Three expenses saved at once with one Undo, and net worth', vi: 'Ba khoản chi lưu một lần, hoàn tác một nút, và tài sản ròng' } },
+        { src: '/projects/jin/memory.webp', alt: { en: 'The notes bot: a line is saved, then found again', vi: 'Bot ghi nhớ: lưu một câu rồi tìm lại' } },
+      ],
       sketch: 'chat',
       source: 'https://example.com/jin-source',
+    },
+    {
+      name: { en: 'Jin Reader', vi: 'Jin Reader' },
+      description: {
+        en: 'An ebook reader for Vietnamese novels that runs in the browser and installs like an app. Books, reading progress and notes stay on the device and work offline.',
+        vi: 'Ứng dụng đọc truyện chữ từ file epub, chạy trên trình duyệt và cài được như app. Truyện, tiến độ và ghi chú lưu trên máy, không có mạng vẫn đọc được.',
+      },
+      points: [
+        {
+          en: 'Reads aloud with a different voice for each character, working out who is speaking from the text.',
+          vi: 'Nghe đọc với giọng riêng cho từng nhân vật, tự đoán ai đang nói từ nội dung truyện.',
+        },
+        {
+          en: 'Optional sync between devices through a small server the reader owns.',
+          vi: 'Đồng bộ nhiều thiết bị qua máy chủ riêng của người dùng, không bắt buộc.',
+        },
+        {
+          en: 'Scroll or turn pages, with search, bookmarks, highlights and reading statistics.',
+          vi: 'Cuộn dọc hoặc lật trang, có tìm kiếm, dấu trang, tô sáng và thống kê đọc.',
+        },
+      ],
+      learned: {
+        en: 'How to keep data on the device first, then merge changes made on several devices.',
+        vi: 'Cách lưu dữ liệu trên máy trước, rồi gộp thay đổi từ nhiều thiết bị.',
+      },
+      role: { en: 'Personal product, in active development', vi: 'Sản phẩm cá nhân, đang phát triển' },
+      tech: ['Svelte 5', 'TypeScript', 'IndexedDB', 'PWA', 'Cloudflare Workers', 'D1'],
+      images: [
+        { src: '/projects/jin-reader/library.webp', alt: { en: 'The library, with the last book ready to continue', vi: 'Tủ sách, có sẵn truyện đang đọc dở' } },
+        { src: '/projects/jin-reader/listening.webp', alt: { en: 'Reading aloud: the line spoken by Lan is highlighted', vi: 'Nghe đọc: câu nói của Lan được tô sáng' } },
+        { src: '/projects/jin-reader/voices.webp', alt: { en: 'Choosing the voice, pitch and speed for a character', vi: 'Chọn giọng, cao độ và tốc độ nói cho nhân vật' } },
+        { src: '/projects/jin-reader/settings.webp', alt: { en: 'Adjusting the font, size and spacing', vi: 'Chỉnh phông, cỡ chữ và khoảng cách dòng' } },
+      ],
+      sketch: 'mobile',
     },
     {
       name: { en: 'FlowTrack', vi: 'FlowTrack' },
@@ -552,6 +605,10 @@ export const portfolio: Portfolio = {
           en: 'Several approval levels, parallel approvers, delegation and returning a request to an earlier step.',
           vi: 'Duyệt nhiều cấp, nhiều người duyệt cùng lúc, ủy quyền và trả đơn về bước trước.',
         },
+        {
+          en: 'Leave policies with yearly allowance, seniority, holidays and hourly leave. Requests over the allowance are blocked.',
+          vi: 'Chính sách nghỉ có số ngày phép, thâm niên, ngày lễ và nghỉ theo giờ. Đơn vượt số phép sẽ bị chặn.',
+        },
         { en: 'Separate company workspaces with roles, departments and an audit log.', vi: 'Không gian riêng cho từng công ty, có vai trò, phòng ban và nhật ký thao tác.' },
       ],
       learned: {
@@ -560,6 +617,12 @@ export const portfolio: Portfolio = {
       },
       role: { en: 'Personal project, running locally and not deployed yet', vi: 'Dự án cá nhân, đang chạy trên máy, chưa triển khai' },
       tech: ['Java 21', 'Spring Boot', 'Flowable', 'PostgreSQL', 'React', 'TypeScript'],
+      images: [
+        { src: '/projects/jinflow/detail.webp', alt: { en: 'An overtime request waiting at the first of two approval levels', vi: 'Đơn làm thêm giờ đang chờ duyệt ở cấp 1 trên 2' } },
+        { src: '/projects/jinflow/return.webp', alt: { en: 'Returning a request to an earlier approval level, with a reason', vi: 'Trả đơn về một cấp đã duyệt, kèm lý do' } },
+        { src: '/projects/jinflow/builder.webp', alt: { en: 'Building a new request form in the browser', vi: 'Tạo loại đơn mới ngay trên trình duyệt' } },
+        { src: '/projects/jinflow/policy.webp', alt: { en: 'Leave policy and the days each person has left', vi: 'Chính sách nghỉ và số ngày phép còn lại của từng người' } },
+      ],
       sketch: 'approval',
       source: 'https://example.com/jinflow-source',
     },
