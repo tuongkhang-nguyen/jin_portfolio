@@ -106,7 +106,11 @@ export interface Portfolio {
     /** Thẻ rộng cả hàng, cho ảnh chụp cả màn hình máy tính. Dự án đầu tiên và dự án lẻ cặp tự rộng cả hàng. */
     wide?: boolean;
     sketch: 'web' | 'mobile' | 'api' | 'chat' | 'board' | 'classroom' | 'approval';
+    /** Bản dùng thử có dữ liệu mẫu, ai cũng vào được. */
     demo?: string;
+    /** Trang chính thức. siteNote là điều người xem cần biết trước khi mở, ví dụ cần mã. */
+    site?: string;
+    siteNote?: Text;
     source?: string;
   }[];
 }

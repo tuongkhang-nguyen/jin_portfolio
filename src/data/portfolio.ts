@@ -826,7 +826,12 @@ export const portfolio: Portfolio = {
         { src: '/projects/meyu/kid-pet.webp', alt: { en: 'Pets: warm clothes on, then a visit to the penguin', vi: 'Thú cưng: mặc áo ấm đi thăm chim cánh cụt' } },
       ],
       sketch: 'classroom',
-      demo: 'https://meyu-30rx.onrender.com',
+      demo: 'https://meyu-30rx.onrender.com/demo',
+      site: 'https://meyu-30rx.onrender.com',
+      siteNote: {
+        en: 'The demo has sample data, ready to try. The official site needs a teacher code.',
+        vi: 'Bản demo có sẵn dữ liệu mẫu để dùng thử. Trang chính thức cần mã giáo viên.',
+      },
       source: 'https://github.com/tuongkhang-nguyen/Meyu',
     },
     {

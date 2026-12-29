@@ -15,6 +15,7 @@ const beside = wide && !shots.length;
 const above = wide && shots.length > 0;
 const groups = shots.flatMap((shot, i) => (shot.group ? [{ name: shot.group[lang], from: i }] : []));
 const demo = canShow(project.demo) ? project.demo : '';
+const site = canShow(project.site) ? project.site : '';
 const source = canShow(project.source) ? project.source : '';
 ---
 
@@ -56,12 +57,14 @@ const source = canShow(project.source) ? project.source : '';
         {project.learned && <p class:list={['mt-4 max-w-[58ch]', above && 'lg:max-xl:mt-0']}><strong class="block font-display text-lg leading-tight">{t.learned}</strong>{project.learned[lang]}</p>}
         <p class="mt-4 text-soft">{project.role[lang]}</p>
         <p class="mt-3 font-mono text-[0.95rem]">{project.tech.join(', ')}</p>
-        {(demo || source) && (
+        {(demo || site || source) && (
           <div class="mt-6 flex flex-wrap gap-3">
             {demo && <a class="btn btn-main" href={demo}>{t.demo}<span class="sr-only">: {name}</span>{isSample(demo) && <span class="sample">mẫu</span>}</a>}
+            {site && <a class="btn" href={site}>{t.site}<span class="sr-only">: {name}</span>{isSample(site) && <span class="sample">mẫu</span>}</a>}
             {source && <a class="btn" href={source}>{t.source}<span class="sr-only">: {name}</span>{isSample(source) && <span class="sample">mẫu</span>}</a>}
           </div>
         )}
+        {site && project.siteNote && <p class="mt-3 max-w-[58ch] text-soft">{project.siteNote[lang]}</p>}
       </div>
     </div>
   </div>
