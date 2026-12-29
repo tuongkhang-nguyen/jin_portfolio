@@ -29,67 +29,6 @@ Trang chủ là tranh vẽ căn phòng của tôi. Bấm vào máy tính để b
 
 Nếu có thêm vài phút, bạn có thể mở hai chiếc kệ trong phòng: một bên là các trò chơi thể thao nhỏ, một bên là những cuốn sách tôi đọc.
 
-## Dự án cá nhân
-
-Cả năm dự án đều đang được phát triển tiếp. Ảnh chụp dùng dữ liệu mẫu.
-
-### MeYu
-
-Lớp học trực tuyến dạy tiếng Anh cho trẻ nhỏ qua trò chơi.
-
-Công nghệ: Java, Spring Boot, React, PostgreSQL.
-
-[Xem demo](https://meyu-30rx.onrender.com) · [Xem mã nguồn](https://github.com/tuongkhang-nguyen/Meyu)
-
-<p>
-  <img src="public/projects/meyu/teacher-classroom.webp" width="49%" alt="Màn hình của cô trong trò nhìn hình chọn từ">
-  <img src="public/projects/meyu/game-wheel.webp" width="49%" alt="Trò vòng quay may mắn trên màn hình của bé">
-</p>
-
-### FlowTrack
-
-Quản lý dự án và công việc, có bước nghiệm thu và bảng giờ làm.
-
-Công nghệ: Java, Spring Boot, React, MySQL.
-
-<p>
-  <img src="public/projects/flowtrack/board.webp" width="49%" alt="Bảng Kanban với công việc từ Cần làm đến Hoàn thành">
-  <img src="public/projects/flowtrack/overview.webp" width="49%" alt="Tổng quan dự án với tiến độ và giờ làm của nhóm">
-</p>
-
-### JinFlow
-
-Xử lý đơn từ văn phòng như nghỉ phép, làm thêm giờ; mỗi công ty tự cài đặt các bước duyệt.
-
-Công nghệ: Java, Spring Boot, Flowable, React.
-
-<p>
-  <img src="public/projects/jinflow/detail.webp" width="49%" alt="Đơn làm thêm giờ đang chờ duyệt">
-  <img src="public/projects/jinflow/builder.webp" width="49%" alt="Tạo biểu mẫu cho loại đơn mới">
-</p>
-
-### Jin
-
-Trợ lý tài chính và ghi chú cá nhân trong Telegram.
-
-Công nghệ: TypeScript, Cloudflare Workers.
-
-<p>
-  <img src="public/projects/jin/expense.webp" width="49%" alt="Tin nhắn biên nhận khoản chi và ngân sách trong ngày">
-  <img src="public/projects/jin/net-worth.webp" width="49%" alt="Tin nhắn tổng kết tài sản ròng">
-</p>
-
-### Jin Reader
-
-Ứng dụng đọc truyện không cần mạng, đọc thành tiếng với giọng riêng cho từng nhân vật.
-
-Công nghệ: Svelte, TypeScript.
-
-<p>
-  <img src="public/projects/jin-reader/library.webp" width="49%" alt="Tủ truyện">
-  <img src="public/projects/jin-reader/listening.webp" width="49%" alt="Nghe đọc một chương, câu đang đọc được tô sáng">
-</p>
-
 ## Website được làm như thế nào
 
 Tôi xây trang bằng Astro, TypeScript và Tailwind CSS, đăng trên Vercel. Trang có tiếng Anh và tiếng Việt, dùng được trên máy tính và điện thoại, có chế độ ban ngày và ban đêm.
