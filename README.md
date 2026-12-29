@@ -1,60 +1,103 @@
-# Portfolio
+# Khang Nguyen, Software Developer
 
-Astro 6, Tailwind CSS 4 và TypeScript. Trang tĩnh, song ngữ: `/` là tiếng Anh, `/vi/` là tiếng Việt.
+**English** | [Tiếng Việt](README.vi.md)
 
-Mở đầu là căn phòng. Khi cuộn, khung hình phóng vào màn hình máy tính rồi thành một hệ điều hành nhỏ, mỗi mục là một cửa sổ kéo và thu gọn được.
+This is the source code of my personal portfolio: a website that introduces who I am, what I have worked on and what I can do.
 
-## Chạy trên máy
+### Live website: [https://jinportfolio-brown.vercel.app/](https://jinportfolio-brown.vercel.app/)
 
-Cần Node từ 22.12 và pnpm.
+[Download my CV (PDF)](public/cv-en.pdf)
 
-```sh
-pnpm install
-pnpm dev       # http://localhost:4321
-pnpm build     # kiểm tra kiểu dữ liệu rồi build ra dist/
-pnpm preview   # xem bản build
-```
+[![The portfolio home page: a desk with a computer, a bookshelf, a sports shelf and a cat](docs/cover.webp)](https://jinportfolio-brown.vercel.app/)
 
-## Thay thông tin của bạn
+## About me
 
-- [ ] `src/data/portfolio.ts`: toàn bộ thông tin cá nhân, mỗi nội dung có `vi` và `en`.
-- [ ] `public/cv-vi.pdf` và `public/cv-en.pdf`: nút "Tải CV" tự hiện khi có file.
-- [ ] Ảnh hành trình trong cửa sổ Về tôi: bỏ ảnh vào `public/journey/` rồi thêm vào `photos` của chặng tương ứng trong `src/data/journey.ts`, mỗi ảnh có `src`, `alt` và `caption` hai ngôn ngữ. Ảnh WebP hoặc JPG, cạnh dài khoảng 1600 px, dưới 300 KB. Trên thẻ ảnh được cắt vuông ở giữa, bấm vào thì hiện trọn vẹn. Chặng chưa có ảnh tự hiện hình vẽ.
-- [ ] Dự án chia hai mục trong `portfolio.ts`: `projects` là dự án cá nhân, `companyProjects` là dự án công ty. Dự án công ty không ghi tên khách hàng hay mã nội bộ.
-- [ ] Ảnh dự án: bỏ vào `public/projects/` rồi thêm vào `images` của dự án, mỗi ảnh có `src` và `alt` hai ngôn ngữ. Ảnh tỉ lệ 16:9 là vừa khung nhất. Từ hai ảnh trở lên sẽ có nút chuyển ảnh, `alt` hiện làm chú thích. Thêm `group` vào ảnh đầu mỗi nhóm để có nút nhảy tới nhóm đó.
-- [ ] Dự án còn làm tiếp: để `ongoing: true` thì thanh tiêu đề có nhãn "Đang phát triển". Xong thì xóa dòng đó.
-- [ ] Ảnh dự án chụp cả màn hình máy tính: thêm `wide: true` để thẻ rộng cả hàng, chữ trong ảnh mới đọc được.
-- [ ] Link dự án: điền `demo` và `source` khi dự án đã công khai.
-- [ ] Căn phòng, mục `room` trong `portfolio.ts`:
-  - `photo`: bỏ ảnh của bạn vào `public/` rồi điền `'/toi.jpg'`. Ảnh dọc tỉ lệ 4:5 là vừa khung nhất.
-  - `idols`: hai khung trên kệ sách. Mặc định vẽ áo đấu theo tên, số và màu, thêm `image: '/ten-anh.jpg'` nếu muốn thay bằng ảnh.
-  - `books`: hai thể loại trên hai gáy sách dày trong tủ, viết cả hai ngôn ngữ.
-- [x] Tủ sách, mục `library`: sách thật, lấy từ Instagram triple_tea2 và hai video TikTok của sugar_tea02. Mỗi cuốn chỉ cần `title` và `author`, còn `year`, `note` không bắt buộc. `note` là phần giới thiệu ngắn 2-3 câu, hiện khi mở sách. Thêm bao nhiêu cuốn hay thể loại cũng được: mỗi thể loại một màu bìa, sách tự xuống hàng. Thêm `favourite: true` cho vài cuốn bạn thích nhất: mới mở tủ chỉ bày những cuốn này (tới 7 cuốn thì một hàng, nhiều hơn thì tự chia hai hàng), bấm "Xem cả tủ sách" mới hiện đủ. Muốn tạm ẩn tủ sách thì đổi `sample` thành `true`.
-  - `authors`: tác giả ở kệ dưới, chưa có ảnh thì hiện chữ cái đầu của tên. Tác giả đã mất thì thêm `late: true`, ảnh tự thành đen trắng. Tên phải viết giống `author` của sách thì bấm vào ảnh mới lọc được. Bỏ ảnh dọc 4:5 vào `public/authors/` rồi điền `photo`. Trang công khai nên hãy dùng ảnh được phép dùng lại, ví dụ trên Wikimedia Commons; ảnh ghi CC BY thì phải ghi tên người chụp trên trang.
-  - Ảnh dùng lại tự do (Wikimedia Commons, đã cắt): Christie của Joop van Bilsen / Anefo (CC0), Murakami của Ministerio de Cultura y Patrimonio Ecuador. Tác giả không lộ mặt thì dùng `/authors/an-mat.svg`, hình bóng người tự vẽ.
-  - Ảnh còn bản quyền, chỉ dùng cho trang cá nhân, gỡ nếu chủ ảnh yêu cầu: Higashino (The Hollywood Reporter, qua Wikipedia tiếng Anh), Minato Kanae (© Ayako Shumobayashi, trang Hachette), Tử Kim Trần (Bắc Kinh Nhật báo), Chan Ho-Kei (陳嘉元, HK01), Hae Min (© Myeonghak Jang, trang Penguin Random House).
-- [ ] `email`, `links`, `demo`, `source`: đang là mẫu (chứa `example.com`). Mẫu chỉ hiện khi chạy `pnpm dev`, kèm nhãn "mẫu", còn bản build tự ẩn. Thay bằng thông tin thật là hiện.
+- **Experience:** 2+ years building enterprise software for the Japanese market at Individual Systems Vietnam (IVS), including 6 months onsite in Tokyo.
+- **Main skills:** Java, JavaScript, SQL, Oracle and Intra-mart at work; Spring Boot, React and TypeScript in my own projects.
+- **Education:** Engineering Degree in Information Technology, HUTECH, GPA 3.4/4.0.
+- **Languages:** Vietnamese, English (TOEIC 795/990), Japanese (self-studying, around JLPT N4).
+- **Status:** based in Ho Chi Minh City and open to new roles.
 
-## Sửa giao diện
+## What you will find on the website
 
-- `src/data/ui.ts`: chữ trên nút và tiêu đề mục.
-- `src/styles/global.css`: màu bên trong màn hình (ngày và đêm), nằm ở đầu file.
-- `src/layouts/Base.astro`: màu căn phòng theo từng giờ. Trời tối từ 18:00 đến 5:30. Xem thử giờ khác bằng cách thêm `?gio=17.5` vào địa chỉ.
-- `src/components/Room.astro` và `Cat.astro`: tranh căn phòng và con mèo. Câu dưới lời chào (`tagline`) và ba con số trên màn hình máy tính (`facts`) sửa ở `portfolio.ts`.
-- `src/scripts/room.ts`: cảnh phóng vào màn hình, mắt mèo. Vào trong rồi thì cuộn lên không ra lại căn phòng, chỉ ra bằng nút trên menu.
-- `src/components/Deck.astro` và `src/scripts/settings.ts`: bàn phím điều khiển trên bàn, sáu phím là sáu cài đặt của trang (ngày, đêm, theo giờ thật, ngôn ngữ, hiệu ứng, toàn màn hình).
-- `src/components/Sports.astro`: góc thể thao. Mỗi lúc một môn tràn màn hình, chọn môn bằng dụng cụ trên kệ gỗ. Hình của từng sân nằm ở `src/components/sports`, luật chơi ở tệp cùng tên trong `src/scripts/sports` (`kit.ts` là đồ dùng chung: lò xo, mảnh vụn, mặt mèo; `index.ts` lo đổi sân và vuốt chạm). Thế cờ nằm ở `PUZZLES` trong `chess.ts`, mỗi thế phải có đúng một nước chiếu hết. Bảng quảng cáo quanh sân bóng tự lấy tên các dự án cá nhân.
-- `src/components/Journey.astro`, `StopArt.astro` và `src/scripts/journey.ts`: bản đồ hành trình, hình vẽ cho chặng chưa có ảnh, máy bay và khung phóng to ảnh.
-- `src/components/Skills.astro`: cửa sổ Kỹ năng và các biểu tượng. 12 kỹ năng hiện sẵn (`topSkills`) và bảng đầy đủ mở đè lên trang (`skills`) sửa ở `portfolio.ts`.
-- `src/scripts/nook.ts`: cảnh máy quay lại gần, mở và đóng, dùng chung cho tủ sách và góc thể thao.
-- `src/components/Library.astro` và `src/scripts/library.ts`: tủ sách. Màu của từng thể loại nằm ở `bookLook.ts`.
-- `src/scripts/desktop.ts`: kéo, thu gọn cửa sổ, soạn email.
-- `src/assets/og-room.png`: nền của ảnh hiện ra khi chia sẻ link. Tên và vị trí được tự ghép vào lúc build.
+The home page is a drawing of my room. Click the computer to step into its screen, where each topic opens as a window:
 
-## Đưa lên Vercel
+- **About me:** my journey from university to Tokyo, on a map with photos.
+- **Experience:** my roles and the company projects I took part in, described without confidential details.
+- **Projects:** the products I build in my own time, with screenshots.
+- **Contact:** email, GitHub and LinkedIn.
 
-1. Đẩy thư mục này lên một repo GitHub.
-2. Trên vercel.com, chọn Add New > Project và chọn repo. Vercel tự nhận ra Astro.
-3. Dùng tên miền riêng thì thêm biến môi trường `SITE_URL`, ví dụ `https://tenban.dev`.
+Have a few more minutes? The shelves in the room open too: one holds small sports games, the other the books I read.
 
-[vercel.json](vercel.json) cho trình duyệt nhớ ảnh trong `public/projects`, `public/authors` và `public/journey` một ngày để lần sau mở nhanh. Thay ảnh mà muốn người xem cũ thấy ngay thì đặt tên file mới.
+## My personal projects
+
+All five are still being developed. Screenshots use sample data.
+
+### MeYu
+
+An online classroom for teaching English to young children through games.
+
+Built with: Java, Spring Boot, React, PostgreSQL.
+
+[Try the demo](https://meyu-30rx.onrender.com) · [View the code](https://github.com/tuongkhang-nguyen/Meyu)
+
+<p>
+  <img src="public/projects/meyu/teacher-classroom.webp" width="49%" alt="The teacher’s screen during a picture-and-word game">
+  <img src="public/projects/meyu/game-wheel.webp" width="49%" alt="The lucky wheel game on a child’s screen">
+</p>
+
+### FlowTrack
+
+A project and task tracker with a review step and timesheets.
+
+Built with: Java, Spring Boot, React, MySQL.
+
+<p>
+  <img src="public/projects/flowtrack/board.webp" width="49%" alt="Kanban board with tasks from To do to Done">
+  <img src="public/projects/flowtrack/overview.webp" width="49%" alt="Project overview with progress and team hours">
+</p>
+
+### JinFlow
+
+Office requests such as leave and overtime, with approval steps each company sets up itself.
+
+Built with: Java, Spring Boot, Flowable, React.
+
+<p>
+  <img src="public/projects/jinflow/detail.webp" width="49%" alt="An overtime request waiting for approval">
+  <img src="public/projects/jinflow/builder.webp" width="49%" alt="Setting up a new request form">
+</p>
+
+### Jin
+
+A personal finance and notes assistant inside Telegram.
+
+Built with: TypeScript, Cloudflare Workers.
+
+<p>
+  <img src="public/projects/jin/expense.webp" width="49%" alt="Expense receipt and daily budget messages">
+  <img src="public/projects/jin/net-worth.webp" width="49%" alt="Net worth summary message">
+</p>
+
+### Jin Reader
+
+An ebook reader that works offline and reads aloud with a voice for each character.
+
+Built with: Svelte, TypeScript.
+
+<p>
+  <img src="public/projects/jin-reader/library.webp" width="49%" alt="The book library">
+  <img src="public/projects/jin-reader/listening.webp" width="49%" alt="Listening to a chapter, with the current line highlighted">
+</p>
+
+## How this website is made
+
+I built it with Astro, TypeScript and Tailwind CSS, and it is hosted on Vercel. It is available in English and Vietnamese, works on computers and phones, and has day and night modes.
+
+For developers: the setup and editing guide is in [docs/huong-dan.md](docs/huong-dan.md) (in Vietnamese).
+
+## Contact
+
+- Email: [tuongkhangit@gmail.com](mailto:tuongkhangit@gmail.com)
+- LinkedIn: [nguyentuongkhang](https://www.linkedin.com/in/nguyentuongkhang/)
+- GitHub: [tuongkhang-nguyen](https://github.com/tuongkhang-nguyen)

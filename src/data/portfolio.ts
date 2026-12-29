@@ -45,7 +45,7 @@ export const portfolio: Portfolio = {
    */
   library: {
     sample: false,
-    // late: true là tác giả đã mất, ảnh hiện đen trắng. Tác giả không lộ mặt thì dùng an-mat.svg. Nguồn ảnh ghi trong README.
+    // late: true là tác giả đã mất, ảnh hiện đen trắng. Tác giả không lộ mặt thì dùng an-mat.svg. Nguồn ảnh ghi trong docs/huong-dan.md.
     authors: [
       { name: 'Keigo Higashino', photo: '/authors/higashino.webp', late: true },
       { name: 'Minato Kanae', photo: '/authors/kanae.webp' },
