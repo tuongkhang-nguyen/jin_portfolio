@@ -19,6 +19,7 @@ pnpm preview   # xem bản build
 
 - [ ] `src/data/portfolio.ts`: toàn bộ thông tin cá nhân, mỗi nội dung có `vi` và `en`.
 - [ ] `public/cv-vi.pdf` và `public/cv-en.pdf`: nút "Tải CV" tự hiện khi có file.
+- [ ] Ảnh hành trình trong cửa sổ Về tôi: bỏ ảnh vào `public/journey/` rồi thêm vào `photos` của chặng tương ứng trong `src/data/journey.ts`, mỗi ảnh có `src`, `alt` và `caption` hai ngôn ngữ. Ảnh WebP hoặc JPG, cạnh dài khoảng 1600 px, dưới 300 KB. Trên thẻ ảnh được cắt vuông ở giữa, bấm vào thì hiện trọn vẹn. Chặng chưa có ảnh tự hiện hình vẽ.
 - [ ] Dự án chia hai mục trong `portfolio.ts`: `projects` là dự án cá nhân, `companyProjects` là dự án công ty. Dự án công ty không ghi tên khách hàng hay mã nội bộ.
 - [ ] Ảnh dự án: bỏ vào `public/projects/` rồi thêm vào `images` của dự án, mỗi ảnh có `src` và `alt` hai ngôn ngữ. Ảnh tỉ lệ 16:9 là vừa khung nhất. Từ hai ảnh trở lên sẽ có nút chuyển ảnh, `alt` hiện làm chú thích. Thêm `group` vào ảnh đầu mỗi nhóm để có nút nhảy tới nhóm đó.
 - [ ] Dự án còn làm tiếp: để `ongoing: true` thì thanh tiêu đề có nhãn "Đang phát triển". Xong thì xóa dòng đó.
@@ -39,10 +40,12 @@ pnpm preview   # xem bản build
 - `src/data/ui.ts`: chữ trên nút và tiêu đề mục.
 - `src/styles/global.css`: màu bên trong màn hình (ngày và đêm), nằm ở đầu file.
 - `src/layouts/Base.astro`: màu căn phòng theo từng giờ. Trời tối từ 18:00 đến 5:30. Xem thử giờ khác bằng cách thêm `?gio=17.5` vào địa chỉ.
-- `src/components/Room.astro` và `Cat.astro`: tranh căn phòng và con mèo. Câu dưới lời chào (`tagline`), câu giới thiệu ngắn (`pitch`) và bốn dòng trên màn hình máy tính (`facts`) sửa ở `portfolio.ts`.
+- `src/components/Room.astro` và `Cat.astro`: tranh căn phòng và con mèo. Câu dưới lời chào (`tagline`) và ba con số trên màn hình máy tính (`facts`) sửa ở `portfolio.ts`.
 - `src/scripts/room.ts`: cảnh phóng vào màn hình, mắt mèo. Vào trong rồi thì cuộn lên không ra lại căn phòng, chỉ ra bằng nút trên menu.
 - `src/components/Deck.astro` và `src/scripts/settings.ts`: bàn phím điều khiển trên bàn, sáu phím là sáu cài đặt của trang (ngày, đêm, theo giờ thật, ngôn ngữ, hiệu ứng, toàn màn hình).
 - `src/components/Sports.astro`: góc thể thao. Mỗi lúc một môn tràn màn hình, chọn môn bằng dụng cụ trên kệ gỗ. Hình của từng sân nằm ở `src/components/sports`, luật chơi ở tệp cùng tên trong `src/scripts/sports` (`kit.ts` là đồ dùng chung: lò xo, mảnh vụn, mặt mèo; `index.ts` lo đổi sân và vuốt chạm). Thế cờ nằm ở `PUZZLES` trong `chess.ts`, mỗi thế phải có đúng một nước chiếu hết. Bảng quảng cáo quanh sân bóng tự lấy tên các dự án cá nhân.
+- `src/components/Journey.astro`, `StopArt.astro` và `src/scripts/journey.ts`: bản đồ hành trình, hình vẽ cho chặng chưa có ảnh, máy bay và khung phóng to ảnh.
+- `src/components/Skills.astro`: cửa sổ Kỹ năng và các biểu tượng. 12 kỹ năng hiện sẵn (`topSkills`) và bảng đầy đủ mở đè lên trang (`skills`) sửa ở `portfolio.ts`.
 - `src/scripts/nook.ts`: cảnh máy quay lại gần, mở và đóng, dùng chung cho tủ sách và góc thể thao.
 - `src/components/Library.astro` và `src/scripts/library.ts`: tủ sách. Màu của từng thể loại nằm ở `bookLook.ts`.
 - `src/scripts/desktop.ts`: kéo, thu gọn cửa sổ, soạn email.
@@ -54,4 +57,4 @@ pnpm preview   # xem bản build
 2. Trên vercel.com, chọn Add New > Project và chọn repo. Vercel tự nhận ra Astro.
 3. Dùng tên miền riêng thì thêm biến môi trường `SITE_URL`, ví dụ `https://tenban.dev`.
 
-[vercel.json](vercel.json) cho trình duyệt nhớ ảnh trong `public/projects` và `public/authors` một ngày để lần sau mở nhanh. Thay ảnh mà muốn người xem cũ thấy ngay thì đặt tên file mới.
+[vercel.json](vercel.json) cho trình duyệt nhớ ảnh trong `public/projects`, `public/authors` và `public/journey` một ngày để lần sau mở nhanh. Thay ảnh mà muốn người xem cũ thấy ngay thì đặt tên file mới.

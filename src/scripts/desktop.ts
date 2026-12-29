@@ -39,6 +39,8 @@ for (const win of windows) {
     bar.setPointerCapture(event.pointerId);
     win.toggleAttribute('data-dragging', true);
     const reach = innerWidth - 120 - homeLeft;
+    // Nội dung được thu nhỏ (--os-zoom), nên đổi quãng đường của chuột sang thước đo bên trong
+    const zoom = win.currentCSSZoom ?? 1;
 
     const move = (e: PointerEvent) => {
       // Luôn chừa lại một phần thanh tiêu đề trong màn hình
@@ -46,7 +48,7 @@ for (const win of windows) {
       const y = e.clientY - startY;
       win.dataset.x = String(x);
       win.dataset.y = String(y);
-      win.style.translate = `${x}px ${y}px`;
+      win.style.translate = `${x / zoom}px ${y / zoom}px`;
       if (tidy) tidy.hidden = false;
     };
     bar.addEventListener('pointermove', move);
@@ -102,6 +104,36 @@ if (copy) {
 
 
 /* ---------- Xem ảnh dự án ---------- */
+const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
+const large = viewer?.querySelector<HTMLImageElement>('[data-viewer-image]');
+/** Bộ ảnh đang mở trong khung lớn, và việc cần làm khi đổi ảnh để khung nhỏ trên trang đi theo. */
+let album: { images: HTMLImageElement[]; at: number; follow: (at: number) => void } | undefined;
+const enlarge = (at: number) => {
+  if (!viewer || !large || !album) return;
+  const { images } = album;
+  album.at = (at + images.length) % images.length;
+  const image = images[album.at];
+  large.src = image.src;
+  large.alt = image.alt;
+  viewer.querySelector('[data-viewer-caption]')!.textContent = image.alt;
+  viewer.querySelector('[data-viewer-count]')!.textContent = `${album.at + 1}/${images.length}`;
+  large.parentElement!.scrollLeft = 0;
+  if (!viewer.open) viewer.showModal();
+};
+if (viewer) {
+  viewer.querySelectorAll<HTMLButtonElement>('[data-viewer-step]').forEach((button) =>
+    button.addEventListener('click', () => album && enlarge(album.at + Number(button.dataset.viewerStep))));
+  viewer.querySelector('[data-viewer-close]')?.addEventListener('click', () => viewer.close());
+  // Bấm ra ngoài ảnh cũng đóng. Phím Esc do <dialog> tự lo.
+  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', (event) => {
+    const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!way || !album) return;
+    event.preventDefault();
+    enlarge(album.at + way);
+  });
+  viewer.addEventListener('close', () => album?.follow(album.at));
+}
 for (const shots of document.querySelectorAll<HTMLElement>('[data-shots]')) {
   const row = shots.querySelector<HTMLElement>('.shots-row');
   const count = shots.querySelector('[data-count]');
@@ -127,6 +159,12 @@ for (const shots of document.querySelectorAll<HTMLElement>('[data-shots]')) {
     button.addEventListener('click', () => show((current() + Number(button.dataset.step) + total) % total)),
   );
   for (const group of groups) group.addEventListener('click', () => show(Number(group.dataset.from)));
+  const zoom = (at: number) => {
+    album = { images, at, follow: (now) => row.scrollTo({ left: now * row.clientWidth, behavior: 'instant' }) };
+    enlarge(at);
+  };
+  shots.querySelector('[data-zoom]')?.addEventListener('click', () => zoom(current()));
+  images.forEach((image, i) => image.addEventListener('click', () => zoom(i)));
 }
 
 export {};

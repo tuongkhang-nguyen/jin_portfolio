@@ -1,0 +1,52 @@
+---
+import type { Stop } from '../data/journey';
+// Hình vẽ thay cho ảnh khi một chặng trên bản đồ hành trình chưa có ảnh. Cùng nét với Sketch.astro.
+const { kind } = Astro.props as { kind: Stop['id'] };
+---
+
+<svg viewBox="0 0 360 200" class="block w-full" aria-hidden="true" stroke="#1b1626" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+  {kind === 'hutech' && (
+    <>
+      <rect x="-5" y="-5" width="370" height="210" fill="#8fd0ff" stroke="none" /><rect x="-5" y="166" width="370" height="40" fill="#c8f169" />
+      <g fill="#fff" stroke="none"><ellipse cx="62" cy="48" rx="26" ry="9" /><ellipse cx="72" cy="41" rx="15" ry="9" /></g>
+      <path d="M84 96h192v70H84z" fill="#fff8ea" /><path d="M72 96 180 52l108 44z" fill="#ff7a59" /><circle cx="180" cy="80" r="8" fill="#ffd75e" />
+      {[104, 136, 212, 244].map((x) => <rect x={x} y="108" width="14" height="58" fill="#fff" />)}
+      <path d="M164 166v-38a16 16 0 0 1 32 0v38z" fill="#b9a4f4" />
+      <g transform="translate(300 128) rotate(-8)"><path d="M-22 4v15q22 13 44 0V4z" fill="#3b3252" /><path d="M0-16 40 0 0 16-40 0z" fill="#1b1626" /><path d="M0 0l27 7v20" fill="none" stroke="#ffd75e" /><circle cx="27" cy="29" r="3.500" fill="#ffd75e" stroke="none" /></g>
+    </>
+  )}
+  {kind === 'ivs' && (
+    <>
+      <rect x="-5" y="-5" width="370" height="210" fill="#ffd75e" stroke="none" /><rect x="-5" y="164" width="370" height="42" fill="#c9774a" />
+      <rect x="94" y="42" width="172" height="112" rx="9" fill="#2f3f4b" /><rect x="104" y="52" width="152" height="92" rx="4" fill="#1b1626" />
+      <g stroke-width="7"><path d="M118 70h34" stroke="#ffa9c6" /><path d="M164 70h50" stroke="#fff8ea" /><path d="M130 88h50" stroke="#8fd0ff" /><path d="M192 88h28" stroke="#c8f169" /><path d="M130 106h28" stroke="#ffd75e" /><path d="M170 106h58" stroke="#fff8ea" /><path d="M118 124h22" stroke="#ffa9c6" /></g>
+      <path d="M78 154h204l10 16H68z" fill="#fff8ea" />
+      <path d="M298 0v52M322 0v52" stroke="#ff7a59" stroke-width="5" /><rect x="282" y="52" width="56" height="70" rx="7" fill="#fff" /><circle cx="310" cy="78" r="11" fill="#b9a4f4" /><path d="M296 101h28M302 111h16" />
+      <path d="M26 128h34v26a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#fff" /><path d="M60 136h5a8 8 0 0 1 0 16h-5M37 118q-5-7 0-13M49 118q-5-7 0-13" fill="none" />
+    </>
+  )}
+  {kind === 'tokyo' && (
+    <>
+      <rect x="-5" y="-5" width="370" height="210" fill="#ffc9da" stroke="none" /><circle cx="286" cy="52" r="24" fill="#ffd75e" stroke="none" />
+      <path d="M-10 172 66 84q10-10 20 0l80 88z" fill="#b9a4f4" /><path d="M52 100 66 84q10-10 20 0l15 16-11 8-13-7-12 8z" fill="#fff" />
+      <g fill="#fff8ea"><path d="M206 172v-46h34v46zM240 172v-68h30v68zM270 172v-38h40v38zM310 172v-58h34v58z" /></g>
+      <g fill="#8fd0ff" stroke="none">{[[214, 136], [226, 136], [214, 150], [226, 150], [248, 114], [258, 114], [248, 128], [258, 128], [248, 142], [258, 142], [280, 144], [294, 144], [318, 124], [330, 124], [318, 138], [330, 138]].map(([x, y]) => <rect x={x} y={y} width="6" height="8" />)}</g>
+      <path d="M180 10v24" stroke-width="4" /><path d="M174 34h12l7 50h-26z" fill="#ff5b3d" /><path d="M167 84h26l25 88h-20q-18-34-36 0h-20z" fill="#ff5b3d" />
+      <path d="M171 54h18M169 68h22M160 110h40M153 132h54" stroke="#fff" stroke-width="5" /><path d="M174 34h12l7 50 25 88h-20q-18-34-36 0h-20l25-88z" fill="none" />
+      <rect x="161" y="80" width="38" height="11" rx="3" fill="#fff" /><rect x="170" y="44" width="20" height="7" rx="2" fill="#fff" />
+      <rect x="-5" y="172" width="370" height="34" fill="#c8f169" />
+      <g fill="#ff8fb3" stroke="none">{[[28, 40], [118, 28], [142, 66], [232, 34], [330, 92], [240, 84]].map(([x, y], i) => <ellipse cx={x} cy={y} rx="5" ry="3" transform={`rotate(${i * 40} ${x} ${y})`} />)}</g>
+    </>
+  )}
+  {kind === 'now' && (
+    <>
+      <rect x="-5" y="-5" width="370" height="210" fill="#b9a4f4" stroke="none" />
+      <path d="M20 160v-44h30v-22h26v66zM284 160v-58h7V78h8V54h7V34h6v20h7v24h8v24h7v58z" fill="#8f78e8" stroke="none" />
+      <rect x="-5" y="158" width="370" height="48" fill="#c9774a" />
+      <path d="M166 134h28l5 30h-38z" fill="#23303a" /><rect x="138" y="160" width="84" height="10" rx="5" fill="#23303a" /><rect x="88" y="24" width="184" height="116" rx="11" fill="#23303a" /><rect x="98" y="34" width="164" height="96" rx="4" fill="#fff" />
+      <path d="M98 38a4 4 0 0 1 4-4h156a4 4 0 0 1 4 4v14H98z" fill="#c8f169" />
+      <circle cx="180" cy="90" r="25" fill="#2fae6b" /><path d="m168 91 8 8 16-17" fill="none" stroke="#fff" stroke-width="6" />
+      <rect x="292" y="140" width="28" height="30" rx="4" fill="#ff7a59" /><path d="M306 140q-2-20-16-26M306 140q0-24 14-32M306 140v-24" fill="none" stroke="#1f7a4c" stroke-width="5" />
+    </>
+  )}
+</svg>

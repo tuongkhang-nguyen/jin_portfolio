@@ -1,0 +1,58 @@
+---
+/** Bên trong cửa sổ Ngoài giờ làm: mỗi sở thích một ô hình. Ô có `nook` bấm vào thì mở góc thể thao hoặc tủ sách. */
+import Art from './OffworkArt.astro';
+import { portfolio as p } from '../data/portfolio';
+import { hasLibrary } from '../data/sample';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const items = p.offwork.map((item) => ({ ...item, nook: item.nook === 'library' && !hasLibrary ? undefined : item.nook }));
+---
+
+<ul class="hobbies">
+  {items.map((item) => (
+    <li class:list={['hobby', item.nook && 'opens', item.art === 'books' && 'beside']}>
+      <div class="scene-art"><Art kind={item.art} lang={lang} /></div>
+      <div class="words">
+        <h3 class="text-xl leading-tight">{item.title[lang]}</h3>
+        <p>{item.text[lang]}</p>
+        {item.nook && <a class="underlink" href={`#${item.nook}`} data-open-nook={item.nook}>{item.nook === 'library' ? t.openLibrary : t.openSports}</a>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .hobbies { --rim: var(--edge); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; padding: 1.1rem; }
+  :global([data-theme='dark']) .hobbies { --rim: #7566a8; }
+  .hobby { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--rim); border-radius: 12px; }
+  .opens { grid-column: 1 / -1; }
+  /* Chữ cao hơn hình thì mặt kệ gỗ dày thêm, không hở nền */
+  .opens .scene-art { background: #a85c35; }
+  .scene-art { overflow: hidden; border-bottom: 2px solid var(--rim); }
+  .scene-art :global(svg) { display: block; width: 100%; }
+  .words { flex: 1; padding: 0.6rem 0.8rem 0.65rem; line-height: 1.4; }
+  /* Hình bên trái, chữ bên phải: ô sách, và cả ô thể thao khi cửa sổ rộng */
+  .beside { flex-direction: row; align-items: stretch; }
+  .beside .scene-art { flex: 0 0 42%; border-bottom: 0; border-right: 2px solid var(--rim); }
+  .beside .words { align-self: center; }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .opens { flex-direction: row; }
+    .opens .scene-art { flex: 0 0 58%; border-bottom: 0; border-right: 2px solid var(--rim); }
+    .opens.beside .scene-art { flex-basis: 32%; }
+    .opens .words { align-self: center; }
+  }
+  .words a { display: inline-block; margin-top: 0.35rem; }
+  /* Cả ô là vùng bấm của link bên trong */
+  .words a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+  .words a:focus-visible { outline: none; }
+  .words a:focus-visible::after { outline: 3px solid #e2431e; outline-offset: -5px; }
+  :global([data-theme='dark']) .words a:focus-visible::after { outline-color: #ffd75e; }
+  .opens:hover { background: var(--hover); }
+  /* Rê chuột thì đồ vật nhún lên lần lượt */
+  .scene-art :global(.item) { transition: translate 0.25s; }
+  .hobby:hover .scene-art :global(.item) { translate: 0 -5px; }
+  .hobby:hover .scene-art :global(.item:nth-of-type(even)) { transition-delay: 0.08s; }
+</style>

@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/(projects|authors|og)/(.*)",
+      "source": "/(projects|authors|journey|og)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

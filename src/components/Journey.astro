@@ -1,0 +1,171 @@
+---
+/**
+ * Bản đồ hành trình trong cửa sổ Về tôi. Nội dung và ảnh nằm ở src/data/journey.ts, phần xử lý ở src/scripts/journey.ts.
+ * Màn hình rộng: bản đồ có ghim số và danh sách chặng, bấm bên nào cũng mở cùng một thẻ. Điện thoại: chỉ còn danh sách dọc.
+ */
+import { existsSync } from 'node:fs';
+import StopArt from './StopArt.astro';
+import { HOME, ISLANDS, JAPAN, LAND, parked, PLANE, ROUTE, TOKYO, VIETNAM } from './journeyMap';
+import { journey, type Stop } from '../data/journey';
+import { ui } from '../data/ui';
+import type { Lang } from '../data/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const FIRST: Stop['id'] = 'tokyo';
+
+// Ảnh nào chưa có file thì bỏ qua, chặng đó hiện hình vẽ sẵn
+const stops = journey.map((stop, i) => ({
+  ...stop,
+  number: i + 1,
+  open: stop.id === FIRST,
+  photos: stop.photos.filter(({ src }) => {
+    const found = existsSync(`public${src}`);
+    if (!found) console.warn(`[journey] Không thấy ảnh public${src}`);
+    return found;
+  }),
+}));
+
+/** Ghim đặt lệch ra ngoài cho dễ bấm và không che nước Nhật, có dây nối về đúng thành phố. */
+const PINS: Record<Stop['id'], number[]> = { hutech: [68, 366], ivs: [82, 474], tokyo: [610, 240], now: [172, 484] };
+---
+
+<div class="journey" data-journey>
+  <h3 class="sr-only">{t.journey}</h3>
+
+  <div class="map" data-map role="group" aria-label={t.journeyMap}>
+    <svg viewBox="0 0 700 540" aria-hidden="true">
+      <mask id="flown" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="540"><path data-trail d={ROUTE} pathLength="1" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="1 1" /></mask>
+      <g class="waves"><path d="M430 420q9-8 18 0t18 0 18 0M430 330q9-8 18 0t18 0 18 0M560 440q9-8 18 0t18 0 18 0M560 330q9-8 18 0t18 0 18 0M400 505q9-8 18 0t18 0 18 0M470 60q9-8 18 0t18 0 18 0" /></g>
+      <path class="land" d={LAND} />
+      <path class="country" d={VIETNAM} fill="#ffd75e" /><path class="country" d={JAPAN} fill="#ff9dbd" />
+      {ISLANDS.map((group) => (
+        <g data-islands={group.name}>
+          {group.dots.map(([cx, cy, r]) => <circle class="island" cx={cx} cy={cy} r={r} />)}
+          <text class="spine city" x={group.label[0]} y={group.label[1]}>{group.name}</text>
+        </g>
+      ))}
+      <path class="tie" d={stops.map(({ id }) => `M${(id === 'tokyo' ? TOKYO : HOME).join(' ')}L${PINS[id].join(' ')}`).join('')} />
+      <path class="route" data-route d={ROUTE} mask="url(#flown)" />
+      {[HOME, TOKYO].map(([x, y]) => <circle class="spot" cx={x} cy={y} r="7" />)}
+      <text class="spine city" x={HOME[0] + 15} y={HOME[1] + 5}>{lang === 'vi' ? 'TP.HCM' : 'HCMC'}</text>
+      <g data-plane transform={parked}><path class="plane" d={PLANE} /></g>
+    </svg>
+    {stops.map((stop) => (
+      <button type="button" class:list={['pin', stop.id === 'tokyo' && 'big']} style={`left:${(PINS[stop.id][0] / 7).toFixed(2)}%;top:${(PINS[stop.id][1] / 5.4).toFixed(2)}%`} data-open-stop={stop.id} aria-pressed={stop.open ? 'true' : 'false'} aria-controls={`stop-${stop.id}`}>
+        <span class="dot" aria-hidden="true">{stop.number}</span>
+        <span class="tab"><span class:list={[stop.id === 'tokyo' ? 'name' : 'sr-only']}>{stop.place[lang]}<span class="sr-only">, </span></span>{stop.period[lang]}</span>
+      </button>
+    ))}
+  </div>
+
+  <ol class="stops">
+    {stops.map((stop) => (
+      <li data-stop={stop.id} data-open={stop.open ? '' : undefined}>
+        {stop.id === 'tokyo' && <svg class="rail-plane" viewBox="-24 -20 48 40" aria-hidden="true"><path class="plane" d={PLANE} transform="rotate(90)" /></svg>}
+        <h4>
+          <button type="button" class="row" data-open-stop={stop.id} aria-expanded={stop.open ? 'true' : 'false'} aria-controls={`stop-${stop.id}`}>
+            <span class="dot" aria-hidden="true">{stop.number}</span>
+            <span><span class="when">{stop.period[lang]}, {stop.place[lang]}</span> <span class="what">{stop.text[lang]}</span></span>
+          </button>
+        </h4>
+        <div class="card" id={`stop-${stop.id}`} hidden={!stop.open}>
+          {stop.photos.length ? (
+            <ul class="photos" data-count={Math.min(stop.photos.length, 3)}>
+              {stop.photos.map((photo) => (
+                <li><button type="button" class="polaroid" data-photo aria-label={`${t.enlarge}: ${photo.alt[lang]}`}>
+                  <img src={photo.src} alt={photo.alt[lang]} width="600" height="600" loading="lazy" decoding="async" /><span>{photo.caption[lang]}</span>
+                </button></li>
+              ))}
+            </ul>
+          ) : <div class="drawing"><StopArt kind={stop.id} /></div>}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  {stops.some((stop) => stop.photos.length) && (
+    <dialog class="lightbox" data-lightbox aria-label={t.journey}>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <button type="button" class="btn" data-close>{t.closePhoto}</button>
+    </dialog>
+  )}
+</div>
+
+<style>
+  .journey { --sea: #a9dcff; --land: #d9f0ff; --line: #1b1626; --rim: var(--edge); display: grid; gap: 1.5rem; }
+  :global([data-theme='dark']) .journey { --sea: #1b2650; --land: #2b3a70; --line: #0e0a1a; --rim: #7566a8; }
+  @media (min-width: 64rem) { .journey { grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; } }
+
+  .map { position: relative; aspect-ratio: 700 / 540; border: 2px solid var(--rim); border-radius: 14px; background: var(--sea); }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; }
+  .land { fill: var(--land); stroke: var(--land); stroke-width: 4; stroke-linejoin: round; }
+  .country { stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+  .island { fill: #ffd75e; stroke: var(--line); stroke-width: 1.8; }
+  .waves path { fill: none; stroke: var(--land); stroke-width: 4; stroke-linecap: round; }
+  .tie { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  .route { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 11 10; }
+  .spot { fill: #ff7a59; stroke: var(--ink); stroke-width: 2.5; }
+  .city { fill: var(--ink); font-size: 18px; stroke: var(--sea); stroke-width: 5; paint-order: stroke; stroke-linejoin: round; }
+  .plane { fill: #fff; stroke: #1b1626; stroke-width: 2.5; stroke-linejoin: round; }
+
+  .dot { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid #1b1626; border-radius: 50%; background: #fff; color: #1b1626; font: 800 1.3rem / 1 var(--font-display); padding-top: 0.15em; transition: background-color 0.2s, box-shadow 0.2s; }
+  .pin { position: absolute; display: grid; justify-items: center; width: 2.75rem; height: 2.75rem; translate: -50% -50%; border-radius: 50%; }
+  .pin .dot { box-shadow: 0 3px 0 #1b1626; }
+  .pin .tab { position: absolute; top: calc(100% - 0.45rem); border: 2px solid #1b1626; border-radius: 0.5rem; background: #fff8ea; color: #1b1626; padding: 0.12rem 0.45rem 0.02rem; font: 700 0.85rem / 1.3 var(--font-display); white-space: nowrap; }
+  .pin.big { width: 4rem; height: 4rem; z-index: 1; }
+  .pin.big .dot { width: 4rem; height: 4rem; border-width: 3px; font-size: 2rem; }
+  .pin.big .tab { text-align: center; }
+  .name { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+  .pin:hover .dot, .row:hover .dot { background: #ffd75e; }
+  .pin[aria-pressed='true'] .dot, [data-open] .row .dot { background: #ff7a59; }
+  .pin[aria-pressed='true'] .dot { box-shadow: 0 3px 0 #1b1626, 0 0 0 5px #fff8ea; }
+  .pin:focus-visible { border-radius: 50%; outline-offset: 7px; }
+
+  /* Danh sách chặng: đường nét đứt chạy dọc qua các số */
+  .stops > li { position: relative; padding-bottom: 0.6rem; }
+  .stops > li:not(:last-child)::before { content: ''; position: absolute; left: calc(1.875rem - 1.5px); top: 1.5rem; bottom: -1rem; border-left: 3px dashed var(--soft); }
+  .row { position: relative; display: flex; align-items: flex-start; gap: 0.9rem; width: 100%; min-height: 2.75rem; border-radius: 12px; padding: 0.5rem; text-align: left; }
+  .row:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .when, .what { display: block; }
+  .when { color: var(--soft); font: 600 0.95rem / 1.4 var(--font-mono); }
+  .what { font: 700 1.2rem / 1.3 var(--font-display); }
+  .card { margin: 0.35rem 0.5rem 0.6rem 4.15rem; }
+  .drawing { overflow: hidden; border: 2px solid var(--rim); border-radius: 12px; }
+  .rail-plane { display: none; }
+  .rail-plane .plane { fill: #ffd75e; }
+
+  /* Ảnh polaroid xếp hơi lệch */
+  .photos { display: grid; gap: 0.6rem; padding: 0.35rem; }
+  .photos[data-count='1'] { max-width: 15rem; }
+  .photos[data-count='2'] { grid-template-columns: 1fr 1fr; }
+  .photos[data-count='3'] { grid-template-columns: repeat(3, 1fr); }
+  .polaroid { display: block; width: 100%; border: 2px solid #1b1626; border-radius: 4px; background: #fff; color: #1b1626; padding: 0.35rem 0.35rem 0.3rem; box-shadow: 3px 3px 0 #1b1626; rotate: -2.5deg; transition: rotate 0.2s, scale 0.2s; }
+  .photos li:nth-child(even) .polaroid { rotate: 2deg; translate: 0 0.35rem; }
+  .photos li:nth-child(3n) .polaroid { rotate: -1deg; }
+  .polaroid:hover, .polaroid:focus-visible { position: relative; z-index: 1; rotate: 0deg !important; scale: 1.05; }
+  .polaroid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #ece5ff; }
+  .polaroid span { display: block; margin-top: 0.3rem; font: 600 0.85rem / 1.25 var(--font-display); text-align: center; overflow-wrap: anywhere; }
+
+  .lightbox { zoom: calc(1 / var(--os-zoom, 1)); margin: auto; width: fit-content; max-width: min(94vw, 60rem); max-height: 94dvh; border: 2px solid #1b1626; border-radius: 10px; background: #fff; color: #1b1626; padding: 0.9rem; text-align: center; }
+  .lightbox::backdrop { background: rgb(27 22 38 / 0.8); }
+  .lightbox img { max-width: 100%; max-height: calc(94dvh - 10rem); margin-inline: auto; }
+  .lightbox figcaption { margin: 0.7rem 0; font: 700 1.2rem / 1.3 var(--font-display); }
+  .lightbox .btn { border-color: #1b1626; background: #ffd75e; color: #1b1626; }
+  :global(html:has([data-lightbox][open])) { overflow: hidden; }
+
+  @media (max-width: 40rem) {
+    .map { display: none; }
+    .card { margin-inline: 0; }
+    .drawing, .photos { position: relative; background: var(--paper); }
+    .stops > li[data-stop='tokyo'] { padding-top: 2.6rem; }
+    .stops > li[data-stop='tokyo']::before { top: 0; }
+    .rail-plane { position: absolute; z-index: 1; left: 0.625rem; top: 0; display: block; width: 2.5rem; }
+    [data-flying] .rail-plane { animation: descend 1.8s ease-in-out backwards; }
+  }
+  @keyframes descend { from { transform: translateY(-5.5rem); } }
+</style>
+
+<script>
+  import '../scripts/journey';
+</script>

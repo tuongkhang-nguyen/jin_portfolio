@@ -119,13 +119,15 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
     scene.style.transform = '';
     const box = display.getBoundingClientRect();
     const area = view.getBoundingClientRect();
+    // Tranh nằm dưới phần chữ, còn transform-origin tính từ góc của chính .scene
+    const home = scene.getBoundingClientRect();
     track = Math.max(1, room.offsetHeight - area.height);
     // Độ phóng để màn hình phủ kín khung nhìn, dư một chút để giấu góc bo
     full = Math.max(area.width / box.width, area.height / box.height) * 1.04;
     // Điểm đứng yên khi phóng, chọn sao cho tâm màn hình về đúng giữa khung nhìn
     const origin = (start: number, size: number, areaStart: number, areaSize: number) =>
       ((start - areaStart + size / 2) * full - areaSize / 2) / (full - 1);
-    scene.style.transformOrigin = `${origin(box.left, box.width, area.left, area.width)}px ${origin(box.top, box.height, area.top, area.height)}px`;
+    scene.style.transformOrigin = `${origin(box.left, box.width, area.left, area.width) + area.left - home.left}px ${origin(box.top, box.height, area.top, area.height) + area.top - home.top}px`;
     last = shown = -1;
     follow(performance.now());
   };
@@ -249,7 +251,7 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
     target === room ? 0 : Math.max(0, Math.min(
       document.documentElement.scrollHeight - innerHeight,
       target.getBoundingClientRect().top + scrollY
-        - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)
+        - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) * (target.currentCSSZoom ?? 1)
         - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0),
     ));
 
@@ -388,7 +390,10 @@ if (room && view && scene && display && mini && text && hint && tag && os && bar
     frame ||= requestAnimationFrame(follow);
     rest();
   }, { passive: true });
-  new ResizeObserver(measure).observe(view);
+  // Chữ xuống dòng khác đi (ví dụ phông vừa tải xong) thì tranh đổi cỡ dù khung nhìn vẫn thế
+  const resized = new ResizeObserver(measure);
+  resized.observe(view);
+  resized.observe(scene);
   calm.addEventListener('change', () => {
     root.classList.toggle('zoom', !calm.matches);
     root.classList.remove('in');

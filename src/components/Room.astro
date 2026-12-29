@@ -2,15 +2,14 @@
 import Cat from './Cat.astro';
 import Deck from './Deck.astro';
 import { genreColor } from './bookLook';
+import { HOME, ISLANDS, JAPAN, LAND, parked, PLANE, ROUTE, TOKYO, VIETNAM } from './journeyMap';
 import { portfolio as p } from '../data/portfolio';
 import { hasLibrary } from '../data/sample';
-import { findCv } from '../data/cv';
 import { ui } from '../data/ui';
 import type { Lang } from '../data/types';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const cv = findCv(lang);
 const { photo, idols, books } = p.room;
 
 // Tranh vẽ trên khung 1100 x 640, mặt bàn ở y = 531. Sau bàn là cửa kính toàn cảnh, vẽ tràn ra
@@ -82,6 +81,14 @@ const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
 
 <section id="room" class="room">
   <div class="room-view">
+    <div class="room-text" data-room-text>
+      <h1>{p.greeting[lang]}</h1>
+      <p class="room-tagline">{p.tagline[lang]}</p>
+      <p class="sign"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 50 3 88 30" /></svg><span>{p.availability[lang]}</span></p>
+    </div>
+
+    {/* Tranh và mọi thứ đặt theo toạ độ của tranh. Khung này nhận phần còn lại của màn hình, tranh tự co cho vừa */}
+    <div class="room-stage">
     <div class="scene">
       <div class="desk"></div>
       <div class="art">
@@ -261,6 +268,7 @@ const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
 
       {/* Màn hình: vẽ sẵn ở kích thước gấp đôi để khi phóng to vẫn nét */}
       <div class="monitor" data-monitor>
+        <div class="ring"></div>
         <svg viewBox="256 290 328 202">
           <rect x="262" y="296" width="316" height="190" rx="14" fill="#23303a" />
           <rect data-screen x="274" y="308" width="292" height="166" rx="5" fill="var(--desktop)" />
@@ -270,22 +278,28 @@ const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
           <g clip-path="url(#screen)">
             <rect x="274" y="308" width="292" height="13" fill="var(--paper)" /><path d="M274 321.500h292" stroke="var(--edge)" stroke-width="1.500" />
             <g fill="var(--soft)"><rect x="281" y="312" width="30" height="5" rx="2.500" /><rect x="321" y="312" width="20" height="5" rx="2.500" /><rect x="348" y="312" width="20" height="5" rx="2.500" /></g>
-            {/* Hai cửa sổ nói thẳng điều quan trọng nhất: sẵn sàng, và sẵn sàng làm gì */}
+            {/* Bản thu nhỏ của trang bên trong: bản đồ bên trái, ba con số bên phải, trạng thái bên dưới */}
             <g stroke="var(--edge)" stroke-width="1.500">
-              <rect x="286" y="335" width="142" height="106" rx="5" fill="var(--edge)" /><rect x="283" y="332" width="142" height="106" rx="5" fill="var(--paper)" /><path d="M283 346v-9a5 5 0 0 1 5-5h132a5 5 0 0 1 5 5v9z" fill="#c8f169" />
-              <rect x="434" y="340" width="126" height="126" rx="5" fill="var(--edge)" /><rect x="431" y="337" width="126" height="126" rx="5" fill="#1b1626" /><path d="M431 349v-7a5 5 0 0 1 5-5h116a5 5 0 0 1 5 5v7z" fill="#ffa9c6" />
+              <rect x="285" y="331" width="158" height="122" rx="5" fill="var(--edge)" /><rect x="282" y="328" width="158" height="122" rx="5" fill="var(--sea)" />
+              <rect x="452" y="331" width="109" height="122" rx="5" fill="var(--edge)" /><rect x="449" y="328" width="109" height="122" rx="5" fill="#1b1626" />
             </g>
-            <g fill="var(--ink)">
-              <text class="spine" x="294" y="380" font-size={t.screenBig.length > 6 ? 27 : 36}>{t.screenBig}</text>
-              <text class="spine" x="294" y="398" font-size="14">{t.screenSmall}</text>
+            <svg x="282.700" y="340" width="156.600" height="109.300" viewBox="0 8 700 488" preserveAspectRatio="none">
+              <path d={LAND} fill="var(--land)" stroke="var(--land)" stroke-width="4" stroke-linejoin="round" />
+              <g stroke="#1b1626" stroke-width="5" stroke-linejoin="round"><path d={VIETNAM} fill="#ffd75e" /><path d={JAPAN} fill="#ff9dbd" /></g>
+              <g fill="#ffd75e" stroke="#1b1626" stroke-width="2.500">{ISLANDS.flatMap(({ dots }) => dots.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r + 1} />))}</g>
+              <path d={ROUTE} fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="17 16" />
+              {[HOME, TOKYO].map(([cx, cy]) => <circle cx={cx} cy={cy} r="14" fill="#ff7a59" stroke="#1b1626" stroke-width="5" />)}
+              <g transform={parked}><path d={PLANE} transform="scale(1.900)" fill="#fff" stroke="#1b1626" stroke-width="2.500" stroke-linejoin="round" /></g>
+            </svg>
+            <g class="city-names" fill="var(--ink)"><text class="spine" x="313.500" y="431" font-size="8.500" text-anchor="end">{lang === 'vi' ? 'TP.HCM' : 'HCMC'}</text><text class="spine" x="414" y="387" font-size="13" text-anchor="middle">Tokyo</text></g>
+            <g stroke="var(--edge)" stroke-width="1.500">
+              <path d="M282 340v-7a5 5 0 0 1 5-5h148a5 5 0 0 1 5 5v7z" fill="#c8f169" /><path d="M449 340v-7a5 5 0 0 1 5-5h99a5 5 0 0 1 5 5v7z" fill="#ffa9c6" />
+              <rect x="282" y="328" width="158" height="122" rx="5" fill="none" />
             </g>
-            <circle class="live" cx="415" cy="357" r="4.500" fill="#2fae6b" />
-            <rect x="294" y="406" width="78" height="22" rx="6" fill="#ff7a59" /><text class="spine" x="333" y="421.500" font-size="12.500" text-anchor="middle" fill="#1b1626">{t.stepIn}</text>
-            <g class="code" font-size="11">
-              {p.facts.slice(0, 4).map(({ label, value }, i) => (
-                <g data-line><text x="438" y={362 + i * 27.5} font-size="9.500" fill="#7fd1a4">{label[lang]}</text><text x="438" y={374 + i * 27.5} fill="#fff8ea">{value[lang]}</text></g>
-              ))}
-            </g>
+            {p.facts.slice(0, 3).map(({ label, value }, i) => (
+              <g data-line><text class="spine" x="458" y={361 + i * 35.5} font-size="20" fill="#c8f169">{value[lang]}</text><text class="spine" x="458" y={372.5 + i * 35.5} font-size="10.500" fill="#fff8ea">{label[lang]}</text></g>
+            ))}
+            <circle class="live" cx="289" cy="463.500" r="4" fill="#2fae6b" stroke="#1b1626" stroke-width="1.200" /><text class="spine" x="298" y="467.500" font-size="12.500" fill="var(--ink)">{t.screenStatus}</text>
           </g>
         </svg>
         <div class="shine"></div>
@@ -299,24 +313,9 @@ const SHIRT = 'M-18-138q18 14 36 0l28 14-9 27-12-5v74h-50v-74l-12 5-9-27z';
 
     {hasLibrary && <button type="button" class="room-stack" data-nook="library" data-open-nook="library"><span>{t.library}</span></button>}
     <button type="button" class="room-sport" data-nook="sports" data-open-nook="sports"><span>{t.sports}</span></button>
-    <p class="room-tag" data-room-tag aria-hidden="true">{t.tap}</p>
+    <a class="room-tag" data-room-tag href="#about">{t.tap}</a>
 
-    <div class="room-text" data-room-text>
-      <h1 style={`--letters:${p.greeting[lang].length}`}>{p.greeting[lang]}</h1>
-      <div class="room-side">
-        <div>
-          <p class="room-tagline">{p.tagline[lang]}</p>
-          <p class="room-pitch">{p.pitch[lang]}</p>
-          <p class="sign"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 50 3 88 30" /></svg><span>{p.availability[lang]}</span></p>
-        </div>
-        <div class="room-acts">
-          <a class="room-btn bg-[#cf3a27] text-white" href="#projects">{t.seeProjects}</a>
-          {cv && <a class="room-btn bg-(--room-ink) text-(--wall)" href={`/${cv}`} download>{t.cv}</a>}
-          {!cv && import.meta.env.DEV && <span class="room-btn bg-(--room-ink) text-(--wall)">{t.cv}<span class="sample">mẫu</span></span>}
-          <a class="room-btn room-line" href="#contact">{t.contactMe}</a>
-        </div>
-      </div>
-    </div>
     <p class="room-hint" data-room-hint>{t.enter}</p>
+    </div>
   </div>
 </section>

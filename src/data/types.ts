@@ -3,6 +3,12 @@ export type Lang = 'vi' | 'en';
 /** Nội dung có hai ngôn ngữ. */
 export type Text = Record<Lang, string>;
 
+/** Biểu tượng vẽ sẵn trong Skills.astro. */
+export type SkillIcon = 'cup' | 'js' | 'ts' | 'query' | 'database' | 'flow' | 'check' | 'leaf' | 'atom' | 'table' | 'box' | 'cloud';
+
+/** Hình vẽ sẵn trong OffworkArt.astro. */
+export type OffworkArt = 'sports' | 'football' | 'esports' | 'books' | 'tea';
+
 export interface Portfolio {
   name: string;
   /** Câu chào lớn ở căn phòng. */
@@ -14,9 +20,7 @@ export interface Portfolio {
   availability: Text;
   /** Một câu nói bạn làm gì, hiện ngay dưới câu chào. */
   tagline: Text;
-  /** Một câu ngắn dưới tagline. Dưới 100 ký tự để căn phòng còn thoáng. */
-  pitch: Text;
-  /** Bốn dòng trên màn hình máy tính, là điều nhà tuyển dụng cần biết trước. `value` tối đa 17 ký tự. */
+  /** Ba con số trên màn hình máy tính ở căn phòng. `value` tối đa 10 ký tự, `label` tối đa 18. */
   facts: { label: Text; value: Text }[];
   email: string;
   links: { label: string; url: string }[];
@@ -47,16 +51,18 @@ export interface Portfolio {
       }[];
     }[];
   };
-  about: { paragraphs: Text[]; facts: { value: Text; label: Text }[] };
-  /** main: true là kỹ năng dùng trong công việc ở công ty, được tô sáng trong cửa sổ Kỹ năng. */
-  skills: { group: Text; items: { name: string; main?: boolean }[] }[];
-  /** Cửa sổ Thích nghi: mỗi ý một việc đã làm thật. */
-  adapt: { items: { title: Text; text: Text }[]; open: Text };
+  /** line: một câu nói bạn là ai. Bốn chặng trên bản đồ nằm ở journey.ts. */
+  about: { line: Text; facts: { value: Text; label: Text }[] };
+  /** hint: vài chữ giải thích cho người không làm IT. */
+  topSkills: { group: Text; items: { name: string; icon: SkillIcon; hint: Text }[] }[];
+  /** main: true là kỹ năng dùng trong công việc ở công ty, được tô vàng. title và about viết cho người không làm IT. */
+  skills: { title: Text; about: Text; items: { name: string; main?: boolean }[] }[];
+  /** Cửa sổ Thích nghi: lead là câu lớn, open là lời nói thêm bên dưới. */
+  adapt: { lead: Text; open: Text };
   /** Cửa sổ Cách tôi làm việc: các bước theo thứ tự. */
   approach: { title: Text; text: Text }[];
-  /** Cửa sổ Ngoài giờ làm. */
-  /** nook: thêm link mở tủ sách hoặc góc thể thao. */
-  offwork: { title: Text; text: Text; nook?: 'library' | 'sports' }[];
+  /** Cửa sổ Ngoài giờ làm. art: hình vẽ của ô. nook: bấm vào thì mở tủ sách hoặc góc thể thao, ô đó rộng cả hàng. */
+  offwork: { art: OffworkArt; title: Text; text: Text; nook?: 'library' | 'sports' }[];
   experience: {
     company: Text;
     role: Text;
@@ -78,6 +84,8 @@ export interface Portfolio {
     description: Text;
     points: Text[];
     /** Số người trong nhóm. */
+    /** Cách phối hợp với các bên, hiện ở cột phải của khung rộng. Bỏ trống thì không hiện. */
+    teamwork?: Text[];
     team: number;
     tech: string[];
   }[];
@@ -87,7 +95,7 @@ export interface Portfolio {
     description: Text;
     /** Vài điểm nổi bật, mỗi điểm một câu ngắn. */
     points?: Text[];
-    /** Điều bạn học được khi làm dự án, một câu. */
+    /** Điều bạn học được khi làm dự án, một đến ba câu. */
     learned?: Text;
     role: Text;
     tech: string[];

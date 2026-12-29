@@ -3,10 +3,13 @@ import Base from '../layouts/Base.astro';
 import Cat from './Cat.astro';
 import CompanyProject from './CompanyProject.astro';
 import Header from './Header.astro';
+import Journey from './Journey.astro';
 import Library from './Library.astro';
+import Offwork from './Offwork.astro';
 import Sports from './Sports.astro';
 import Project from './Project.astro';
 import Room from './Room.astro';
+import Skills from './Skills.astro';
 import Window from './Window.astro';
 import { findCv } from '../data/cv';
 import { portfolio as p } from '../data/portfolio';
@@ -39,15 +42,20 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
     <div class="os" data-os>
       <div class="os-inner">
         <div class="grid items-start gap-x-8 gap-y-8 lg:grid-cols-12">
-          <Window id="about" title={t.about} tint="lime" collapse={t.collapse} order={0} class="lg:col-span-5">
+          <Window id="about" title={t.about} tint="lime" collapse={t.collapse} order={0} class="lg:col-span-12 xl:col-span-8">
             <div class="p-5 sm:p-8">
-              <p class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-extrabold leading-[1.1] tracking-tight">{p.name}</p>
-              {p.about.paragraphs.map((text) => <p class="mt-4 max-w-[58ch] text-lg">{text[lang]}</p>)}
-              <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+              <div class="grid items-end gap-x-12 gap-y-5 xl:grid-cols-[1fr_auto]">
+              <div>
+                <p class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-extrabold leading-[1.1] tracking-tight">{p.name}</p>
+                <p class="mt-2 max-w-[36em] text-lg sm:text-xl">{p.about.line[lang]}</p>
+              </div>
+              <dl class="grid grid-cols-3 gap-x-4 sm:gap-x-10 xl:flex">
                 {p.about.facts.map((fact) => (
-                  <div class="flex flex-col-reverse"><dt class="text-soft">{fact.label[lang]}</dt><dd class="font-display text-2xl font-bold leading-tight">{fact.value[lang]}</dd></div>
+                  <div class="flex flex-col-reverse justify-end"><dt class="text-soft max-sm:text-[0.95rem] max-sm:leading-snug">{fact.label[lang]}</dt><dd class="whitespace-nowrap font-display text-[1.35rem] font-bold leading-tight sm:text-3xl">{fact.value[lang]}</dd></div>
                 ))}
               </dl>
+              </div>
+              <div class="mt-7"><Journey lang={lang} /></div>
               {(cv || links.length > 0) && <div class="mt-7 flex flex-wrap gap-3">
                 {cv && <a class="btn btn-main" href={`/${cv}`} download>{t.cv}</a>}
                 {!cv && import.meta.env.DEV && <span class="btn btn-main">{t.cv}<span class="sample">mẫu</span></span>}
@@ -56,34 +64,14 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
             </div>
           </Window>
 
-          <Window id="skills" title={t.skills} tint="rose" collapse={t.collapse} order={1} class="lg:col-span-7 lg:mt-20">
-            <div class="rounded-b-[11px] bg-night p-5 font-mono leading-relaxed text-[#e9e3f7] sm:p-7">
-              {p.skills.map((group) => (
-                <div class="mb-5">
-                  <h3 class="font-mono! text-base font-bold text-lime"><span aria-hidden="true">$ </span>{group.group[lang]}</h3>
-                  <ul class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
-                    {group.items.map((item) => (
-                      <li class:list={[item.main && 'font-bold text-sun']}>{item.name}{item.main && <span class="sr-only"> ({t.regular})</span>}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <p aria-hidden="true"><span class="text-[#a79bc4]"># <span class="font-bold text-sun">■</span> {t.regular}</span><br /><span class="text-lime">$ </span><span class="cursor inline-block h-[1.1em] w-[0.6em] bg-lime align-[-0.2em]"></span></p>
-            </div>
+          <Window id="skills" title={t.skills} tint="rose" collapse={t.collapse} order={1} class="lg:col-span-12 xl:col-span-4 xl:self-stretch xl:bg-night!">
+            <Skills lang={lang} />
           </Window>
+        </div>
 
-          <Window id="adapt" title={t.adapt} tint="coral" collapse={t.collapse} order={2} class="lg:col-span-12 lg:mt-10">
-            <div class="p-5 sm:p-8">
-              <dl class="grid gap-x-10 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
-                {p.adapt.items.map((item) => (
-                  <div><dt class="font-display text-2xl font-bold leading-tight">{item.title[lang]}</dt><dd class="mt-2">{item.text[lang]}</dd></div>
-                ))}
-              </dl>
-              <p class="mt-8 max-w-[62ch] border-t-2 border-edge pt-6 font-display text-2xl font-bold leading-snug dark:border-[#4a3f6b]">{p.adapt.open[lang]}</p>
-            </div>
-          </Window>
-
-          <Window id="experience" title={t.experience} tint="sun" collapse={t.collapse} order={3} class="lg:col-span-8 lg:mt-6">
+        {/* Hai cột xếp khít: Kinh nghiệm rồi Cách làm việc bên trái, Học vấn rồi Ngoài giờ bên phải */}
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto]">
+          <Window id="experience" title={t.experience} tint="sun" collapse={t.collapse} order={3} class="lg:col-span-7 lg:row-span-2">
             <ol class="px-5 sm:px-8">
               {p.experience.map((job) => (
                 <li class="grid gap-x-8 gap-y-1 border-edge py-7 not-last:border-b-2 dark:border-[#4a3f6b] sm:grid-cols-[10.500rem_1fr]">
@@ -99,7 +87,7 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
             </ol>
           </Window>
 
-          <Window title={t.education} tint="aqua" collapse={t.collapse} order={4} class="lg:col-span-4 lg:mt-20">
+          <Window title={t.education} tint="aqua" collapse={t.collapse} order={4} class="lg:col-span-5">
             <div class="p-5 sm:p-7">
               {p.education.map((item) => (
                 <div class="not-first:mt-5"><h3 class="text-2xl">{item.school[lang]}</h3><p>{item.degree[lang]}</p><p class="mt-1 font-mono text-[0.95rem] text-soft">{item.period}</p></div>
@@ -110,7 +98,7 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
             </div>
           </Window>
 
-          <Window title={t.approach} tint="lime" collapse={t.collapse} order={5} class="lg:col-span-7 lg:mt-4">
+          <Window title={t.approach} tint="lime" collapse={t.collapse} order={5} class="lg:col-span-7 lg:col-start-1 lg:row-start-3">
             <ol class="space-y-5 p-5 sm:p-8">
               {p.approach.map((step, i) => (
                 <li class="grid grid-cols-[2.25rem_1fr] gap-x-3">
@@ -121,14 +109,12 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
             </ol>
           </Window>
 
-          <Window title={t.offwork} tint="rose" collapse={t.collapse} order={6} class="lg:col-span-5 lg:mt-20">
-            <dl class="space-y-4 p-5 sm:p-7">
-              {p.offwork.map((item) => <div><dt class="font-display text-xl font-bold leading-tight">{item.title[lang]}</dt><dd>{item.text[lang]}{item.nook && (item.nook !== 'library' || hasLibrary) && <> <a class="underlink" href={`#${item.nook}`} data-open-nook={item.nook}>{item.nook === 'library' ? t.openLibrary : t.openSports}</a></>}</dd></div>)}
-            </dl>
+          <Window title={t.offwork} tint="rose" collapse={t.collapse} order={6} class="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-2">
+            <Offwork lang={lang} />
           </Window>
         </div>
 
-        <section id="projects" class="pt-24">
+        <section id="projects" class="pt-20 lg:pt-14">
           <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div>
               <h2 class="on-desk text-5xl font-extrabold sm:text-6xl">{t.companyProjects}</h2>
@@ -136,17 +122,17 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
             </div>
             <a class="btn" href="#personal-projects">{t.personalProjects}</a>
           </div>
-          <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
+          <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 xl:grid-cols-3 xl:items-stretch">
             {p.companyProjects.map((project, i) => <CompanyProject project={project} lang={lang} wide={i === 0} tint={tints[(i + 1) % tints.length]} class={i === 0 ? 'lg:col-span-2' : ''} />)}
           </div>
         </section>
 
-        <section id="personal-projects" class="pt-24">
+        <section id="personal-projects" class="pt-20 lg:pt-14">
           <h2 class="on-desk text-5xl font-extrabold sm:text-6xl">{t.personalProjects}</h2>
           <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
             {p.projects.map((project, i) => {
               const wide = places[i] === 'wide';
-              return <Project project={project} lang={lang} wide={wide} tint={tints[i % tints.length]} class={wide ? 'lg:col-span-2' : places[i] === 'right' ? 'lg:mt-16' : ''} />;
+              return <Project project={project} lang={lang} wide={wide} tint={tints[i % tints.length]} class={wide ? 'lg:col-span-2' : ''} />;
             })}
           </div>
         </section>
@@ -186,6 +172,19 @@ const tints = ['aqua', 'sun', 'rose', 'lime', 'coral'];
       </div>
     </div>
   </main>
+  {/* Khung xem ảnh dự án cỡ lớn, dùng chung cho mọi dự án. Phần xử lý ở desktop.ts */}
+  <dialog class="viewer" data-viewer aria-label={t.enlarge}>
+    <div class="viewer-pane" tabindex="0"><img data-viewer-image alt="" width="1920" height="1080" /></div>
+    <div class="viewer-bar">
+      <p data-viewer-caption aria-live="polite"></p>
+      <div class="shots-nav">
+        <button type="button" data-viewer-step="-1" aria-label={t.previousShot}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+        <span data-viewer-count></span>
+        <button type="button" data-viewer-step="1" autofocus aria-label={t.nextShot}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+        <button type="button" class="shots-zoom" data-viewer-close aria-label={t.closePhoto}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 3.500 9 9M12.500 3.500l-9 9" /></svg></button>
+      </div>
+    </div>
+  </dialog>
   <Sports lang={lang} />
   {hasLibrary && <Library lang={lang} />}
 </Base>

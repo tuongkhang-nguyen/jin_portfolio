@@ -82,6 +82,7 @@ interface Nook {
 export const nook = ({ name, dialog, ready, parts = [], later = [], escape, opened, closed }: Nook) => {
   const hash = `#${name}`;
   const scene = document.querySelector<HTMLElement>('.scene');
+  const view = document.querySelector<HTMLElement>('.room-view');
   const spot = document.querySelector<HTMLElement>(`[data-nook="${name}"]`);
   const words = [...document.querySelectorAll<HTMLElement>('[data-room-text], [data-room-hint], [data-room-tag], [data-nook]')];
   let running = still;
@@ -92,8 +93,9 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
    * ngay lúc bắt đầu nên bị khựng. */
   const lean = (closer: boolean, time: number): Move => {
     const box = spot?.getBoundingClientRect();
-    if (!scene || !box?.width || calm.matches || root.classList.contains('in') || scrollY > 2) return still;
-    const area = scene.getBoundingClientRect();
+    if (!scene || !view || !box?.width || calm.matches || root.classList.contains('in') || scrollY > 2) return still;
+    const area = view.getBoundingClientRect();
+    const home = scene.getBoundingClientRect();
     const x = box.left - area.left + box.width / 2;
     const y = box.top - area.top + box.height / 2;
     const size = 4;
@@ -102,8 +104,8 @@ export const nook = ({ name, dialog, ready, parts = [], later = [], escape, open
     const down = Math.max(area.height / 2 - y, (y - area.height) * (size - 1));
     // room.ts đã đặt tâm phóng cho cảnh phóng vào màn hình, nên bù phần lệch vào translate
     const [left, top] = getComputedStyle(scene).transformOrigin.split(' ').map(parseFloat);
-    const moveX = right + (1 - size) * (x - left);
-    const moveY = down + (1 - size) * (y - top);
+    const moveX = right + (1 - size) * (x - left - (home.left - area.left));
+    const moveY = down + (1 - size) * (y - top - (home.top - area.top));
     const fades = words.map((word) => word.animate({ opacity: closer ? [1, 0] : [0, 1] }, { duration: time * 0.4, delay: closer ? 0 : time * 0.6, fill: 'both' }));
     const paint = (near: number) => {
       scene.style.translate = `${moveX * near}px ${moveY * near}px`;

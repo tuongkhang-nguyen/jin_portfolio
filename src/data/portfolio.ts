@@ -17,15 +17,10 @@ export const portfolio: Portfolio = {
   timeZone: 'Asia/Ho_Chi_Minh',
   availability: { en: 'Open to Opportunities', vi: 'Open to Opportunities' },
   tagline: { en: 'Software Developer building practical digital products.', vi: 'Software Developer building practical digital products.' },
-  pitch: {
-    en: 'Over 2 years of experience developing and maintaining enterprise systems for Japanese clients, while continuously self-learning new technologies and leveraging AI tools.',
-    vi: 'Hơn 2 năm kinh nghiệm phát triển và bảo trì hệ thống doanh nghiệp cho khách hàng Nhật Bản; chủ động tự học công nghệ mới và ứng dụng các công cụ AI.',
-  },
   facts: [
-    { label: { en: 'Backend', vi: 'Backend' }, value: { en: 'Java, Spring Boot', vi: 'Java, Spring Boot' } },
-    { label: { en: 'Full-stack', vi: 'Full-stack' }, value: { en: 'React, PostgreSQL', vi: 'React, PostgreSQL' } },
-    { label: { en: 'Experience', vi: 'Kinh nghiệm' }, value: { en: '2+ years', vi: 'Hơn 2 năm' } },
-    { label: { en: 'Onsite in Japan', vi: 'Onsite tại Nhật' }, value: { en: '6 months, Tokyo', vi: '6 tháng, Tokyo' } },
+    { value: { en: '2+ years', vi: '2+ năm' }, label: { en: 'of experience', vi: 'kinh nghiệm' } },
+    { value: { en: '6 months', vi: '6 tháng' }, label: { en: 'onsite in Tokyo', vi: 'làm việc tại Tokyo' } },
+    { value: { en: '5 projects', vi: '5 dự án' }, label: { en: 'of my own', vi: 'tự xây dựng' } },
   ],
   // MẪU: email và link chứa example.com chỉ hiện khi chạy pnpm dev, bản build tự ẩn. Thay bằng thông tin thật là hiện.
   email: 'tuongkhangit@gmail.com',
@@ -519,20 +514,10 @@ export const portfolio: Portfolio = {
   },
 
   about: {
-    paragraphs: [
-      {
-        en: 'I’m a software developer in Ho Chi Minh City. For more than two years I have built enterprise software for the Japanese market, mostly with Java and the Intra-mart platform, including six months onsite in Tokyo.',
-        vi: 'Tôi là lập trình viên tại TP. Hồ Chí Minh. Hơn hai năm qua tôi làm phần mềm doanh nghiệp cho thị trường Nhật, chủ yếu với Java và nền tảng Intra-mart, trong đó có sáu tháng làm việc tại Tokyo.',
-      },
-      {
-        en: 'Outside work I build products of my own: an online English classroom, a finance bot in Telegram, a platform for office approvals. That is how I learned Spring Boot, React and Cloudflare, and how I practise what surrounds the code: deciding what to build, designing the data, testing and fixing what breaks.',
-        vi: 'Ngoài giờ làm, tôi tự xây sản phẩm riêng: lớp học tiếng Anh trực tuyến, bot tài chính trong Telegram, nền tảng duyệt đơn từ văn phòng. Nhờ vậy tôi học được Spring Boot, React, Cloudflare và cả những việc quanh code: chọn làm gì trước, thiết kế dữ liệu, kiểm thử và sửa lỗi.',
-      },
-      {
-        en: 'I’m looking for a team where I can take on more of the product, from the backend to the interface, and keep learning along the way.',
-        vi: 'Tôi đang tìm một đội ngũ để được đảm nhận nhiều phần hơn của sản phẩm, từ máy chủ đến giao diện, và tiếp tục học hỏi.',
-      },
-    ],
+    line: {
+      en: 'I build enterprise software for Japanese clients, and my own products after work.',
+      vi: 'Tôi làm phần mềm doanh nghiệp cho khách hàng Nhật, và tự xây sản phẩm riêng ngoài giờ.',
+    },
     facts: [
       { value: { en: '2+ years', vi: '2+ năm' }, label: { en: 'in enterprise software', vi: 'phần mềm doanh nghiệp' } },
       { value: { en: '6 months', vi: '6 tháng' }, label: { en: 'onsite in Tokyo', vi: 'làm việc tại Tokyo' } },
@@ -540,72 +525,61 @@ export const portfolio: Portfolio = {
     ],
   },
 
-  /** Lấy từ CV, dự án công ty và thư viện trong mã nguồn các dự án cá nhân. */
+  /** 12 kỹ năng hiện sẵn trong cửa sổ Kỹ năng. */
+  topSkills: [
+    {
+      group: { en: 'Used at work', vi: 'Dùng trong công việc' },
+      items: [{ name: 'Java', icon: 'cup', hint: { en: 'Main programming language', vi: 'Ngôn ngữ lập trình chính' } }, { name: 'JavaScript', icon: 'js', hint: { en: 'Language for web pages', vi: 'Ngôn ngữ làm trang web' } }, { name: 'PL/SQL', icon: 'query', hint: { en: 'Works with stored data', vi: 'Xử lý dữ liệu' } }, { name: 'Oracle', icon: 'database', hint: { en: 'Database', vi: 'Cơ sở dữ liệu' } }, { name: 'Intra-mart', icon: 'flow', hint: { en: 'Japanese business platform', vi: 'Nền tảng doanh nghiệp Nhật' } }, { name: 'Unit & integration testing', icon: 'check', hint: { en: 'Finding bugs before release', vi: 'Tìm lỗi trước khi bàn giao' } }],
+    },
+    {
+      group: { en: 'Used in my own projects', vi: 'Dùng trong dự án cá nhân' },
+      items: [{ name: 'Spring Boot', icon: 'leaf', hint: { en: 'Builds the server side', vi: 'Xây phần máy chủ' } }, { name: 'React', icon: 'atom', hint: { en: 'Builds what users see', vi: 'Làm giao diện' } }, { name: 'TypeScript', icon: 'ts', hint: { en: 'JavaScript with fewer errors', vi: 'JavaScript ít lỗi hơn' } }, { name: 'PostgreSQL', icon: 'table', hint: { en: 'Database', vi: 'Cơ sở dữ liệu' } }, { name: 'Docker', icon: 'box', hint: { en: 'Packages apps to run anywhere', vi: 'Đóng gói ứng dụng' } }, { name: 'Cloudflare Workers', icon: 'cloud', hint: { en: 'Runs apps online', vi: 'Chạy ứng dụng trên mạng' } }],
+    },
+  ],
+  /** Danh sách đầy đủ, mở ra khi bấm "Xem tất cả kỹ năng". Lấy từ CV, dự án công ty và thư viện trong mã nguồn các dự án cá nhân. */
   skills: [
     {
-      group: { en: 'Programming', vi: 'Programming' },
+      title: { en: 'Programming languages', vi: 'Ngôn ngữ lập trình' },
+      about: { en: 'What I write software in.', vi: 'Dùng để viết ra phần mềm.' },
       items: [{ name: 'Java', main: true }, { name: 'JavaScript', main: true }, { name: 'SQL', main: true }, { name: 'PL/SQL', main: true }, { name: 'VBA', main: true }, { name: 'TypeScript' }],
     },
     {
-      group: { en: 'Backend', vi: 'Backend' },
+      title: { en: 'Behind the scenes', vi: 'Xử lý phía sau' },
+      about: { en: 'What users don’t see: rules, workflows and security.', vi: 'Phần người dùng không thấy: tính toán, quy trình, bảo mật.' },
       items: [{ name: 'Spring Boot' }, { name: 'Spring Security' }, { name: 'Spring Data JPA' }, { name: 'MyBatis' }, { name: 'WebSocket' }, { name: 'Flowable' }, { name: 'Flyway' }, { name: 'Java Servlet', main: true }],
     },
     {
-      group: { en: 'Frontend', vi: 'Frontend' },
+      title: { en: 'Screens', vi: 'Giao diện' },
+      about: { en: 'What users see and click.', vi: 'Phần người dùng nhìn thấy và bấm vào.' },
       items: [{ name: 'React' }, { name: 'Vite' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Tailwind CSS' }, { name: 'React Router' }, { name: 'Svelte' }, { name: 'PWA' }],
     },
     {
-      group: { en: 'Database', vi: 'Database' },
+      title: { en: 'Data', vi: 'Dữ liệu' },
+      about: { en: 'Where information is stored and looked up.', vi: 'Nơi lưu và tra cứu thông tin.' },
       items: [{ name: 'Oracle', main: true }, { name: 'MySQL' }, { name: 'PostgreSQL' }, { name: 'Supabase' }, { name: 'Cloudflare D1' }, { name: 'IndexedDB' }],
     },
     {
-      group: { en: 'Enterprise', vi: 'Enterprise' },
+      title: { en: 'Business systems', vi: 'Hệ thống doanh nghiệp' },
+      about: { en: 'Screens, approval workflows and reports for companies.', vi: 'Màn hình, quy trình phê duyệt và báo cáo cho công ty.' },
       items: [{ name: 'Intra-mart', main: true }, { name: 'BloomMaker', main: true }, { name: 'Logic Designer', main: true }, { name: 'IM-Workflow', main: true }, { name: 'Script Development Model', main: true }, { name: 'eBuilder', main: true }, { name: 'SVF', main: true }, { name: 'JasperReports', main: true }],
     },
     {
-      group: { en: 'Tools', vi: 'Tools' },
+      title: { en: 'Everyday tools', vi: 'Công cụ hằng ngày' },
+      about: { en: 'For writing code, tracking changes and packaging software.', vi: 'Để viết code, lưu lịch sử thay đổi và đóng gói phần mềm.' },
       items: [{ name: 'Git', main: true }, { name: 'TortoiseSVN', main: true }, { name: 'Eclipse', main: true }, { name: 'Oracle SQL Developer', main: true }, { name: 'Apache Tomcat', main: true }, { name: 'VS Code' }, { name: 'IntelliJ IDEA' }, { name: 'Postman' }, { name: 'Maven' }, { name: 'Gradle' }, { name: 'Docker' }, { name: 'GitHub Actions' }],
     },
     {
-      group: { en: 'Others', vi: 'Others' },
+      title: { en: 'Testing, connecting, going live', vi: 'Kiểm thử, kết nối, đưa lên mạng' },
+      about: { en: 'For finding bugs, linking systems and running products online.', vi: 'Để tìm lỗi, nối các hệ thống và chạy sản phẩm trên mạng.' },
       items: [{ name: 'REST API' }, { name: 'OpenAPI (Swagger)' }, { name: 'i18n' }, { name: 'Unit & integration testing', main: true }, { name: 'JUnit' }, { name: 'Vitest' }, { name: 'Playwright' }, { name: 'Cloudflare Workers' }, { name: 'AWS EC2, S3' }],
     },
   ],
 
   adapt: {
-    items: [
-      {
-        title: { en: 'New technology', vi: 'Công nghệ mới' },
-        text: {
-          en: 'My day job is Java and Intra-mart. I picked up React, WebSocket and Cloudflare Workers on my own, by building MeYu, Jin and JinFlow with them.',
-          vi: 'Công việc chính của tôi là Java và Intra-mart. React, WebSocket và Cloudflare Workers là tôi tự học, bằng cách dùng chúng để xây MeYu, Jin và JinFlow.',
-        },
-      },
-      {
-        title: { en: 'New codebases', vi: 'Dự án mới' },
-        text: {
-          en: 'I have joined 5–6 enterprise projects at IVS, from maintenance and new features to an upgrade from Java 8 to Java 21.',
-          vi: 'Tôi đã tham gia 5–6 dự án doanh nghiệp tại IVS, từ bảo trì, làm tính năng mới đến nâng cấp Java 8 lên Java 21.',
-        },
-      },
-      {
-        title: { en: 'New teams', vi: 'Môi trường mới' },
-        text: {
-          en: 'I worked onsite in Tokyo for six months, in a team from several companies, using Japanese design documents.',
-          vi: 'Tôi làm việc sáu tháng tại Tokyo, trong nhóm gồm nhiều công ty, với tài liệu thiết kế tiếng Nhật.',
-        },
-      },
-      {
-        title: { en: 'New responsibilities', vi: 'Vai trò mới' },
-        text: {
-          en: 'On FlowTrack, my own project, I also took on testing, project leadership and project management.',
-          vi: 'Ở dự án cá nhân FlowTrack, ngoài lập trình tôi còn đảm nhận kiểm thử, dẫn dắt và quản lý dự án.',
-        },
-      },
-    ],
+    lead: { en: 'I don’t choose work by the stack I already know.', vi: 'Tôi không chọn việc theo công nghệ mình đã biết.' },
     open: {
-      en: 'I’m ready to join as a backend, full-stack or software developer, in any industry, including teams whose stack is new to me.',
-      vi: 'Tôi sẵn sàng tham gia ở vị trí backend, full-stack hoặc kỹ sư phần mềm, trong mọi lĩnh vực, kể cả khi nhóm dùng công nghệ tôi chưa từng làm.',
+      en: 'Backend, full-stack or software developer, in any industry: I’m ready to join. If your team uses something I have never worked with, I’ll learn it.',
+      vi: 'Backend, full-stack hay kỹ sư phần mềm, ở lĩnh vực nào tôi cũng sẵn sàng tham gia. Nhóm dùng công nghệ tôi chưa từng làm thì tôi học.',
     },
   },
 
@@ -648,11 +622,11 @@ export const portfolio: Portfolio = {
   ],
 
   offwork: [
-    { title: { en: 'Sport', vi: 'Thể thao' }, text: { en: 'I play and follow chess, boxing, football and badminton regularly, and I’m happy to try others.', vi: 'Tôi chơi và theo dõi thường xuyên cờ vua, boxing, bóng đá và cầu lông, và sẵn sàng thử thêm môn khác.' }, nook: 'sports' },
-    { title: { en: 'Football', vi: 'Bóng đá' }, text: { en: 'Messi. His number 10 sits on my shelf at the top of this page.', vi: 'Messi. Áo số 10 của anh nằm trên kệ, ở ngay đầu trang này.' } },
-    { title: { en: 'Esports', vi: 'Thể thao điện tử' }, text: { en: 'Faker. He has the frame next to Messi’s.', vi: 'Faker. Áo của anh ở khung bên cạnh Messi.' } },
-    { title: { en: 'Books', vi: 'Sách' }, text: { en: 'Detective stories and novels.', vi: 'Truyện trinh thám và tiểu thuyết.' }, nook: 'library' },
-    { title: { en: 'On the desk', vi: 'Trên bàn' }, text: { en: 'Trà tắc, Vietnamese iced kumquat tea.', vi: 'Một ly trà tắc nhiều đá.' } },
+    { art: 'sports', title: { en: 'Sport', vi: 'Thể thao' }, text: { en: 'Chess, boxing, football and badminton. Happy to try others.', vi: 'Cờ vua, boxing, bóng đá và cầu lông. Sẵn sàng thử thêm môn khác.' }, nook: 'sports' },
+    { art: 'football', title: { en: 'Messi', vi: 'Messi' }, text: { en: 'Football', vi: 'Bóng đá' } },
+    { art: 'esports', title: { en: 'Faker', vi: 'Faker' }, text: { en: 'Esports', vi: 'Esports' } },
+    { art: 'tea', title: { en: 'Trà tắc', vi: 'Trà tắc' }, text: { en: 'Iced kumquat tea', vi: 'Nhiều đá' } },
+    { art: 'books', title: { en: 'Books', vi: 'Sách' }, text: { en: 'Detective stories and novels', vi: 'Trinh thám và tiểu thuyết' }, nook: 'library' },
   ],
 
   experience: [
@@ -727,6 +701,11 @@ export const portfolio: Portfolio = {
         { en: 'Built and changed business screens with BloomMaker.', vi: 'Làm mới và chỉnh sửa màn hình nghiệp vụ bằng BloomMaker.' },
         { en: 'Implemented and maintained business logic with Logic Designer.', vi: 'Viết và bảo trì logic nghiệp vụ bằng Logic Designer.' },
         { en: 'Wrote and ran unit and integration tests.', vi: 'Viết và chạy kiểm thử đơn vị, kiểm thử tích hợp.' },
+      ],
+      teamwork: [
+        { en: 'Worked onsite alongside developers from several other companies.', vi: 'Làm việc onsite, hợp tác cùng lập trình viên của nhiều công ty khác.' },
+        { en: 'Reached out early to ask questions, share progress and agree on how to solve issues.', vi: 'Chủ động liên lạc, trao đổi tiến độ và thống nhất cách xử lý vấn đề.' },
+        { en: 'Planned my work and coordinated with the other teams to finish it on schedule.', vi: 'Lên kế hoạch công việc và phối hợp với các bên để hoàn thành đúng tiến độ.' },
       ],
       team: 11,
       tech: ['Intra-mart', 'BloomMaker', 'Logic Designer', 'JavaScript'],
@@ -847,8 +826,8 @@ export const portfolio: Portfolio = {
         { src: '/projects/meyu/kid-pet.webp', alt: { en: 'Pets: warm clothes on, then a visit to the penguin', vi: 'Thú cưng: mặc áo ấm đi thăm chim cánh cụt' } },
       ],
       sketch: 'classroom',
-      demo: 'https://example.com/meyu',
-      source: 'https://example.com/meyu-source',
+      demo: 'https://meyu-30rx.onrender.com',
+      source: 'https://github.com/tuongkhang-nguyen/Meyu',
     },
     {
       name: { en: 'Jin', vi: 'Jin' },
@@ -956,19 +935,28 @@ export const portfolio: Portfolio = {
         },
       ],
       learned: {
-        en: 'How the same piece of work looks to a developer, a tester, a project leader and a project manager.',
-        vi: 'Cùng một công việc trông khác nhau thế nào với lập trình viên, tester, trưởng nhóm và quản lý dự án.',
+        en: 'A team’s rules have to live in the software: who may accept the work, what happens when a task is blocked, and what to do when two people edit it at once. The server has to check those rules, because hiding a button is not enough. I also learned to see one piece of work as a developer, a tester, a team leader and a project manager would.',
+        vi: 'Quy tắc của nhóm phải nằm ngay trong phần mềm: ai được nghiệm thu, việc bị chặn thì xử lý ra sao, hai người cùng sửa thì giữ bản nào. Máy chủ phải kiểm tra các quy tắc đó, vì ẩn một cái nút là chưa đủ. Tôi cũng học cách nhìn một công việc từ phía lập trình viên, tester, trưởng nhóm và quản lý dự án.',
       },
       role: { en: 'Personal project: programming, testing and project management', vi: 'Dự án cá nhân: lập trình, kiểm thử và quản lý dự án' },
       tech: ['React', 'Java 21', 'Spring Boot', 'Spring Security', 'MyBatis', 'MySQL', 'Server-Sent Events'],
       images: [
-        { src: '/projects/flowtrack/board.webp', alt: { en: 'Kanban board: four stages, with a blocked and overdue task marked', vi: 'Bảng Kanban bốn bước, có đánh dấu việc bị chặn và quá hạn' } },
-        { src: '/projects/flowtrack/overview.webp', alt: { en: 'Project overview: progress, hours and what needs attention', vi: 'Tổng quan dự án: tiến độ, giờ làm và việc cần chú ý' } },
+        { group: { en: 'Tasks', vi: 'Công việc' }, src: '/projects/flowtrack/board.webp', alt: { en: 'Kanban board: four stages, with a blocked and overdue task marked', vi: 'Bảng Kanban bốn bước, có đánh dấu việc bị chặn và quá hạn' } },
+        { src: '/projects/flowtrack/list.webp', alt: { en: 'The same tasks as a list, with filters, priority and progress', vi: 'Cùng các việc đó ở dạng danh sách, có bộ lọc, độ ưu tiên và tiến độ' } },
+        { src: '/projects/flowtrack/create.webp', alt: { en: 'New task: description, acceptance criteria, reviewer and dates', vi: 'Tạo công việc: mô tả, tiêu chí hoàn thành, người nghiệm thu và thời hạn' } },
+        { group: { en: 'Overview', vi: 'Tổng quan' }, src: '/projects/flowtrack/overview.webp', alt: { en: 'Project overview: progress, hours, workload and what needs attention', vi: 'Tổng quan dự án: tiến độ, giờ làm, phân bổ việc và điều cần chú ý' } },
+        { src: '/projects/flowtrack/projects.webp', alt: { en: 'All projects, with your role in each one', vi: 'Danh sách dự án và vai trò của mình trong từng dự án' } },
+        { group: { en: 'Details and review', vi: 'Chi tiết và nghiệm thu' }, src: '/projects/flowtrack/detail.webp', alt: { en: 'Task details: the current stage, progress, people and deadline', vi: 'Chi tiết công việc: đang ở bước nào, tiến độ, người phụ trách và thời hạn' } },
         { src: '/projects/flowtrack/review.webp', alt: { en: 'Review form: the result next to the acceptance criteria', vi: 'Phiếu nghiệm thu: kết quả đặt cạnh tiêu chí hoàn thành' } },
         { src: '/projects/flowtrack/comments.webp', alt: { en: 'Discussion on a task, with a mention and a quoted reply', vi: 'Trao đổi trong công việc, có nhắc tên và trích dẫn' } },
-        { src: '/projects/flowtrack/timesheet-charts.webp', alt: { en: 'Team timesheet: hours by member and by day', vi: 'Giờ làm của nhóm theo từng người và từng ngày' } },
+        { group: { en: 'Working hours', vi: 'Giờ làm' }, src: '/projects/flowtrack/timesheet-charts.webp', alt: { en: 'Team timesheet: hours by member and by day', vi: 'Giờ làm của nhóm theo từng người và từng ngày' } },
         { src: '/projects/flowtrack/timesheet-calendar.webp', alt: { en: 'The same hours on a monthly calendar', vi: 'Cùng số giờ đó xem trên lịch tháng' } },
+        { src: '/projects/flowtrack/my-timesheet.webp', alt: { en: 'Personal timesheet for the month', vi: 'Bảng giờ làm cá nhân trong tháng' } },
+        { group: { en: 'Team and account', vi: 'Nhóm và tài khoản' }, src: '/projects/flowtrack/members.webp', alt: { en: 'Project members and their roles', vi: 'Thành viên dự án và vai trò của từng người' } },
+        { src: '/projects/flowtrack/history.webp', alt: { en: 'Project history: who changed what, and when', vi: 'Lịch sử dự án: ai đã thay đổi gì, vào lúc nào' } },
         { src: '/projects/flowtrack/notifications.webp', alt: { en: 'Notifications, shown in dark mode', vi: 'Thông báo, chụp ở nền tối' } },
+        { src: '/projects/flowtrack/account.webp', alt: { en: 'Account settings', vi: 'Cài đặt tài khoản' } },
+        { src: '/projects/flowtrack/login.webp', alt: { en: 'Sign-in page', vi: 'Trang đăng nhập' } },
       ],
       sketch: 'board',
       source: 'https://example.com/flowtrack-source',
