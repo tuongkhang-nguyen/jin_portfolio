@@ -4,6 +4,7 @@
  * Màn hình rộng: bản đồ có ghim số và danh sách chặng, bấm bên nào cũng mở cùng một thẻ. Điện thoại: chỉ còn danh sách dọc.
  */
 import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 import StopArt from './StopArt.astro';
 import { HOME, ISLANDS, JAPAN, LAND, parked, PLANE, ROUTE, TOKYO, VIETNAM } from './journeyMap';
 import { journey, type Stop } from '../data/journey';
@@ -15,16 +16,19 @@ const t = ui[lang];
 const FIRST: Stop['id'] = 'tokyo';
 
 // Ảnh nào chưa có file thì bỏ qua, chặng đó hiện hình vẽ sẵn
-const stops = journey.map((stop, i) => ({
+const stops = await Promise.all(journey.map(async (stop, i) => ({
   ...stop,
   number: i + 1,
   open: stop.id === FIRST,
-  photos: stop.photos.filter(({ src }) => {
+  photos: await Promise.all(stop.photos.filter(({ src }) => {
     const found = existsSync(`public${src}`);
     if (!found) console.warn(`[journey] Không thấy ảnh public${src}`);
     return found;
-  }),
-}));
+  }).map(async (photo) => {
+    const { width, height } = await sharp(`public${photo.src}`).metadata();
+    return { ...photo, width, height };
+  })),
+})));
 
 /** Ghim đặt lệch ra ngoài cho dễ bấm và không che nước Nhật, có dây nối về đúng thành phố. */
 const PINS: Record<Stop['id'], number[]> = { hutech: [68, 366], ivs: [82, 474], tokyo: [610, 240], now: [172, 484] };
@@ -74,7 +78,7 @@ const PINS: Record<Stop['id'], number[]> = { hutech: [68, 366], ivs: [82, 474], 
             <ul class="photos" data-count={Math.min(stop.photos.length, 3)}>
               {stop.photos.map((photo) => (
                 <li><button type="button" class="polaroid" data-photo aria-label={`${t.enlarge}: ${photo.alt[lang]}`}>
-                  <img src={photo.src} alt={photo.alt[lang]} width="600" height="600" loading="lazy" decoding="async" /><span>{photo.caption[lang]}</span>
+                  <img src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" decoding="async" /><span>{photo.caption[lang]}</span>
                 </button></li>
               ))}
             </ul>
@@ -145,6 +149,8 @@ const PINS: Record<Stop['id'], number[]> = { hutech: [68, 366], ivs: [82, 474], 
   .photos li:nth-child(3n) .polaroid { rotate: -1deg; }
   .polaroid:hover, .polaroid:focus-visible { position: relative; z-index: 1; rotate: 0deg !important; scale: 1.05; }
   .polaroid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #ece5ff; }
+  /* Một ảnh thì giữ nguyên tỉ lệ, không cắt mất người ở mép */
+  .photos[data-count='1'] img { aspect-ratio: auto; }
   .polaroid span { display: block; margin-top: 0.3rem; font: 600 0.85rem / 1.25 var(--font-display); text-align: center; overflow-wrap: anywhere; }
 
   .lightbox { zoom: calc(1 / var(--os-zoom, 1)); margin: auto; width: fit-content; max-width: min(94vw, 60rem); max-height: 94dvh; border: 2px solid #1b1626; border-radius: 10px; background: #fff; color: #1b1626; padding: 0.9rem; text-align: center; }
