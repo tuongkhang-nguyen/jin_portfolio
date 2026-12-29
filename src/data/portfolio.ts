@@ -768,36 +768,36 @@ export const portfolio: Portfolio = {
       name: { en: 'MeYu', vi: 'MeYu' },
       ongoing: true,
       description: {
-        en: 'An online classroom for teaching English to young children. The teacher prepares words and pictures once, then reuses them across eleven games. It runs alongside Google Meet, and children join from a link, without an account or password.',
-        vi: 'Lớp học trực tuyến dạy tiếng Anh cho trẻ nhỏ. Cô chuẩn bị từ và hình một lần, rồi dùng lại cho mười một trò chơi. MeYu chạy song song với Google Meet, bé bấm vào link là học, không cần tài khoản hay mật khẩu.',
+        en: 'MeYu helps teachers run online English lessons that young children enjoy. Young children lose focus easily in front of a screen, and preparing every game takes teachers a lot of time. With MeYu, the teacher prepares the material once, sends a link, and the class plays and learns together during a Google Meet call.',
+        vi: 'MeYu giúp giáo viên dạy tiếng Anh trực tuyến cho trẻ nhỏ bằng trò chơi. Trẻ dễ mất tập trung khi học qua màn hình, còn cô tốn nhiều thời gian soạn từng trò. Với MeYu, cô chuẩn bị học liệu một lần, gửi link cho bé, rồi cả lớp cùng chơi, cùng học trong lúc gọi Google Meet.',
       },
       points: [
         {
-          en: 'Real-time rooms for up to 6 children: the teacher sees who has answered, and the answer reaches a child’s device only when the teacher shows it.',
-          vi: 'Phòng học thời gian thực cho tối đa 6 bé: cô thấy bé nào đã trả lời, đáp án chỉ đến máy của bé khi cô công bố.',
+          en: 'Teacher and children see the lesson move together. The teacher follows how each child is doing and chooses when to show the answer.',
+          vi: 'Màn hình của cô và bé cập nhật cùng lúc. Cô theo dõi được từng bé và chọn lúc công bố đáp án.',
         },
         {
-          en: 'Children who lose connection come back to the same question.',
-          vi: 'Bé bị mất kết nối vẫn quay lại đúng câu đang làm.',
-        },
-        { en: 'Imports vocabulary from Excel and pictures from PDF.', vi: 'Nhập từ vựng từ Excel và hình từ PDF.' },
-        {
-          en: 'In one-to-one lessons, stars are kept for next time, and children spend them on their own character, rooms, garden and pets.',
-          vi: 'Ở lớp 1–1, sao được giữ lại qua các buổi, để bé đổi trang phục, mở phòng, trồng vườn và nuôi thú cưng.',
+          en: 'One set of words, pictures and sentences becomes games for listening, reading, speaking and spelling. Words can come from Excel, pictures from PDF.',
+          vi: 'Một bộ từ, hình và câu dùng được cho nhiều trò luyện nghe, đọc, nói và đánh vần. Cô có thể nhập từ bằng Excel và lấy hình từ PDF.',
         },
         {
-          en: 'While a child is choosing, the teacher sees the same screen live. When the teacher points at an item, it lights up on the child’s device.',
-          vi: 'Lúc bé đổi đồ, cô thấy đúng màn hình bé đang xem. Cô chỉ vào món nào, món đó sáng lên trên máy của bé.',
+          en: 'Children earn stars in class and spend them on their own character, rooms, garden and pets, picking up the English name of each item along the way.',
+          vi: 'Bé tích sao trong lớp để chăm chút nhân vật, căn phòng, khu vườn và thú cưng của mình, vừa chơi vừa học tên tiếng Anh của từng món.',
         },
         {
-          en: 'More than 260 server tests and 130 interface tests, plus full lessons played in a real browser.',
-          vi: 'Hơn 260 bài kiểm thử máy chủ và 130 bài kiểm thử giao diện, cùng các bài chạy trọn buổi học trên trình duyệt thật.',
+          en: 'If a child’s connection drops, the lesson reconnects and returns to the current question.',
+          vi: 'Bé bị mất mạng giữa chừng thì phòng học tự kết nối lại và đưa bé về đúng câu đang học.',
+        },
+        {
+          en: 'I was responsible for the whole product: interface, server, database, automated tests and deployment.',
+          vi: 'Tôi phụ trách toàn bộ sản phẩm: giao diện, máy chủ, cơ sở dữ liệu, kiểm thử tự động và đưa lên mạng.',
         },
       ],
-      learned: {
-        en: 'How to design for children who cannot read instructions yet, and how to keep every browser in a lesson in step.',
-        vi: 'Cách thiết kế cho trẻ chưa đọc được hướng dẫn, và cách giữ mọi trình duyệt trong một buổi học khớp nhau.',
-      },
+      learned: [
+        { en: 'Keeping several screens in step in real time with WebSocket, and reconnecting after a dropped connection.', vi: 'Đồng bộ nhiều màn hình theo thời gian thực bằng WebSocket và tự kết nối lại khi mất mạng.' },
+        { en: 'Designing screens for young children: large buttons, pictures and sound instead of written instructions.', vi: 'Thiết kế giao diện cho trẻ nhỏ: nút lớn, dùng hình và âm thanh thay cho chữ hướng dẫn.' },
+        { en: 'Deploying with Docker and GitHub Actions, then backing up and restoring data.', vi: 'Triển khai bằng Docker và GitHub Actions, sao lưu và khôi phục dữ liệu.' },
+      ],
       role: { en: 'Personal product', vi: 'Sản phẩm cá nhân' },
       tech: ['Java 21', 'Spring Boot 4', 'React 19', 'WebSocket', 'PostgreSQL (Supabase)', 'Docker', 'Render'],
       // Xếp theo hành trình một buổi học. group đặt ở ảnh đầu mỗi nhóm.
@@ -859,10 +859,11 @@ export const portfolio: Portfolio = {
           vi: 'Chạy serverless, chi phí thấp, xử lý theo quy tắc trên dữ liệu có cấu trúc.',
         },
       ],
-      learned: {
-        en: 'With money, every change must be traceable and reversible, so the data model has to come before the features.',
-        vi: 'Với tiền bạc, mọi thay đổi phải truy lại và hoàn tác được, nên mô hình dữ liệu phải đi trước tính năng.',
-      },
+      learned: [
+        { en: 'Building a Telegram bot that runs serverless on Cloudflare Workers.', vi: 'Xây bot Telegram chạy serverless trên Cloudflare Workers.' },
+        { en: 'Designing money data so that every change can be traced and undone.', vi: 'Thiết kế dữ liệu tiền bạc để mọi thay đổi đều truy lại và hoàn tác được.' },
+        { en: 'Turning everyday Vietnamese messages into structured data with rules.', vi: 'Dùng bộ quy tắc để chuyển tin nhắn tiếng Việt hằng ngày thành dữ liệu có cấu trúc.' },
+      ],
       role: { en: 'Personal product, release candidate', vi: 'Sản phẩm cá nhân, bản thử nghiệm trước phát hành' },
       tech: ['TypeScript', 'Cloudflare Workers', 'D1', 'Telegram Bot API'],
       // Tin nhắn do bot tạo ra từ dữ liệu giả, dựng lại trong khung chat.
@@ -872,7 +873,6 @@ export const portfolio: Portfolio = {
         { src: '/projects/jin/memory.webp', alt: { en: 'The notes bot: a line is saved, then found again', vi: 'Bot ghi nhớ: lưu một câu rồi tìm lại' } },
       ],
       sketch: 'chat',
-      source: 'https://example.com/jin-source',
     },
     {
       name: { en: 'Jin Reader', vi: 'Jin Reader' },
@@ -895,10 +895,11 @@ export const portfolio: Portfolio = {
           vi: 'Cuộn dọc hoặc lật trang, có tìm kiếm, dấu trang, tô sáng và thống kê đọc.',
         },
       ],
-      learned: {
-        en: 'How to keep data on the device first, then merge changes made on several devices.',
-        vi: 'Cách lưu dữ liệu trên máy trước, rồi gộp thay đổi từ nhiều thiết bị.',
-      },
+      learned: [
+        { en: 'Building a web app that installs on a device and works offline.', vi: 'Xây ứng dụng web cài được lên máy và dùng được khi không có mạng.' },
+        { en: 'Storing data on the device first, then syncing it across several devices.', vi: 'Lưu dữ liệu trên máy trước, rồi đồng bộ giữa nhiều thiết bị.' },
+        { en: 'Keeping very long books smooth by rendering only the chapters around the reader.', vi: 'Giữ cho truyện rất dài vẫn mượt bằng cách chỉ dựng các chương quanh chỗ đang đọc.' },
+      ],
       role: { en: 'Personal product', vi: 'Sản phẩm cá nhân' },
       tech: ['Svelte 5', 'TypeScript', 'IndexedDB', 'PWA', 'Cloudflare Workers', 'D1'],
       images: [
@@ -939,10 +940,12 @@ export const portfolio: Portfolio = {
           vi: 'Khoảng 200 bài kiểm thử tự động cho máy chủ và hơn 40 cho giao diện. Có tiếng Việt và tiếng Anh, nền sáng và tối.',
         },
       ],
-      learned: {
-        en: 'A team’s rules have to live in the software: who may accept the work, what happens when a task is blocked, and what to do when two people edit it at once. The server has to check those rules, because hiding a button is not enough. I also learned to see one piece of work as a developer, a tester, a team leader and a project manager would.',
-        vi: 'Quy tắc của nhóm phải nằm ngay trong phần mềm: ai được nghiệm thu, việc bị chặn thì xử lý ra sao, hai người cùng sửa thì giữ bản nào. Máy chủ phải kiểm tra các quy tắc đó, vì ẩn một cái nút là chưa đủ. Tôi cũng học cách nhìn một công việc từ phía lập trình viên, tester, trưởng nhóm và quản lý dự án.',
-      },
+      learned: [
+        { en: 'Checking permissions and work rules on the server, because hiding a button is not enough.', vi: 'Kiểm tra quyền và quy tắc công việc ở máy chủ, vì ẩn một cái nút là chưa đủ.' },
+        { en: 'Handling two people editing the same task without losing anyone’s changes.', vi: 'Xử lý khi hai người cùng sửa một công việc mà không làm mất dữ liệu của ai.' },
+        { en: 'Sending live notifications with Server-Sent Events.', vi: 'Gửi thông báo tức thời bằng Server-Sent Events.' },
+        { en: 'Seeing the same work as a developer, a tester, a team leader and a project manager.', vi: 'Nhìn cùng một công việc từ phía lập trình viên, tester, trưởng nhóm và quản lý dự án.' },
+      ],
       role: { en: 'Personal project: programming, testing and project management', vi: 'Dự án cá nhân: lập trình, kiểm thử và quản lý dự án' },
       tech: ['React', 'Java 21', 'Spring Boot', 'Spring Security', 'MyBatis', 'MySQL', 'Server-Sent Events'],
       images: [
@@ -964,7 +967,6 @@ export const portfolio: Portfolio = {
         { src: '/projects/flowtrack/login.webp', alt: { en: 'Sign-in page', vi: 'Trang đăng nhập' } },
       ],
       sketch: 'board',
-      source: 'https://example.com/flowtrack-source',
     },
     {
       name: { en: 'JinFlow', vi: 'JinFlow' },
@@ -984,10 +986,11 @@ export const portfolio: Portfolio = {
         },
         { en: 'Separate company workspaces with roles, departments and an audit log.', vi: 'Không gian riêng cho từng công ty, có vai trò, phòng ban và nhật ký thao tác.' },
       ],
-      learned: {
-        en: 'How to turn rules that differ between companies into settings, instead of new code for each one.',
-        vi: 'Cách biến quy định khác nhau của từng công ty thành cấu hình, thay vì viết code mới cho mỗi nơi.',
-      },
+      learned: [
+        { en: 'Using the Flowable workflow engine for approvals with several levels and parallel approvers.', vi: 'Dùng công cụ quy trình Flowable để duyệt nhiều cấp và nhiều người cùng lúc.' },
+        { en: 'Turning rules that differ between companies into settings instead of new code.', vi: 'Biến quy định khác nhau của từng công ty thành cấu hình thay vì viết code mới.' },
+        { en: 'Keeping each company’s data, roles and departments separate in one system.', vi: 'Tách riêng dữ liệu, vai trò và phòng ban của từng công ty trong cùng một hệ thống.' },
+      ],
       role: { en: 'Personal project, running locally and not deployed yet', vi: 'Dự án cá nhân, đang chạy trên máy, chưa triển khai' },
       tech: ['Java 21', 'Spring Boot', 'Flowable', 'PostgreSQL', 'React', 'TypeScript'],
       images: [
@@ -997,7 +1000,6 @@ export const portfolio: Portfolio = {
         { src: '/projects/jinflow/policy.webp', alt: { en: 'Leave policy and the days each person has left', vi: 'Chính sách nghỉ và số ngày phép còn lại của từng người' } },
       ],
       sketch: 'approval',
-      source: 'https://example.com/jinflow-source',
     },
   ],
 };

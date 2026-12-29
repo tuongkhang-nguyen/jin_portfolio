@@ -95,8 +95,8 @@ export interface Portfolio {
     description: Text;
     /** Vài điểm nổi bật, mỗi điểm một câu ngắn. */
     points?: Text[];
-    /** Điều bạn học được khi làm dự án, một đến ba câu. */
-    learned?: Text;
+    /** Điều bạn học được khi làm dự án, mỗi dòng một điều cụ thể. */
+    learned?: Text[];
     role: Text;
     tech: string[];
     /** Ảnh trong thư mục public, tỉ lệ 16:9. Bỏ trống thì dùng hình vẽ sẵn. */
